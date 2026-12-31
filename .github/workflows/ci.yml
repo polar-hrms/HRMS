@@ -133,7 +133,7 @@ jobs:
           # Force Git protocol v1 to avoid SHA-256 negotiation issues with git 2.56.1 on ubuntu-26.04.
           GIT_CONFIG_GLOBAL: "protocol.version=1"
       - name: Fail on new high or critical vulnerabilities
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
 
