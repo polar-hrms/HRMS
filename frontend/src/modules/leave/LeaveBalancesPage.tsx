@@ -214,7 +214,7 @@ export function LeaveBalancesPage() {
               setMessage(null)
               setActionError(null)
             }}
-            className="text-brand-blue hover:underline"
+            className="text-brand-navy hover:underline"
           >
             Ledger
           </button>
@@ -226,7 +226,7 @@ export function LeaveBalancesPage() {
                 setMessage(null)
                 setActionError(null)
               }}
-              className="text-brand-blue hover:underline"
+              className="text-brand-navy hover:underline"
             >
               Adjust
             </button>
@@ -302,7 +302,7 @@ export function LeaveBalancesPage() {
                   setActionError(null)
                   initializeMutation.mutate()
                 }}
-                className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+                className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
               >
                 Initialize {year}
               </button>
@@ -378,7 +378,7 @@ export function LeaveBalancesPage() {
                 compOffReason.trim().length < 3
               }
               onClick={() => compOffMutation.mutate()}
-              className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+              className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
             >
               Grant comp-off
             </button>
@@ -408,7 +408,7 @@ export function LeaveBalancesPage() {
             <button
               type="button"
               onClick={() => balancesQuery.refetch()}
-              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
             >
               Retry
             </button>
@@ -488,7 +488,7 @@ export function LeaveBalancesPage() {
             <button
               type="submit"
               disabled={isSubmitting || adjustMutation.isPending}
-              className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+              className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
             >
               Save adjustment
             </button>

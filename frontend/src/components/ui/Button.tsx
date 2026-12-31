@@ -5,8 +5,8 @@ export type ButtonVariant = 'primary' | 'gradient' | 'secondary' | 'destructive'
 export type ButtonSize = 'sm' | 'md'
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-blue text-white hover:bg-brand-blue/90',
-  gradient: 'bg-gradient-to-r from-brand-teal to-brand-blue text-white hover:opacity-90',
+  primary: 'bg-brand-navy text-white hover:bg-brand-navy/90',
+  gradient: 'bg-gradient-to-r from-brand-navy to-brand-orange-strong text-white hover:opacity-90',
   secondary: 'bg-white border border-border-default text-text-primary hover:bg-surface-hover',
   destructive: 'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100',
   ghost: 'text-text-secondary hover:bg-surface-hover',
@@ -46,7 +46,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       aria-busy={loading || undefined}
       className={[
         'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2',
         'disabled:cursor-not-allowed disabled:opacity-60',
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],

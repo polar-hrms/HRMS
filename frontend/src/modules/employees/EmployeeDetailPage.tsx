@@ -180,7 +180,7 @@ const isDeletableStatus = (status: string) =>
     >
       <div className="space-y-4">
         <div>
-          <Link to="/dashboard/employees" className="text-sm text-brand-blue hover:underline">
+          <Link to="/dashboard/employees" className="text-sm text-brand-navy hover:underline">
             ← Back to employees
           </Link>
         </div>

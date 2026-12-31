@@ -168,7 +168,7 @@ export function MissingPunchesPage() {
         canWrite && punch.punchStatus === 'AUTO_DETECTED' ? (
           <button
             type="button"
-            className="text-sm font-medium text-brand-blue hover:underline"
+            className="text-sm font-medium text-brand-navy hover:underline"
             onClick={() => openResolve(punch)}
           >
             Regularize
@@ -249,7 +249,7 @@ export function MissingPunchesPage() {
             </button>
             <button
               type="button"
-              className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
               disabled={
                 resolveMutation.isPending || draft.reason.trim().length < 5
               }

@@ -183,7 +183,7 @@ export function ShiftFormPage() {
         <div>
           <Link
             to={isEdit ? `/dashboard/shifts/${shiftId}` : '/dashboard/shifts'}
-            className="text-sm text-brand-blue hover:underline"
+            className="text-sm text-brand-navy hover:underline"
           >
             Back to shifts
           </Link>
@@ -203,7 +203,7 @@ export function ShiftFormPage() {
             <button
               type="button"
               onClick={() => shiftQuery.refetch()}
-              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
             >
               Retry
             </button>
@@ -297,7 +297,7 @@ export function ShiftFormPage() {
                       onClick={() => toggleDay(day.value)}
                       className={`px-3 py-1.5 text-sm font-medium rounded-lg border ${
                         selected
-                          ? 'bg-brand-blue/5 border-brand-blue/40 text-brand-blue'
+                          ? 'bg-brand-navy/5 border-brand-navy/40 text-brand-navy'
                           : 'bg-white border-border-default text-text-secondary hover:bg-surface-hover'
                       }`}
                     >
@@ -330,7 +330,7 @@ export function ShiftFormPage() {
                 onChange={(event) =>
                   setValue('active', event.target.checked, { shouldValidate: true })
                 }
-                className="h-4 w-4 rounded border-border-default text-brand-blue focus:ring-brand-blue"
+                className="h-4 w-4 rounded border-border-default text-brand-navy focus:ring-brand-navy"
               />
               Active
             </label>
@@ -345,7 +345,7 @@ export function ShiftFormPage() {
               <button
                 type="submit"
                 disabled={isSubmitting || mutation.isPending}
-                className="px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-50"
+                className="px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-50"
               >
                 {isEdit ? 'Save changes' : 'Create shift'}
               </button>

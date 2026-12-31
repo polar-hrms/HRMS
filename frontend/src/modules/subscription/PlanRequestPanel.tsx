@@ -140,8 +140,8 @@ export function PlanRequestPanel() {
                   aria-pressed={selectedCode === plan.code}
                   className={`rounded-lg border p-4 text-left transition-colors motion-reduce:transition-none ${
                     selectedCode === plan.code
-                      ? 'border-brand-blue bg-blue-50 ring-2 ring-brand-blue/30'
-                      : 'border-border-subtle hover:border-brand-blue/60'
+                      ? 'border-brand-navy bg-brand-navy/5 ring-2 ring-brand-navy/30'
+                      : 'border-border-subtle hover:border-brand-navy/60'
                   }`}
                 >
                   <p className="text-sm font-semibold text-text-primary">{plan.name}</p>

@@ -10,7 +10,7 @@ export function ProtectedRoute() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-surface-bg">
         <div className="flex items-center gap-3 text-text-secondary">
-          <svg className="animate-spin h-6 w-6 text-brand-blue" fill="none" viewBox="0 0 24 24">
+          <svg className="animate-spin h-6 w-6 text-brand-navy" fill="none" viewBox="0 0 24 24">
             <circle
               className="opacity-25"
               cx="12"

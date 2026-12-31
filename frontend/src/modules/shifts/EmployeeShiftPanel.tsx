@@ -24,7 +24,7 @@ interface EmployeeShiftPanelProps {
 
 const cardClasses = `${cardClassName} p-4 space-y-4`
 const inputClasses =
-  'mt-1 block w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary shadow-sm focus:border-transparent focus:outline-none focus:ring-1 focus:ring-brand-blue'
+  'mt-1 block w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary shadow-sm focus:border-transparent focus:outline-none focus:ring-1 focus:ring-brand-navy'
 
 export function EmployeeShiftPanel({ employeeId, employeeWorkLocationId, employeeWorkLocationName }: EmployeeShiftPanelProps) {
   const { user } = useAuth()
@@ -175,7 +175,7 @@ export function EmployeeShiftPanel({ employeeId, employeeWorkLocationId, employe
       )}
 
       {current && (
-        <div className="rounded-lg border border-brand-blue/30 bg-brand-blue/5 p-4">
+        <div className="rounded-lg border border-brand-navy/30 bg-brand-navy/5 p-4">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-base font-semibold text-text-primary">
@@ -267,7 +267,7 @@ export function EmployeeShiftPanel({ employeeId, employeeWorkLocationId, employe
             <button
               type="submit"
               disabled={assignMutation.isPending || shiftOptionsQuery.isLoading}
-              className="px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-50"
+              className="px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-50"
             >
               Assign shift
             </button>

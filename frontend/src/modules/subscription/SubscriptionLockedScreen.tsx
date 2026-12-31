@@ -45,7 +45,7 @@ export function SubscriptionLockedScreen({ status }: SubscriptionLockedScreenPro
         {!canManage && (
           <div className="rounded-lg border border-amber-200 bg-white/70 p-3 text-sm text-amber-950">
             <p className="font-medium">Still available to you</p>
-            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-brand-blue">
+            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-brand-navy">
               <li>
                 <Link to="/dashboard/notifications" className="hover:underline">
                   Notifications

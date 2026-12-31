@@ -273,7 +273,7 @@ export function AttendanceListPage() {
       render: (record) => (
         <Link
           to={`/dashboard/attendance/records/${record.attendanceId}`}
-          className="text-brand-blue hover:underline"
+          className="text-brand-navy hover:underline"
         >
           View
         </Link>

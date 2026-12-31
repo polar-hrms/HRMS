@@ -7,7 +7,7 @@ import type { DepartmentOverviewItem } from '../types'
 /**
  * Department headcount overview. Bars scale to the largest department count
  * and the list is capped by the backend at six tenant departments. A single
- * brand-blue bar is used so length encodes size without implying status colors.
+ * brand-navy bar is used so length encodes size without implying status colors.
  */
 export function DepartmentOverview({
   items,
@@ -39,7 +39,7 @@ export function DepartmentOverview({
         {canViewDetails && (
           <Link
             to="/dashboard/organization/departments"
-            className="rounded-sm text-xs font-medium text-brand-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+            className="rounded-sm text-xs font-medium text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
           >
             View Details →
           </Link>
@@ -74,7 +74,7 @@ export function DepartmentOverview({
                     aria-hidden="true"
                   >
                     <div
-                      className="h-full rounded-full bg-brand-blue"
+                      className="h-full rounded-full bg-brand-navy"
                       style={{ width: `${width}%` }}
                     />
                   </div>

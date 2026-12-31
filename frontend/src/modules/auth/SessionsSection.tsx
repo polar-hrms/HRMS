@@ -61,7 +61,7 @@ export function SessionsSection() {
                 <p className="truncate text-sm font-medium text-text-primary">
                   {session.userAgent || 'Unknown device'}
                   {session.current && (
-                    <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-medium text-blue-800">
+                    <span className="ml-2 rounded-full bg-brand-navy/10 px-2 py-0.5 text-[11px] font-medium text-brand-navy">
                       Current
                     </span>
                   )}

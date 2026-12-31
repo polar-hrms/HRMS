@@ -88,7 +88,7 @@ export function EmployeeTrendChart({ points }: { points: EmployeeTrendPoint[] | 
     <Card className="flex h-full min-w-0 flex-col">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy">
             <TrendingUp className="h-4 w-4" aria-hidden="true" />
           </span>
           <h2 className="text-base font-semibold text-text-primary">Employee Trend</h2>
@@ -108,9 +108,9 @@ export function EmployeeTrendChart({ points }: { points: EmployeeTrendPoint[] | 
                   setRange(item.key)
                   setActiveIndex(null)
                 }}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${
                   range === item.key
-                    ? 'bg-white text-brand-blue shadow-sm'
+                    ? 'bg-white text-brand-navy shadow-sm'
                     : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
@@ -128,7 +128,7 @@ export function EmployeeTrendChart({ points }: { points: EmployeeTrendPoint[] | 
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-4">
             <span className="flex items-center gap-1.5 text-xs text-text-secondary">
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-blue" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-navy" aria-hidden="true" />
               Total joined
             </span>
             <span className="flex items-center gap-1.5 text-xs text-text-secondary">
@@ -175,11 +175,11 @@ export function EmployeeTrendChart({ points }: { points: EmployeeTrendPoint[] | 
                   </g>
                 )
               })}
-              {areaPath && <path d={areaPath} fill="#0052D4" fillOpacity="0.08" />}
+              {areaPath && <path d={areaPath} fill="var(--brand-navy)" fillOpacity="0.08" />}
               <path
                 d={totalPath}
                 fill="none"
-                stroke="#0052D4"
+                stroke="var(--brand-navy)"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -202,7 +202,7 @@ export function EmployeeTrendChart({ points }: { points: EmployeeTrendPoint[] | 
                       cx={x}
                       cy={yFor(point.totalEmployees)}
                       r={isActive ? 5 : 3.5}
-                      fill="#0052D4"
+                      fill="var(--brand-navy)"
                       stroke="#fff"
                       strokeWidth="1.5"
                     />
@@ -239,7 +239,7 @@ export function EmployeeTrendChart({ points }: { points: EmployeeTrendPoint[] | 
                       onMouseLeave={() => setActiveIndex(null)}
                       onFocus={() => setActiveIndex(index)}
                       onBlur={() => setActiveIndex(null)}
-                      className="cursor-pointer fill-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue"
+                      className="cursor-pointer fill-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-navy"
                     />
                   </g>
                 )
@@ -256,7 +256,7 @@ export function EmployeeTrendChart({ points }: { points: EmployeeTrendPoint[] | 
                 <p className="font-semibold text-text-primary">{formatMonthLabel(active.month)}</p>
                 <p className="mt-1 flex items-center justify-between gap-3 text-text-secondary">
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-brand-blue" aria-hidden="true" />
+                    <span className="h-2 w-2 rounded-full bg-brand-navy" aria-hidden="true" />
                     Total joined
                   </span>
                   <span className="font-semibold text-text-primary">{active.totalEmployees}</span>

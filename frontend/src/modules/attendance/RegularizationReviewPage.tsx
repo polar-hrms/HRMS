@@ -166,7 +166,7 @@ export function RegularizationReviewPage() {
             setSuccessMessage(null)
             reset({ reviewRemarks: request.reviewRemarks ?? '' })
           }}
-          className="text-brand-blue hover:underline"
+          className="text-brand-navy hover:underline"
         >
           {request.status === 'PENDING' ? 'Review' : 'View'}
         </button>
@@ -242,7 +242,7 @@ export function RegularizationReviewPage() {
             <div className="flex items-end">
               <button
                 type="submit"
-                className="w-full px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+                className="w-full px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
               >
                 Apply filters
               </button>
@@ -313,7 +313,7 @@ export function RegularizationReviewPage() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+                    className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
                   >
                     Approve
                   </button>

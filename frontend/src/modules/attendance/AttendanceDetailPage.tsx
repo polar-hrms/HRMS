@@ -209,7 +209,7 @@ export function AttendanceDetailPage() {
         <div>
           <Link
             to="/dashboard/attendance/records"
-            className="text-sm text-brand-blue hover:underline"
+            className="text-sm text-brand-navy hover:underline"
           >
             Back to attendance records
           </Link>
@@ -227,7 +227,7 @@ export function AttendanceDetailPage() {
             <button
               type="button"
               onClick={() => recordQuery.refetch()}
-              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
             >
               Retry
             </button>
@@ -371,7 +371,7 @@ export function AttendanceDetailPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+                  className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
                 >
                   Save correction
                 </button>

@@ -171,7 +171,7 @@ export function Combobox({
                     commit(filtered[activeIndex])
                   }
                 }}
-                className="w-full rounded-md border border-border-default py-1.5 pl-8 pr-2 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                className="w-full rounded-md border border-border-default py-1.5 pl-8 pr-2 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-navy"
               />
             </div>
             <ul id={listId} role="listbox" aria-label={label} className="max-h-60 overflow-y-auto py-1">
@@ -200,7 +200,7 @@ export function Combobox({
                             <span className="ml-2 font-mono text-xs text-text-muted">{option.hint}</span>
                           )}
                         </span>
-                        {isSelected && <Check className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />}
+                        {isSelected && <Check className="h-4 w-4 shrink-0 text-brand-navy" aria-hidden="true" />}
                       </button>
                     </li>
                   )

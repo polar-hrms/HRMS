@@ -53,7 +53,7 @@ export function ForgotPasswordPage() {
             </p>
             <Link
               to="/login"
-              className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-brand-blue/50 bg-surface-white px-4 text-sm font-medium text-brand-blue transition-colors hover:bg-brand-blue/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+              className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-brand-navy/50 bg-surface-white px-4 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
             >
               <ArrowLeft size={18} aria-hidden="true" />
               Back to sign in
@@ -134,7 +134,7 @@ export function ForgotPasswordPage() {
 
           <Link
             to="/login"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-brand-blue/50 bg-surface-white px-4 text-sm font-medium text-brand-blue transition-colors hover:bg-brand-blue/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-brand-navy/50 bg-surface-white px-4 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
           >
             <ArrowLeft size={18} aria-hidden="true" />
             Back to sign in

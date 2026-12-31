@@ -284,7 +284,7 @@ export function ShiftRosterPage() {
                             </span>
                           )}
                           {cell?.holidayName && (
-                            <span className="mt-1 block rounded bg-emerald-100 px-1 py-0.5 text-[11px] text-emerald-800">
+                            <span className="mt-1 block rounded bg-green-100 px-1 py-0.5 text-[11px] text-green-800">
                               {cell.holidayName}
                             </span>
                           )}

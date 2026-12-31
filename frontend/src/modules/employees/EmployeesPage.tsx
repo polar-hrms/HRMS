@@ -244,7 +244,7 @@ export function EmployeesPage() {
       render: (employee) => (
         <Link
           to={`/dashboard/employees/${employee.employeeId}`}
-          className="rounded-lg bg-brand-blue/5 px-2 py-1 text-xs font-medium text-brand-blue hover:bg-brand-blue/10"
+          className="rounded-lg bg-brand-navy/5 px-2 py-1 text-xs font-medium text-brand-navy hover:bg-brand-navy/10"
         >
           View
         </Link>
@@ -269,7 +269,7 @@ export function EmployeesPage() {
                 </Link>
                 <Link
                   to="/dashboard/employees/new"
-                  className="inline-flex items-center justify-center rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-blue/90"
+                  className="inline-flex items-center justify-center rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-navy/90"
                 >
                   New employee
                 </Link>
@@ -293,7 +293,7 @@ export function EmployeesPage() {
                 maxLength={150}
                 placeholder="Name, code, or email"
                 onChange={(event) => setSearch(event.target.value)}
-                className="mt-1 block w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary shadow-sm focus:border-transparent focus:outline-none focus:ring-1 focus:ring-brand-blue"
+                className="mt-1 block w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary shadow-sm focus:border-transparent focus:outline-none focus:ring-1 focus:ring-brand-navy"
               />
             </div>
             <div className="sm:w-52">

@@ -66,7 +66,7 @@ export function Tooltip({ label, side = 'right', delay = 0, children }: TooltipP
       <span
         role="tooltip"
         style={side === 'right' && position ? { top: position.top, left: position.left } : undefined}
-        className={`pointer-events-none z-[60] whitespace-nowrap rounded bg-brand-navy px-2 py-1 text-xs text-white shadow-lg ring-1 ring-white/10 transition-opacity duration-150 ${
+        className={`pointer-events-none z-[60] whitespace-nowrap rounded bg-brand-sidebar px-2 py-1 text-xs text-white shadow-lg ring-1 ring-white/10 transition-opacity duration-150 ${
           open ? 'opacity-100' : 'opacity-0'
         } ${
           side === 'right'

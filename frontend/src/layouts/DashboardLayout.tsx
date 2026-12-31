@@ -104,10 +104,10 @@ interface DashboardUser {
   email?: string
 }
 
-type SidebarAccent = 'teal' | 'blue' | 'green' | 'amber' | 'violet' | 'rose'
+type SidebarAccent = 'orange' | 'blue' | 'green' | 'amber' | 'violet' | 'rose'
 
 const ACCENT_CLASS: Record<SidebarAccent, string> = {
-  teal: 'text-[var(--sidebar-accent-teal)]',
+  orange: 'text-[var(--sidebar-accent-orange)]',
   blue: 'text-[var(--sidebar-accent-blue)]',
   green: 'text-[var(--sidebar-accent-green)]',
   amber: 'text-[var(--sidebar-accent-amber)]',
@@ -116,12 +116,12 @@ const ACCENT_CLASS: Record<SidebarAccent, string> = {
 }
 
 const FOCUS_RING =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal'
-// Teal (#00D2FF) on white is ~1.8:1; use brand-blue (#0052D4, ~6.6:1 on
-// white) on light surfaces. Teal stays on the navy sidebar (~10.2:1).
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange'
+// Brand navy (#013D94, ~8.9:1 on white) is the light-surface focus ring.
+// Brand orange (#FD6E09) stays on the #061A40 sidebar (above 3:1).
 const LIGHT_FOCUS_RING =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue'
-const ACTIVE_ITEM = 'border-brand-teal bg-white/10 text-white'
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy'
+const ACTIVE_ITEM = 'border-brand-orange bg-white/10 text-white'
 const INACTIVE_ITEM =
   'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
 
@@ -170,7 +170,7 @@ const DASHBOARD_ITEM: NavigationItem = {
   icon: LayoutDashboard,
 }
 
-const DASHBOARD_ICON_CLASS = ACCENT_CLASS.teal
+const DASHBOARD_ICON_CLASS = ACCENT_CLASS.orange
 
 const ERASURE_MANAGE_PERMISSION = 'PRIVACY_ERASURE_MANAGE'
 
@@ -181,7 +181,7 @@ const NAVIGATION_GROUPS: NavigationGroup[] = [
     key: 'workspace',
     title: 'My Workspace',
     icon: User,
-    accent: 'teal',
+    accent: 'orange',
     items: [
       {
         name: 'My Profile',
@@ -522,7 +522,7 @@ const NAVIGATION_GROUPS: NavigationGroup[] = [
     key: 'compliance',
     title: 'Compliance',
     icon: ShieldAlert,
-    accent: 'teal',
+    accent: 'orange',
     items: [
       {
         name: 'Breach Register',
@@ -1044,7 +1044,7 @@ function SidebarFlyout({
       role="group"
       aria-labelledby={titleId}
       style={{ top, left: 'var(--sidebar-width-collapsed)' }}
-      className="sidebar-scrollbar fixed z-50 max-h-[calc(100vh-1rem)] w-60 max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain rounded-lg border border-white/10 bg-brand-navy p-1.5 shadow-xl ring-1 ring-black/30"
+      className="sidebar-scrollbar fixed z-50 max-h-[calc(100vh-1rem)] w-60 max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain rounded-lg border border-white/10 bg-brand-sidebar p-1.5 shadow-xl ring-1 ring-black/30"
       onMouseEnter={() => onHoverChange(true)}
       onMouseLeave={() => onHoverChange(false)}
       onKeyDown={handleKeyDown}
@@ -1172,7 +1172,7 @@ function HeaderSearch({
           href: item.deepLink,
           icon: item.type === 'EMPLOYEE' ? User : Search,
           iconClassName:
-            item.type === 'EMPLOYEE' ? 'text-violet-500' : 'text-brand-blue',
+            item.type === 'EMPLOYEE' ? 'text-violet-500' : 'text-brand-navy',
         }))
       : []
 
@@ -1265,7 +1265,7 @@ function HeaderSearch({
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={handleKeyDown}
-        className="h-10 w-full rounded-full border border-border-default bg-surface-muted pl-9 pr-16 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-brand-blue/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/15"
+        className="h-10 w-full rounded-full border border-border-default bg-surface-muted pl-9 pr-16 text-sm text-text-primary placeholder:text-text-muted transition-colors focus:border-brand-navy/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-navy/15"
       />
       <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border-default bg-white px-1.5 py-0.5 text-[10px] font-medium leading-none text-text-muted lg:block">
         Ctrl K
@@ -1641,7 +1641,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               : '/dashboard/organization/structure',
             groupTitle: 'Quick action',
             icon: Settings2,
-            iconClassName: ACCENT_CLASS.teal,
+            iconClassName: ACCENT_CLASS.orange,
           },
         ]
       : []),
@@ -1896,7 +1896,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                   group.key === 'approvals' ? pendingApprovalBadge : 0
                 return (
                   <li key={group.key}>
-                    <h3 className="sticky top-0 z-10 bg-brand-navy py-0.5" aria-label={group.title}>
+                    <h3 className="sticky top-0 z-10 bg-brand-sidebar py-0.5" aria-label={group.title}>
                       <button
                         type="button"
                         aria-expanded={isOpen}
@@ -2048,14 +2048,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     <div className="min-h-screen bg-surface-bg">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-brand-blue focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-brand-navy focus:shadow-lg"
       >
         Skip to content
       </a>
 
       <aside
         aria-label="Primary sidebar"
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-brand-navy text-slate-300 transition-all duration-300 ease-in-out motion-reduce:transition-none lg:flex ${
+        className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-brand-sidebar text-slate-300 transition-all duration-300 ease-in-out motion-reduce:transition-none lg:flex ${
           collapsed
             ? 'lg:w-[var(--sidebar-width-collapsed)]'
             : 'lg:w-[var(--sidebar-width-expanded)]'
@@ -2165,7 +2165,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                         </p>
                       )}
                       {roleLabel && (
-                        <span className="mt-1.5 inline-flex items-center rounded bg-blue-100 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-blue-700">
+                        <span className="mt-1.5 inline-flex items-center rounded bg-brand-navy/10 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-brand-navy">
                           {roleLabel}
                         </span>
                       )}
@@ -2221,7 +2221,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               className={`border-b px-4 py-2 text-sm sm:px-6 ${
                 subscriptionStatus.trialDaysRemaining <= 3
                   ? 'border-amber-300 bg-amber-50 text-amber-950'
-                  : 'border-blue-200 bg-blue-50 text-blue-950'
+                  : 'border-brand-navy/20 bg-brand-navy/5 text-brand-navy'
               }`}
             >
               <div className="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-2">
@@ -2236,7 +2236,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 {canManageSubscription ? (
                   <Link
                     to="/dashboard/settings/subscription"
-                    className="font-medium text-brand-blue hover:underline"
+                    className="font-medium text-brand-navy hover:underline"
                   >
                     View plans
                   </Link>

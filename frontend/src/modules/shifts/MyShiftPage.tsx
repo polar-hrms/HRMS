@@ -62,7 +62,7 @@ export function MyShiftPage() {
             <button
               type="button"
               onClick={() => shiftQuery.refetch()}
-              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
             >
               Retry
             </button>
@@ -92,7 +92,7 @@ export function MyShiftPage() {
                   </p>
                 </div>
               ) : (
-                <div className="rounded-lg border border-brand-blue/30 bg-brand-blue/5 p-4 space-y-2">
+                <div className="rounded-lg border border-brand-navy/30 bg-brand-navy/5 p-4 space-y-2">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-base font-semibold text-text-primary">
                       {shiftQuery.data.current.shiftName ?? 'Shift'}

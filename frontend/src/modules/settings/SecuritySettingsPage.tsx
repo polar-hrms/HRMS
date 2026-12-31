@@ -155,7 +155,7 @@ export function SecuritySettingsPage() {
       />
 
       {(platformOperator || platformPending) && (
-        <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900">
+        <div className="rounded-lg border border-brand-navy/20 bg-brand-navy/5 p-3 text-sm text-brand-navy">
           {platformPending
             ? 'Multi-factor authentication is mandatory for platform operators. Enroll an authenticator app, save your recovery codes, then sign in again.'
             : 'Multi-factor authentication is mandatory for platform operators. Destructive actions also require a fresh step-up code.'}

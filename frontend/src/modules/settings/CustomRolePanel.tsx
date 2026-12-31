@@ -77,7 +77,7 @@ export function CustomRolePanel() {
                 <button
                   type="button"
                   onClick={() => editPermissions(role)}
-                  className="text-sm font-medium text-brand-blue hover:underline"
+                  className="text-sm font-medium text-brand-navy hover:underline"
                 >
                   Edit permissions
                 </button>
@@ -133,7 +133,7 @@ export function CustomRolePanel() {
           <button
             type="submit"
             disabled={create.isPending}
-            className="rounded-lg bg-brand-blue px-3 py-2 text-sm font-medium text-white hover:bg-brand-blue/90 disabled:opacity-60"
+            className="rounded-lg bg-brand-navy px-3 py-2 text-sm font-medium text-white hover:bg-brand-navy/90 disabled:opacity-60"
           >
             {create.isPending ? 'Creating...' : 'Create role'}
           </button>
@@ -162,7 +162,7 @@ export function CustomRolePanel() {
                 type="button"
                 onClick={() => savePermissions.mutate()}
                 disabled={savePermissions.isPending}
-                className="rounded-lg bg-brand-blue px-3 py-2 text-sm font-medium text-white"
+                className="rounded-lg bg-brand-navy px-3 py-2 text-sm font-medium text-white"
               >
                 Save permissions
               </button>
@@ -208,7 +208,7 @@ export function CustomRolePanel() {
                       type="button"
                       onClick={() => assign.mutate({ userId: user.userId, roleCode: value })}
                       disabled={assign.isPending}
-                      className="text-sm font-medium text-brand-blue hover:underline"
+                      className="text-sm font-medium text-brand-navy hover:underline"
                     >
                       Save role
                     </button>

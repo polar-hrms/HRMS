@@ -11,7 +11,7 @@ import {
 import { formatNotificationTime, notificationHref } from './format'
 
 const HEADER_ACTION_CLASS =
-  'inline-flex h-8 items-center justify-center rounded-lg px-2 text-text-secondary transition-colors hover:bg-surface-hover hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue'
+  'inline-flex h-8 items-center justify-center rounded-lg px-2 text-text-secondary transition-colors hover:bg-surface-hover hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-navy'
 
 export interface HeaderNotificationsProps {
   /** Hidden completely unless the user holds NOTIFICATION_READ. */
@@ -197,7 +197,7 @@ export function HeaderNotifications({
                 type="button"
                 onClick={() => markAll.mutate()}
                 disabled={markAll.isPending}
-                className="rounded px-1 text-xs font-medium text-brand-blue hover:underline disabled:opacity-60"
+                className="rounded px-1 text-xs font-medium text-brand-navy hover:underline disabled:opacity-60"
               >
                 Mark all read
               </button>
@@ -209,7 +209,7 @@ export function HeaderNotifications({
               <button
                 type="button"
                 onClick={() => listQuery.refetch()}
-                className="font-medium text-brand-blue hover:underline"
+                className="font-medium text-brand-navy hover:underline"
               >
                 Retry
               </button>
@@ -247,7 +247,7 @@ export function HeaderNotifications({
                       </div>
                       {!notification.read && (
                         <span
-                          className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-blue"
+                          className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-navy"
                           aria-label="Unread"
                         />
                       )}
@@ -262,7 +262,7 @@ export function HeaderNotifications({
                             }
                             setOpen(false)
                           }}
-                          className="font-medium text-brand-blue hover:underline"
+                          className="font-medium text-brand-navy hover:underline"
                         >
                           Open
                         </Link>
@@ -272,7 +272,7 @@ export function HeaderNotifications({
                           type="button"
                           onClick={() => markOne.mutate(notification.notificationId)}
                           disabled={markOne.isPending}
-                          className="font-medium text-brand-blue hover:underline disabled:opacity-60"
+                          className="font-medium text-brand-navy hover:underline disabled:opacity-60"
                         >
                           Mark read
                         </button>
@@ -287,7 +287,7 @@ export function HeaderNotifications({
             <Link
               to="/dashboard/notifications"
               onClick={() => setOpen(false)}
-              className="text-xs font-medium text-brand-blue hover:underline"
+              className="text-xs font-medium text-brand-navy hover:underline"
             >
               View all notifications
             </Link>
@@ -310,7 +310,7 @@ export function HeaderNotifications({
                       <Link
                         to={item.to}
                         onClick={() => setOpen(false)}
-                        className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm text-text-primary hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue"
+                        className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm text-text-primary hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-navy"
                       >
                         <span>{item.label}</span>
                         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">

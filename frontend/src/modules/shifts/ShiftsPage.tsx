@@ -125,7 +125,7 @@ export function ShiftsPage() {
       render: (shift) => (
         <Link
           to={`/dashboard/shifts/${shift.shiftId}`}
-          className="text-brand-blue hover:underline"
+          className="text-brand-navy hover:underline"
         >
           View
         </Link>
@@ -142,7 +142,7 @@ export function ShiftsPage() {
           canWrite ? (
             <Link
               to="/dashboard/shifts/new"
-              className="inline-flex items-center justify-center rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white hover:bg-brand-blue/90"
+              className="inline-flex items-center justify-center rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white hover:bg-brand-navy/90"
             >
               New shift
             </Link>
@@ -161,7 +161,7 @@ export function ShiftsPage() {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search by code or name"
-            className="mt-1 block w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary shadow-sm focus:border-transparent focus:outline-none focus:ring-1 focus:ring-brand-blue"
+            className="mt-1 block w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary shadow-sm focus:border-transparent focus:outline-none focus:ring-1 focus:ring-brand-navy"
           />
         </label>
         <label className="block text-sm font-medium text-text-secondary sm:w-44">
@@ -199,7 +199,7 @@ export function ShiftsPage() {
         </label>
         <button
           type="submit"
-          className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+          className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
         >
           Apply
         </button>

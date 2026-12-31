@@ -59,7 +59,7 @@ export function SearchInput({
             onChange(event.target.value)
           }
         }}
-        className="w-full rounded-lg border border-border-default py-2 pl-9 pr-9 text-sm text-text-primary placeholder:text-text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-blue"
+        className="w-full rounded-lg border border-border-default py-2 pl-9 pr-9 text-sm text-text-primary placeholder:text-text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-navy"
       />
       {draft && (
         <button

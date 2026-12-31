@@ -174,7 +174,7 @@ export function CustomFieldsPage() {
                       <div className="flex justify-end gap-3">
                         <button
                           type="button"
-                          className="text-sm font-medium text-brand-blue hover:underline"
+                          className="text-sm font-medium text-brand-navy hover:underline"
                           onClick={() => startEdit(definition)}
                         >
                           Edit

@@ -11,7 +11,7 @@
   }
 
   .input {
-    @apply w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary transition-shadow placeholder:text-text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-blue disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted;
+    @apply w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary transition-shadow placeholder:text-text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-navy disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted;
   }
 }
 
@@ -60,7 +60,7 @@
 
   /* Accessible focus indicator (Section 14.3). */
   :focus-visible {
-    outline: 2px solid var(--brand-blue);
+    outline: 2px solid var(--brand-navy);
     outline-offset: 2px;
   }
 

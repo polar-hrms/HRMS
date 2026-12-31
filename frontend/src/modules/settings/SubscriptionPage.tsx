@@ -57,7 +57,7 @@ function UsageBar({ meter }: { meter: UsageMeter }) {
       >
         <div
           className={`h-full rounded-full ${
-            meter.unlimited ? 'bg-brand-teal/40' : nearLimit ? 'bg-amber-500' : 'bg-brand-blue'
+            meter.unlimited ? 'bg-brand-orange/40' : nearLimit ? 'bg-amber-500' : 'bg-brand-navy'
           }`}
           style={{ width: `${meter.unlimited ? 100 : percent}%` }}
         />

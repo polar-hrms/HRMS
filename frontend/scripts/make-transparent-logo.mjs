@@ -2,9 +2,10 @@
 /**
  * Rebuilds the POLAR HRMS lockup with a transparent background.
  *
- * The shipped `polar-hrms-logo.png` is flattened onto opaque brand navy
- * (#0D152A), which reads as a hard dark box on light surfaces. This script
- * un-mattes that plate so the artwork can be placed on any background.
+ * The legacy flattened logo was matted onto an opaque navy plate. This
+ * script un-mattes that plate so the artwork can be placed on any background.
+ * It refuses to overwrite the shipped Polar horizontal lockups; rebuild those
+ * from the Polar master with the brand asset pipeline instead.
  *
  * Two variants are produced because the wordmark itself is white:
  *   original  keeps the artwork colours - use on navy / dark surfaces
@@ -17,7 +18,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { deflateSync, inflateSync } from 'node:zlib'
 
-const BRAND_NAVY = [11, 19, 43]
+const BRAND_NAVY = [1, 61, 148]
 
 /** Decodes an 8-bit non-interlaced PNG (colour types 2 and 6) to RGBA. */
 function decodePng(buffer) {
@@ -205,6 +206,21 @@ if (process.argv[1]?.endsWith('make-transparent-logo.mjs')) {
   if (!source || !destination) {
     console.error(
       'Usage: node scripts/make-transparent-logo.mjs <src> <dest> [--mode original|on-light]'
+    )
+    process.exit(1)
+  }
+
+  // Never overwrite the shipped Polar horizontal lockups with un-matted old art.
+  const protectedOutputs = new Set([
+    'polar-hrms-logo-on-light.png',
+    'polar-hrms-logo-transparent.png',
+    'polar-hrms-logo-transparent-1.png',
+  ])
+  const destinationName = destination.replace(/\\/g, '/').split('/').pop() ?? ''
+  if (protectedOutputs.has(destinationName) && !flags.includes('--force')) {
+    console.error(
+      `Refusing to overwrite shipped Polar logo ${destinationName}. ` +
+        'Rebuild the 962x226 lockups from the Polar master instead, or pass --force to override.'
     )
     process.exit(1)
   }

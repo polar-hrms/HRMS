@@ -76,7 +76,7 @@ export function LeaveByTypeChart({ items }: { items: LeaveByType[] }) {
       className="h-full"
       icon={
         <span
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy"
           aria-hidden="true"
         >
           <Umbrella className="h-4 w-4" />

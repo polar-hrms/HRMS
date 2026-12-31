@@ -88,7 +88,7 @@ export function QuickActions() {
             description: 'Create a new employee record',
             to: '/dashboard/employees/new',
             icon: UserPlus,
-            iconClassName: 'bg-blue-50 text-blue-600',
+            iconClassName: 'bg-brand-navy/10 text-brand-navy',
           },
         ]
       : []),
@@ -99,7 +99,7 @@ export function QuickActions() {
             description: manageLeave.description,
             to: manageLeave.to,
             icon: CalendarDays,
-            iconClassName: 'bg-emerald-50 text-emerald-600',
+            iconClassName: 'bg-brand-orange/10 text-brand-orange-strong',
           },
         ]
       : []),
@@ -142,7 +142,7 @@ export function QuickActions() {
             description: 'Maintain organisation data',
             to: organizationTo,
             icon: Settings2,
-            iconClassName: 'bg-cyan-50 text-cyan-600',
+            iconClassName: 'bg-brand-orange/10 text-brand-orange-strong',
           },
         ]
       : []),
@@ -150,7 +150,7 @@ export function QuickActions() {
 
   return (
     <Card padded={false} className="flex min-w-0 flex-col overflow-hidden">
-      <div className="flex items-center gap-2 bg-brand-blue px-4 py-3 text-white">
+      <div className="flex items-center gap-2 bg-brand-navy px-4 py-3 text-white">
         <Zap className="h-4 w-4" aria-hidden="true" />
         <h2 className="text-sm font-semibold">Quick Actions</h2>
       </div>
@@ -166,7 +166,7 @@ export function QuickActions() {
               <li key={action.label}>
                 <Link
                   to={action.to}
-                  className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue"
+                  className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-navy"
                 >
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${action.iconClassName}`}

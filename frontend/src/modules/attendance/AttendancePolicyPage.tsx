@@ -205,7 +205,7 @@ export function AttendancePolicyPage() {
             <button
               type="button"
               onClick={() => policyQuery.refetch()}
-              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
             >
               Retry
             </button>
@@ -296,7 +296,7 @@ export function AttendancePolicyPage() {
                 <input
                   type="checkbox"
                   disabled={!canWrite}
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('compOffEnabled')}
                 />
                 Compensatory off enabled
@@ -323,7 +323,7 @@ export function AttendancePolicyPage() {
                 <input
                   type="checkbox"
                   disabled={!canWrite}
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('compOffRequiresApproval')}
                 />
                 Comp-off needs approval
@@ -362,7 +362,7 @@ export function AttendancePolicyPage() {
                       aria-pressed={active}
                       className={`px-3 py-1.5 text-sm font-medium rounded-lg border ${
                         active
-                          ? 'bg-brand-blue text-white border-brand-blue'
+                          ? 'bg-brand-navy text-white border-brand-navy'
                           : 'bg-white text-text-secondary border-border-default hover:bg-surface-hover'
                       } disabled:opacity-60`}
                     >
@@ -402,7 +402,7 @@ export function AttendancePolicyPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+                className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
               >
                 Save policy
               </button>

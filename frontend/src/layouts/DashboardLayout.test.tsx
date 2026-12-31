@@ -1194,25 +1194,25 @@ describe('DashboardLayout exact role sidebars', () => {
     expect(expand.querySelector('.lucide-menu')).not.toBeNull()
   })
 
-  it('uses brand-blue focus rings on light header controls and keeps teal on the navy sidebar', () => {
+  it('uses brand-navy focus rings on light header controls and keeps orange on the navy sidebar', () => {
     authState.user = user({ roles: ['TENANT_ADMIN'], permissions: TENANT_ADMIN_PERMISSIONS })
     renderLayout()
 
     const openNavigation = screen.getByRole('button', { name: 'Open navigation' })
-    expect(openNavigation.className).toContain('focus-visible:outline-brand-blue')
+    expect(openNavigation.className).toContain('focus-visible:outline-brand-navy')
     const collapse = screen.getByRole('button', { name: 'Collapse sidebar' })
-    expect(collapse.className).toContain('focus-visible:outline-brand-blue')
+    expect(collapse.className).toContain('focus-visible:outline-brand-navy')
 
     const header = screen.getByRole('banner')
     const headerAccount = within(header).getByRole('button', { name: /Account menu/ })
-    expect(headerAccount.className).toContain('focus-visible:outline-brand-blue')
+    expect(headerAccount.className).toContain('focus-visible:outline-brand-navy')
 
     const sidebar = screen.getByRole('complementary', { name: 'Primary sidebar' })
     const sidebarAccount = within(sidebar).getByRole('button', { name: /Account menu/ })
-    expect(sidebarAccount.className).toContain('focus-visible:outline-brand-teal')
+    expect(sidebarAccount.className).toContain('focus-visible:outline-brand-orange')
 
-    // Measured non-text contrast: brand-blue on white/surface is above 3:1;
-    // brand-teal on white is below 3:1 and stays only on navy.
+    // Brand navy on white/surface is above 3:1; brand orange on white is
+    // below 3:1 and stays only on the dark sidebar.
     const luminance = (hex: string) => {
       const channels = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255)
       const linear = channels.map((value) =>
@@ -1224,13 +1224,13 @@ describe('DashboardLayout exact role sidebars', () => {
       const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x)
       return (high! + 0.05) / (low! + 0.05)
     }
-    expect(contrast('#0052D4', '#FFFFFF')).toBeGreaterThanOrEqual(3)
-    expect(contrast('#0052D4', '#F8FAFC')).toBeGreaterThanOrEqual(3)
-    expect(contrast('#00D2FF', '#0B132B')).toBeGreaterThanOrEqual(3)
-    expect(contrast('#00D2FF', '#FFFFFF')).toBeLessThan(3)
+    expect(contrast('#013D94', '#FFFFFF')).toBeGreaterThanOrEqual(3)
+    expect(contrast('#013D94', '#F8FAFC')).toBeGreaterThanOrEqual(3)
+    expect(contrast('#FD6E09', '#061A40')).toBeGreaterThanOrEqual(3)
+    expect(contrast('#FD6E09', '#FFFFFF')).toBeLessThan(3)
   })
 
-  it('gives every expanded sidebar control the shared teal focus ring', () => {
+  it('gives every expanded sidebar control the shared orange focus ring', () => {
     authState.user = user({ roles: ['TENANT_ADMIN'], permissions: TENANT_ADMIN_PERMISSIONS })
     renderLayout()
 
@@ -1241,11 +1241,11 @@ describe('DashboardLayout exact role sidebars', () => {
       expect(
         control.className,
         control.getAttribute('aria-label') ?? control.textContent ?? 'control',
-      ).toContain('focus-visible:outline-brand-teal')
+      ).toContain('focus-visible:outline-brand-orange')
     }
   })
 
-  it('gives every collapsed rail and flyout control the shared teal focus ring', async () => {
+  it('gives every collapsed rail and flyout control the shared orange focus ring', async () => {
     authState.user = user({ roles: ['TENANT_ADMIN'], permissions: TENANT_ADMIN_PERMISSIONS })
     window.localStorage.setItem('polar.sidebar.collapsed', 'true')
     const actor = userEvent.setup()
@@ -1258,7 +1258,7 @@ describe('DashboardLayout exact role sidebars', () => {
       expect(
         control.className,
         control.getAttribute('aria-label') ?? control.textContent ?? 'control',
-      ).toContain('focus-visible:outline-brand-teal')
+      ).toContain('focus-visible:outline-brand-orange')
     }
 
     const trigger = sidebar.querySelector<HTMLButtonElement>('[data-flyout-trigger]')
@@ -1270,7 +1270,7 @@ describe('DashboardLayout exact role sidebars', () => {
     const flyoutLinks = Array.from(flyout!.querySelectorAll<HTMLElement>('a[href]'))
     expect(flyoutLinks.length).toBeGreaterThan(0)
     for (const link of flyoutLinks) {
-      expect(link.className).toContain('focus-visible:outline-brand-teal')
+      expect(link.className).toContain('focus-visible:outline-brand-orange')
     }
   })
 

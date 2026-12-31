@@ -70,7 +70,7 @@ export function WelcomeBanner({
   return (
     <section
       aria-labelledby="dashboard-welcome-title"
-      className="relative h-auto overflow-hidden rounded-xl border border-blue-100 bg-sky-50 px-4 py-3 shadow-sm"
+      className="relative h-auto overflow-hidden rounded-xl border border-brand-navy/15 bg-brand-navy/5 px-4 py-3 shadow-sm"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
@@ -79,7 +79,7 @@ export function WelcomeBanner({
             className="text-2xl font-bold tracking-tight text-text-primary"
           >
             {formatTenantGreeting(now, timezone)},{' '}
-            <span className="text-brand-blue">{displayName}</span>!
+            <span className="text-brand-navy">{displayName}</span>!
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
             Here&apos;s what&apos;s happening in your organization today.
@@ -87,11 +87,11 @@ export function WelcomeBanner({
           {overview && <p className="mt-2 text-sm font-medium text-text-primary">{overview}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-text-secondary">
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+              <CalendarDays className="h-3.5 w-3.5 text-brand-navy" aria-hidden="true" />
               {formatTenantDate(now, timezone)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+              <Clock className="h-3.5 w-3.5 text-brand-navy" aria-hidden="true" />
               {formatTenantClock(now, timezone)}
             </span>
           </div>

@@ -400,7 +400,7 @@ export function LeavePoliciesPage() {
           <div className="flex justify-end gap-3">
             <Link
               to={`/dashboard/leave/policies/${policy.leavePolicyId}/workflow`}
-              className="text-brand-blue hover:underline"
+              className="text-brand-navy hover:underline"
             >
               Workflow
             </Link>
@@ -411,7 +411,7 @@ export function LeavePoliciesPage() {
                 setFormError(null)
                 setSuccessMessage(null)
               }}
-              className="text-brand-blue hover:underline"
+              className="text-brand-navy hover:underline"
             >
               Edit
             </button>
@@ -531,7 +531,7 @@ export function LeavePoliciesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('carryForwardEnabled')}
                 />
                 Carry forward enabled
@@ -555,7 +555,7 @@ export function LeavePoliciesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('halfDayAllowed')}
                 />
                 Half-day allowed
@@ -563,7 +563,7 @@ export function LeavePoliciesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('allowsNegativeBalance')}
                 />
                 Allow negative balance
@@ -571,7 +571,7 @@ export function LeavePoliciesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('requiresManagerApproval')}
                 />
                 Manager approval required
@@ -579,7 +579,7 @@ export function LeavePoliciesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('requiresHrFinalApproval')}
                 />
                 HR final approval required
@@ -587,7 +587,7 @@ export function LeavePoliciesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('sandwichRuleEnabled')}
                 />
                 Apply sandwich rule
@@ -598,7 +598,7 @@ export function LeavePoliciesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('active')}
                 />
                 Active
@@ -680,7 +680,7 @@ export function LeavePoliciesPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+              className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
             >
               {editing ? 'Save changes' : 'Create leave policy'}
             </button>
@@ -699,7 +699,7 @@ export function LeavePoliciesPage() {
             <button
               type="button"
               onClick={() => policiesQuery.refetch()}
-              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
             >
               Retry
             </button>

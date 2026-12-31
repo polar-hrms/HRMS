@@ -29,7 +29,7 @@ function ManagerDashboardSkeleton({ name }: { name: string }) {
   const card = 'rounded-xl border border-border-default bg-surface-white p-4 shadow-sm'
   return (
     <div className="space-y-4" aria-busy="true" role="status">
-      <div className="rounded-xl border border-blue-100 bg-sky-50/60 p-4">
+      <div className="rounded-xl border border-brand-navy/15 bg-brand-navy/5 p-4">
         <Skeleton className="h-7 w-56" />
         <Skeleton className="mt-2 h-4 w-72" />
         <Skeleton className="mt-2 h-3 w-64" />
@@ -218,7 +218,7 @@ export function ManagerDashboard() {
           label="Team members"
           value={teamSize}
           icon={Users}
-          tone="blue"
+          tone="navy"
           hint={teamHint}
           to={canReadTeam ? '/dashboard/my-team' : undefined}
         />

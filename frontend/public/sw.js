@@ -2,7 +2,7 @@
  * Security rule: cache static shell assets only.
  * Never cache API responses, personal data, documents or authenticated pages.
  */
-const SHELL_CACHE = 'polar-shell-v1'
+const SHELL_CACHE = 'polar-shell-v2'
 const SHELL_ASSETS = [
   '/',
   '/index.html',

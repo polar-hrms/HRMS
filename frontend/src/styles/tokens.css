@@ -2,10 +2,10 @@
 
 :root {
   /* Brand */
-  --brand-teal: #00d2ff;
-  --brand-blue: #0052d4;
-  --brand-green: #00e676;
-  --brand-navy: #0b132b;
+  --brand-navy: #013d94;
+  --brand-orange: #fd6e09;
+  --brand-orange-strong: #c2410c;
+  --brand-sidebar: #061a40;
 
   /* Surfaces */
   --surface-bg: #f8fafc;
@@ -23,7 +23,7 @@
   --border-subtle: #f1f5f9;
 
   /* Primary brand gradient */
-  --brand-gradient: linear-gradient(90deg, #00d2ff 0%, #0052d4 100%);
+  --brand-gradient: linear-gradient(90deg, #013d94 0%, #c2410c 100%);
 
   /* Radius */
   --radius-input: 8px;
@@ -42,9 +42,9 @@
   /* Sidebar layout and accent tokens (at most six group colours). */
   --sidebar-width-expanded: 188px;
   --sidebar-width-collapsed: 64px;
-  --sidebar-accent-teal: #00d2ff;
+  --sidebar-accent-orange: #fd6e09;
   --sidebar-accent-blue: #60a5fa;
-  --sidebar-accent-green: #00e676;
+  --sidebar-accent-green: #4ade80;
   --sidebar-accent-amber: #fbbf24;
   --sidebar-accent-violet: #a78bfa;
   --sidebar-accent-rose: #fb7185;

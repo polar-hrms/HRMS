@@ -52,7 +52,7 @@ export function ResetPasswordPage() {
         </p>
         <Link
           to="/forgot-password"
-          className="mt-6 inline-block text-sm font-medium text-brand-blue hover:text-brand-blue/80"
+          className="mt-6 inline-block text-sm font-medium text-brand-navy hover:text-brand-navy/80"
         >
           Request a new link
         </Link>
@@ -72,7 +72,7 @@ export function ResetPasswordPage() {
         </p>
         <Link
           to="/login"
-          className="mt-6 inline-block text-sm font-medium text-brand-blue hover:text-brand-blue/80"
+          className="mt-6 inline-block text-sm font-medium text-brand-navy hover:text-brand-navy/80"
         >
           Sign in with your new password
         </Link>
@@ -161,7 +161,7 @@ export function ResetPasswordPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-text-secondary">
-        <Link to="/login" className="font-medium text-brand-blue hover:text-brand-blue/80">
+        <Link to="/login" className="font-medium text-brand-navy hover:text-brand-navy/80">
           Back to sign in
         </Link>
       </p>

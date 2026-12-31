@@ -48,7 +48,7 @@ export function MyTeamPage() {
       render: (employee) => (
         <Link
           to={`/dashboard/employees/${employee.employeeId}`}
-          className="rounded-lg bg-brand-blue/5 px-2 py-1 text-xs font-medium text-brand-blue hover:bg-brand-blue/10"
+          className="rounded-lg bg-brand-navy/5 px-2 py-1 text-xs font-medium text-brand-navy hover:bg-brand-navy/10"
         >
           View
         </Link>

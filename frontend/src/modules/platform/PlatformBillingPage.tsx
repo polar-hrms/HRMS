@@ -134,7 +134,7 @@ export function PlatformBillingPage() {
               </ul>
               <Link
                 to="/dashboard/platform/plans"
-                className="mt-3 inline-block text-sm font-medium text-brand-blue hover:underline"
+                className="mt-3 inline-block text-sm font-medium text-brand-navy hover:underline"
               >
                 Manage subscription plans
               </Link>

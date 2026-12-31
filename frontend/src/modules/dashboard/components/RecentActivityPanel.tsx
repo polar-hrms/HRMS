@@ -80,7 +80,7 @@ export function RecentActivityPanel({
     <Card className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-orange/10 text-brand-orange-strong">
             <Activity className="h-4 w-4" aria-hidden="true" />
           </span>
           <h2 className="text-base font-semibold text-text-primary">Recent Activity</h2>
@@ -88,7 +88,7 @@ export function RecentActivityPanel({
         {canReadAuditLog && (
           <Link
             to="/dashboard/audit-log"
-            className="rounded-sm text-xs font-medium text-brand-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+            className="rounded-sm text-xs font-medium text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
           >
             View all activity
           </Link>
@@ -111,7 +111,7 @@ export function RecentActivityPanel({
                 >
                   <span
                     className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                      DOT_CLASSES[activity.eventType] ?? 'bg-brand-teal'
+                      DOT_CLASSES[activity.eventType] ?? 'bg-brand-orange'
                     }`}
                     aria-hidden="true"
                   />
@@ -126,7 +126,7 @@ export function RecentActivityPanel({
                           {' · '}
                           <Link
                             to={link}
-                            className="rounded-sm font-medium text-brand-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                            className="rounded-sm font-medium text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                           >
                             View record
                           </Link>

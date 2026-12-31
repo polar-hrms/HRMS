@@ -6,7 +6,7 @@ import type { AttendanceTrendPoint } from '../types'
 const SERIES = [
   { key: 'present', label: 'Present', className: 'bg-emerald-500' },
   { key: 'absent', label: 'Absent', className: 'bg-red-500' },
-  { key: 'onLeave', label: 'On Leave', className: 'bg-blue-500' },
+  { key: 'onLeave', label: 'On Leave', className: 'bg-brand-navy' },
   { key: 'notMarked', label: 'Not Marked', className: 'bg-slate-300' },
 ] as const
 

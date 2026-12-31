@@ -68,7 +68,7 @@ export function ApprovalInboxPage() {
             }}
             className={`rounded-lg border px-3 py-2 text-sm font-medium ${
               type === tab.value
-                ? 'border-brand-blue bg-brand-blue text-white'
+                ? 'border-brand-navy bg-brand-navy text-white'
                 : 'border-border-default bg-surface-white text-text-secondary hover:text-text-primary'
             }`}
           >
@@ -133,7 +133,7 @@ export function ApprovalInboxPage() {
                     <td className="py-2 text-right">
                       <Link
                         to={item.deepLink}
-                        className="text-sm font-medium text-brand-blue hover:underline"
+                        className="text-sm font-medium text-brand-navy hover:underline"
                       >
                         Review
                       </Link>

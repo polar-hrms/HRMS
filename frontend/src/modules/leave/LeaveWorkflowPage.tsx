@@ -207,7 +207,7 @@ function WorkflowEditor({
             className="overflow-hidden rounded-xl border border-border-default bg-white"
           >
             <div className="flex flex-wrap items-center gap-3 border-b border-border-subtle bg-surface-bg px-4 py-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-blue text-xs font-semibold text-white">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-navy text-xs font-semibold text-white">
                 {groupIndex + 1}
               </span>
               <div className="min-w-0">
@@ -362,7 +362,7 @@ function WorkflowEditor({
           )}
           <button
             type="button"
-            className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white hover:bg-brand-blue/90 disabled:opacity-60"
+            className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white hover:bg-brand-navy/90 disabled:opacity-60"
             disabled={
               saveMutation.isPending || stages.length === 0 || hasBlankName
             }
@@ -401,7 +401,7 @@ export function LeaveWorkflowPage() {
         />
         <Link
           to="/dashboard/leave/policies"
-          className="inline-block text-sm text-brand-blue hover:underline"
+          className="inline-block text-sm text-brand-navy hover:underline"
         >
           Back to leave policies
         </Link>

@@ -190,7 +190,7 @@ export function LoginPage() {
                 setMfaError(null)
               }}
               disabled={mfaSubmitting}
-              className="w-full text-sm font-medium text-brand-blue hover:underline disabled:opacity-60"
+              className="w-full text-sm font-medium text-brand-navy hover:underline disabled:opacity-60"
             >
               Use a different account
             </button>
@@ -252,7 +252,7 @@ export function LoginPage() {
               </label>
               <Link
                 to="/forgot-password"
-                className="text-sm font-medium text-brand-blue hover:underline"
+                className="text-sm font-medium text-brand-navy hover:underline"
               >
                 Forgot password?
               </Link>
@@ -281,7 +281,7 @@ export function LoginPage() {
               checked={rememberMe}
               onChange={(event) => setRememberMe(event.target.checked)}
               disabled={isSubmitting}
-              className="h-4 w-4 shrink-0 cursor-pointer rounded border-border-default accent-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-4 w-4 shrink-0 cursor-pointer rounded border-border-default accent-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             />
             <label
               htmlFor="rememberMe"
@@ -306,7 +306,7 @@ export function LoginPage() {
                 type="button"
                 onClick={handleResend}
                 disabled={resending}
-                className="mt-2 text-sm font-medium text-brand-blue hover:underline disabled:opacity-60"
+                className="mt-2 text-sm font-medium text-brand-navy hover:underline disabled:opacity-60"
               >
                 {resending ? 'Sending...' : 'Resend verification email'}
               </button>
@@ -338,7 +338,7 @@ export function LoginPage() {
 
           <Link
             to="/register"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-brand-blue/50 bg-surface-white px-4 text-sm font-medium text-brand-blue transition-colors hover:bg-brand-blue/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-brand-navy/50 bg-surface-white px-4 text-sm font-medium text-brand-navy transition-colors hover:bg-brand-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
           >
             <Building2 size={18} aria-hidden="true" />
             Register your organization

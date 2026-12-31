@@ -226,7 +226,7 @@ export function RotationPatternsPage() {
           {canAssign && (
             <button
               type="button"
-              className="text-sm font-medium text-brand-blue hover:underline"
+              className="text-sm font-medium text-brand-navy hover:underline"
               onClick={() => {
                 setAssigning(pattern)
                 setAssignOffset(0)
@@ -239,7 +239,7 @@ export function RotationPatternsPage() {
             <>
               <button
                 type="button"
-                className="text-sm font-medium text-brand-blue hover:underline"
+                className="text-sm font-medium text-brand-navy hover:underline"
                 onClick={() => openEdit(pattern)}
               >
                 Edit
@@ -283,7 +283,7 @@ export function RotationPatternsPage() {
           canWrite ? (
             <button
               type="button"
-              className="inline-flex items-center gap-1 rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white hover:bg-brand-blue/90"
+              className="inline-flex items-center gap-1 rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white hover:bg-brand-navy/90"
               onClick={openCreate}
             >
               <Plus className="h-4 w-4" aria-hidden /> New pattern
@@ -323,7 +323,7 @@ export function RotationPatternsPage() {
             </button>
             <button
               type="button"
-              className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
               disabled={
                 saveMutation.isPending ||
                 sequenceTotal !== draft.cycleDays ||
@@ -442,7 +442,7 @@ export function RotationPatternsPage() {
           ))}
           <button
             type="button"
-            className="text-sm font-medium text-brand-blue hover:underline"
+            className="text-sm font-medium text-brand-navy hover:underline"
             onClick={() =>
               setDraft({
                 ...draft,
@@ -483,7 +483,7 @@ export function RotationPatternsPage() {
             </button>
             <button
               type="button"
-              className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
               disabled={assignMutation.isPending || !assignEmployeeId || !assignFrom}
               onClick={() => assignMutation.mutate()}
             >

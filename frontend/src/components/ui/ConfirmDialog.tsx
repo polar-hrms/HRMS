@@ -84,7 +84,7 @@ export function ConfirmDialog({
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-brand-navy/60"
+        className="absolute inset-0 bg-brand-sidebar/60"
         aria-hidden="true"
         onClick={loading ? undefined : onCancel}
       />

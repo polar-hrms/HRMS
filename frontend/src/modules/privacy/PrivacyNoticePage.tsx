@@ -181,7 +181,7 @@ export function PrivacyNoticePage() {
           />
           <div className="space-y-4 px-5 pb-5">
             <div className="flex items-start gap-3 rounded-lg border border-border-default bg-surface-subtle p-4">
-              <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
+              <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-navy" aria-hidden="true" />
               <p className="whitespace-pre-line text-sm text-text-secondary">{notice.content}</p>
             </div>
             <div>

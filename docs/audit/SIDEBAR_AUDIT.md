@@ -49,9 +49,9 @@ Headline findings ordered by severity:
 5. **SB-ROLE-005 (HIGH):** `PLATFORM_ADMIN` sees tenant `Privacy Notice` and `Erasure Requests` under `My Workspace`.
 6. **SB-WF-002 (HIGH):** `MANAGER` holds `LEAVE_REQUEST_APPROVE` and `ATTENDANCE_REGULARIZATION_REVIEW`, but receives no pending-approval badge because badge visibility requires the admin dashboard role.
 7. **SB-ROLE-007 (HIGH):** `/dashboard/settings/security` has no route guard; the sidebar gate (`MFA_MANAGE` / `PLATFORM_ADMIN`) is bypassable by direct URL.
-8. **SB-VIS-001 (MEDIUM):** Three active styles exist: expanded uses `border-brand-teal bg-brand-teal/15`, collapsed rail uses `bg-white/10` for Dashboard and `bg-brand-teal/15` for groups, flyout uses `bg-white/10`. DESIGN_SYSTEM §4.2 specifies `bg-white/10 + text-white + border-l-4 border-brand-teal`.
+8. **SB-VIS-001 (MEDIUM):** Three active styles exist: expanded uses `border-brand-orange bg-brand-orange/15`, collapsed rail uses `bg-white/10` for Dashboard and `bg-brand-orange/15` for groups, flyout uses `bg-white/10`. DESIGN_SYSTEM §4.2 specifies `bg-white/10 + text-white + border-l-4 border-brand-orange`.
 9. **SB-VIS-003 / SB-VIS-004 (MEDIUM):** Icon colours are about 20 ad-hoc Tailwind hues (not the three brand tokens) and glyphs repeat heavily (`ShieldCheck` ×8, `CalendarDays` ×4, `Clock` ×3, `Wallet` ×3, `Settings2` ×4), making collapsed items indistinguishable.
-10. **SB-A11Y-001 (MEDIUM):** Expanded group buttons and nav links have no visible focus ring. Only collapsed group buttons use `focus-visible:outline-brand-teal`.
+10. **SB-A11Y-001 (MEDIUM):** Expanded group buttons and nav links have no visible focus ring. Only collapsed group buttons use `focus-visible:outline-brand-orange`.
 11. **SB-PERF-003 (MEDIUM):** The badge query is `enabled: false` and reads only the cached `['dashboard','admin']` query. On a direct deep link the count never loads; staleness after approval depends on pages invalidating that key.
 12. **SB-IA-001 (MEDIUM):** `My Workspace` mixes personal self-service (6 items) with DPDP governance (3 items).
 
@@ -475,7 +475,7 @@ Permissions established from seed migrations (abbreviated): TA = TENANT_ADMIN (a
 ### SB-COL-002 — Rail has two active styles
 - **Severity:** MEDIUM
 - **Area:** Collapsed
-- **Where:** `DashboardLayout.tsx:1466-1470` (Dashboard `bg-white/10`), `DashboardLayout.tsx:1529-1535` (group `bg-brand-teal/15`)
+- **Where:** `DashboardLayout.tsx:1466-1470` (Dashboard `bg-white/10`), `DashboardLayout.tsx:1529-1535` (group `bg-brand-orange/15`)
 - **Evidence:** Code and collapsed screenshot (`TENANT_ADMIN-collapsed-flyout-1280.png`): Dashboard active uses white/10; open/active group uses teal tint; flyout active item uses `bg-white/10` (`DashboardLayout.tsx:827`).
 - **Expected:** One canonical active style across expanded, collapsed, and flyout (DESIGN_SYSTEM §4.2: `bg-white/10`, `text-white`, 4 px teal left border).
 - **Actual:** Mixed white/10 and teal/15 fills; no teal left border in collapsed/flyout.
@@ -502,7 +502,7 @@ Permissions established from seed migrations (abbreviated): TA = TENANT_ADMIN (a
 - **Severity:** MEDIUM
 - **Area:** Visual
 - **Where:** `DashboardLayout.tsx:1560-1563` and `1635-1640` (expanded), `1468-1470` and `1531-1533` (collapsed), `826-828` (flyout)
-- **Evidence:** Expanded active: `border-brand-teal bg-brand-teal/15 text-white` (links) and `font-medium` (items only; Dashboard link lacks font-medium). DESIGN_SYSTEM §4.2 specifies `bg-white/10 text-white border-l-4 border-brand-teal`. Collapsed and flyout use `bg-white/10`.
+- **Evidence:** Expanded active: `border-brand-orange bg-brand-orange/15 text-white` (links) and `font-medium` (items only; Dashboard link lacks font-medium). DESIGN_SYSTEM §4.2 specifies `bg-white/10 text-white border-l-4 border-brand-orange`. Collapsed and flyout use `bg-white/10`.
 - **Expected:** Exactly one active style per contract, consistent across modes (task hypothesis 6).
 - **Actual:** Two fills, differing font weights, and no left border in collapsed/flyout. Screenshots confirm a dark teal pill in expanded vs grey-white pill in flyout.
 - **Impact:** Inconsistent state language; WCAG "do not rely on colour alone" is only met in expanded mode via the left border.
@@ -514,7 +514,7 @@ Permissions established from seed migrations (abbreviated): TA = TENANT_ADMIN (a
 - **Severity:** MEDIUM
 - **Area:** Visual
 - **Where:** `DashboardLayout.tsx:105-645` (every `iconClassName`)
-- **Evidence:** Group icons use emerald, purple, amber, pink, indigo, slate, rose. Items use blue, emerald, amber, purple, indigo, pink, teal, rose, sky, violet, fuchsia, cyan, green, orange, lime, red, slate, amber-300, rose-300, violet-300 (20+ variants). DESIGN_SYSTEM §3.1 defines only `brand-teal`, `brand-blue`, `brand-green`, `brand-navy`; §3 says developers must not introduce arbitrary colours.
+- **Evidence:** Group icons use emerald, purple, amber, pink, indigo, slate, rose. Items use blue, emerald, amber, purple, indigo, pink, teal, rose, sky, violet, fuchsia, cyan, green, orange, lime, red, slate, amber-300, rose-300, violet-300 (20+ variants). DESIGN_SYSTEM §3.1 defines only `brand-navy`, `brand-orange`, `brand-orange-strong`, `brand-sidebar`; §3 says developers must not introduce arbitrary colours.
 - **Expected:** Token-based palette; no more than a small defined hue set.
 - **Actual:** Inline Tailwind colour classes per item, not tokens.
 - **Impact:** Visual noise, inconsistent contrast, harder theming; violates §3.
@@ -588,11 +588,11 @@ Permissions established from seed migrations (abbreviated): TA = TENANT_ADMIN (a
 - **Severity:** MEDIUM
 - **Area:** A11y
 - **Where:** `DashboardLayout.tsx:1580-1650` (expanded buttons/links), `1460-1465` (collapsed Dashboard link)
-- **Evidence:** Only collapsed group button has `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal` (`DashboardLayout.tsx:1530`). Expanded group button, expanded NavLinks, collapsed Dashboard NavLink, flyout links have no focus-visible classes.
+- **Evidence:** Only collapsed group button has `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange` (`DashboardLayout.tsx:1530`). Expanded group button, expanded NavLinks, collapsed Dashboard NavLink, flyout links have no focus-visible classes.
 - **Expected:** DESIGN_SYSTEM §14.3 visible focus indicators on all interactive elements; §14.2 keyboard navigation.
 - **Actual:** Keyboard focus is invisible or browser-default on most sidebar controls.
 - **Impact:** Keyboard users lose their place; fails WCAG 2.2.7/2.4.7.
-- **Fix (proposed):** Apply one shared focus-visible ring token to every sidebar control (expanded/collapsed/flyout/drawer), using brand-teal with offset on navy.
+- **Fix (proposed):** Apply one shared focus-visible ring token to every sidebar control (expanded/collapsed/flyout/drawer), using brand-orange with offset on navy.
 - **Effort:** S
 - **Approval needed:** no
 
@@ -887,7 +887,7 @@ screenshot; **Partial** = only part of the finding is addressed; **Not verified*
 | SB-VIS-005 | `DashboardLayout.tsx:1569,1586`; `docs/DESIGN_SYSTEM.md:114-125,156,162,166` | `documents every referenced /brand asset in DESIGN_SYSTEM section 2 and ships each file`; `TENANT_ADMIN-expanded-1440.png`; `PLATFORM_ADMIN-collapsed-1280.png` | Fixed |
 | SB-VIS-006 | `DashboardLayout.tsx:763-805` | `shows the date as DD-MM-YYYY in the sidebar top block` | Fixed |
 | SB-VIS-007 | `DashboardLayout.tsx:1443,1466,1922-1928` | `exposes a skip link and an account menu with sign out`; `HR_ADMIN-expanded-1440.png` | Fixed |
-| SB-A11Y-001 | `DashboardLayout.tsx:109-116,1596,1611,1624,1672,1739,1770,1805,1848,1899,1923,1976,1985,2042`; `frontend/src/components/ui/Menu.tsx:144` | `gives every expanded sidebar control the shared teal focus ring`; `gives every collapsed rail and flyout control the shared teal focus ring`; `uses brand-blue focus rings on light header controls and keeps teal on the navy sidebar`; `uses the darker brand-blue focus ring on menu items on the light panel`; e2e `shows visible focus rings on expanded, collapsed and flyout sidebar controls` | Fixed |
+| SB-A11Y-001 | `DashboardLayout.tsx:109-116,1596,1611,1624,1672,1739,1770,1805,1848,1899,1923,1976,1985,2042`; `frontend/src/components/ui/Menu.tsx:144` | `gives every expanded sidebar control the shared teal focus ring`; `gives every collapsed rail and flyout control the shared teal focus ring`; `uses brand-navy focus rings on light header controls and keeps teal on the navy sidebar`; `uses the darker brand-navy focus ring on menu items on the light panel`; e2e `shows visible focus rings on expanded, collapsed and flyout sidebar controls` | Fixed |
 | SB-A11Y-002 | `DashboardLayout.tsx:1646,1952` | `names the sidebar landmark Primary sidebar and the nav Main navigation` | Fixed |
 | SB-A11Y-003 | `DashboardLayout.tsx:811-829,1657-1661,1691-1697,1816` | `announces pending approval counts in a polite live region`; e2e `announces approval counts in a polite live region`; `shows per-item counts on Leave Approvals and Regularization Review` | Fixed |
 | SB-A11Y-004 | `DashboardLayout.tsx:1699,1794` | Exact-role tests read `heading` level 3 via `visibleSidebarGroups`; e2e `collapsed sidebar and open flyout have no serious or critical axe violations` | Fixed |

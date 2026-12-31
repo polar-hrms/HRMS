@@ -56,9 +56,9 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       <div className="relative flex w-full flex-col overflow-hidden px-6 pb-10 pt-10 sm:px-12 lg:w-[48%] lg:justify-center lg:px-14 lg:pb-24 lg:pt-14 xl:px-20">
         {/* Decorative brand curves */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-40 -top-44 h-[420px] w-[420px] rounded-full border-[56px] border-brand-teal/10" />
-          <div className="absolute -left-24 -top-28 h-80 w-80 rounded-full bg-gradient-to-br from-brand-teal/10 via-brand-blue/5 to-transparent blur-2xl" />
-          <div className="absolute -bottom-44 -right-32 h-[360px] w-[360px] rounded-full border-[46px] border-brand-blue/[0.06]" />
+          <div className="absolute -left-40 -top-44 h-[420px] w-[420px] rounded-full border-[56px] border-brand-orange/10" />
+          <div className="absolute -left-24 -top-28 h-80 w-80 rounded-full bg-gradient-to-br from-brand-orange/10 via-brand-navy/5 to-transparent blur-2xl" />
+          <div className="absolute -bottom-44 -right-32 h-[360px] w-[360px] rounded-full border-[46px] border-brand-navy/[0.06]" />
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[400px] flex-1 flex-col lg:flex-none">
@@ -76,7 +76,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       </div>
 
       {/* Branding column */}
-      <aside className="relative hidden overflow-hidden bg-brand-navy lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[52%] lg:flex-col lg:px-14 lg:py-14 xl:px-16">
+      <aside className="relative hidden overflow-hidden bg-brand-sidebar lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[52%] lg:flex-col lg:px-14 lg:py-14 xl:px-16">
         <img
           src="/brand/auth-workspace.jpg"
           alt=""
@@ -85,14 +85,14 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-brand-navy via-brand-navy/85 to-brand-blue/55"
+          className="absolute inset-0 bg-gradient-to-br from-brand-sidebar via-brand-sidebar/85 to-brand-navy/55"
         />
 
         {/* Decorative brand arcs */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-24 -top-32 h-[360px] w-[360px] rounded-full border-[52px] border-brand-teal/25" />
+          <div className="absolute -right-24 -top-32 h-[360px] w-[360px] rounded-full border-[52px] border-brand-orange/25" />
           <div className="absolute -right-40 -top-44 h-[520px] w-[520px] rounded-full border border-white/10" />
-          <div className="absolute -bottom-48 -left-32 h-[440px] w-[440px] rounded-full border-[60px] border-brand-blue/30" />
+          <div className="absolute -bottom-48 -left-32 h-[440px] w-[440px] rounded-full border-[60px] border-brand-navy/30" />
         </div>
 
         {/* Floating workspace preview */}
@@ -102,7 +102,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         >
           <div className="ml-auto w-48 -rotate-6 rounded-2xl border border-white/25 bg-white/15 p-4 shadow-2xl backdrop-blur-md">
             <div className="flex items-center gap-3">
-              <span className="h-10 w-10 rounded-full bg-gradient-to-br from-brand-teal/70 to-brand-blue/70 ring-2 ring-white/30" />
+              <span className="h-10 w-10 rounded-full bg-gradient-to-br from-brand-orange/70 to-brand-navy/70 ring-2 ring-white/30" />
               <div className="flex-1 space-y-2">
                 <span className="block h-2 w-20 rounded-full bg-white/60" />
                 <span className="block h-2 w-12 rounded-full bg-white/30" />
@@ -118,28 +118,28 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           <div className="relative -mr-2 -mt-14 ml-auto w-52 rotate-3 rounded-2xl border border-white/25 bg-white/15 p-3 shadow-2xl backdrop-blur-md">
             <div className="mb-2 flex items-center justify-between">
               <span className="h-2 w-14 rounded-full bg-white/50" />
-              <span className="h-2 w-6 rounded-full bg-brand-teal/70" />
+              <span className="h-2 w-6 rounded-full bg-brand-orange/70" />
             </div>
             <div className="grid grid-cols-7 gap-1">
               {Array.from({ length: 21 }).map((_, index) => (
                 <span
                   key={index}
                   className={`aspect-square rounded-[3px] ${
-                    index === 9 ? 'bg-brand-teal/80' : 'bg-white/20'
+                    index === 9 ? 'bg-brand-orange/80' : 'bg-white/20'
                   }`}
                 />
               ))}
             </div>
           </div>
 
-          <div className="absolute -bottom-5 left-10 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-blue text-white shadow-xl ring-1 ring-white/40">
+          <div className="absolute -bottom-5 left-10 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-navy text-white shadow-xl ring-1 ring-white/40">
             <Users size={24} aria-hidden="true" />
           </div>
         </div>
 
         {/* Parent organization brand */}
         <div className="relative z-10 flex items-center gap-3.5">
-          <span className="relative block h-16 w-16 overflow-hidden rounded-xl border border-white/15 bg-brand-navy shadow-lg ring-1 ring-white/10">
+          <span className="relative block h-16 w-16 overflow-hidden rounded-xl border border-white/15 bg-brand-sidebar shadow-lg ring-1 ring-white/10">
             <img
               src="/brand/polar-org-logo.png"
               alt="Polar"
@@ -159,7 +159,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           <h2 className="max-w-[480px] text-4xl font-bold leading-[1.12] tracking-tight text-white">
             {content.title}{' '}
             {content.highlight && (
-              <span className="text-brand-teal">{content.highlight}</span>
+              <span className="text-brand-orange">{content.highlight}</span>
             )}
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75">
@@ -169,7 +169,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           <ul className="mt-10 space-y-5">
             {AUTH_FEATURES.map(({ Icon, label }) => (
               <li key={label} className="flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand-teal/25 bg-brand-blue/25 text-brand-teal shadow-sm backdrop-blur">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand-orange/25 bg-brand-navy/25 text-brand-orange shadow-sm backdrop-blur">
                   <Icon size={20} strokeWidth={2} aria-hidden="true" />
                 </span>
                 <span className="max-w-[200px] text-sm font-medium leading-snug text-white/90">
@@ -182,7 +182,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
 
         {/* Product footer */}
         <div className="relative z-10 mt-auto flex items-center gap-3 border-t border-white/15 pt-6">
-          <span aria-hidden="true" className="h-px w-8 shrink-0 bg-brand-teal/60" />
+          <span aria-hidden="true" className="h-px w-8 shrink-0 bg-brand-orange/60" />
           <p className="text-xs text-white/60">
             POLAR HRMS — A modern HR solution engineered by Polar for a smarter workplace.
           </p>

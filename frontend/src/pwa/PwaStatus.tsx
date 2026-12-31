@@ -56,7 +56,7 @@ export function InstallPrompt() {
       <span>Install POLAR HRMS on this device for faster access.</span>
       <button
         type="button"
-        className="font-medium text-brand-blue hover:underline"
+        className="font-medium text-brand-navy hover:underline"
         onClick={() => {
           void promptEvent.prompt()
           setDismissed(true)

@@ -156,7 +156,7 @@ export function ReportSchedulesPanel() {
           createMutation.isPending || !reportCode.trim() || !recipients.trim()
         }
         onClick={() => createMutation.mutate()}
-        className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white hover:bg-brand-blue/90 disabled:opacity-60"
+        className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white hover:bg-brand-navy/90 disabled:opacity-60"
       >
         Create schedule
       </button>
@@ -184,7 +184,7 @@ export function ReportSchedulesPanel() {
                   type="button"
                   onClick={() => runMutation.mutate(schedule.scheduleId)}
                   disabled={runMutation.isPending}
-                  className="text-brand-blue hover:underline disabled:opacity-60"
+                  className="text-brand-navy hover:underline disabled:opacity-60"
                 >
                   Run now
                 </button>

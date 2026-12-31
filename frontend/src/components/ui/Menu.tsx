@@ -141,7 +141,7 @@ export function Menu({
                   item.onSelect()
                   close()
                 }}
-                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
+                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy ${
                   item.destructive ? 'text-red-700' : 'text-text-primary'
                 } ${item.className ?? ''}`}
               >

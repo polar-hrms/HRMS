@@ -167,8 +167,8 @@ export function ReportsPage() {
               aria-pressed={item.code === activeCode}
               className={`rounded-lg border p-3 text-left text-sm ${
                 item.code === activeCode
-                  ? 'border-brand-blue bg-blue-50'
-                  : 'border-border-default bg-white hover:border-brand-blue'
+                  ? 'border-brand-navy bg-brand-navy/5'
+                  : 'border-border-default bg-white hover:border-brand-navy'
               }`}
             >
               <span className="block font-medium text-text-primary">{item.title}</span>
@@ -237,7 +237,7 @@ export function ReportsPage() {
         </label>
         <button
           type="submit"
-          className="rounded-lg bg-brand-blue px-3 py-2 text-sm font-medium text-white hover:bg-brand-blue/90"
+          className="rounded-lg bg-brand-navy px-3 py-2 text-sm font-medium text-white hover:bg-brand-navy/90"
         >
           Apply filters
         </button>
