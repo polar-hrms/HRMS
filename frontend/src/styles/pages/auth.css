@@ -1,0 +1,12 @@
+/* Authentication screens (Section 8.1 of docs/DESIGN_SYSTEM.md).
+   Split-screen structure lives in layouts/AuthLayout.tsx; only the
+   pieces that Tailwind utilities do not express cleanly live here. */
+
+.auth-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-default);
+}

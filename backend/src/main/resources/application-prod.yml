@@ -1,0 +1,82 @@
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+management:
+  # SEC-004: a dedicated management listener bound to loopback. A Prometheus
+  # agent on the same host scrapes it directly; it is never reachable from
+  # another machine. Do not change the address without adding an authenticated
+  # scrape path. See docs/OPERATIONS.md.
+  server:
+    port: ${MANAGEMENT_PORT:9090}
+    address: ${MANAGEMENT_ADDRESS:127.0.0.1}
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    tags:
+      application: polar-hrms
+
+app:
+  demo:
+    # Belt-and-braces: @Profile("!prod") already excludes this profile.
+    seed-enabled: false
+  security:
+    public-api-docs: false
+    # Safe only because management.server.address is loopback above.
+    metrics-public: true
+    rate-limit:
+      enabled: ${RATE_LIMIT_ENABLED:true}
+  tenant:
+    test-header:
+      enabled: false
+  email:
+    provider: smtp
+    capture-enabled: false
+    # Production always requires email verification; this literal value cannot
+    # be overridden by EMAIL_VERIFICATION_REQUIRED. Startup also rejects false.
+    verification-required: true
+    from: ${MAIL_FROM}
+  auth:
+    refresh-cookie-secure: true
+  scheduler:
+    enabled: ${SCHEDULER_ENABLED:false}
+
+spring:
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  # SEC-005: this profile name is load-bearing. HSTS, CSP, the tenant-header
+  # rejection filter, the secure refresh cookie and the SMTP requirement are
+  # all keyed off the literal active profile "prod". Any other profile name
+  # (including none) silently loses that baseline. DEPLOYMENT.md records this
+  # as a precondition; a startup assertion is scheduled in Phase F.
+  # TLS can terminate in Spring or at the reverse proxy. Set TLS_ENABLED=true
+  # and provide the paths when Spring terminates TLS; otherwise keep this false
+  # and let the proxy set X-Forwarded-Proto.
+  ssl:
+    enabled: ${TLS_ENABLED:false}
+    certificate: ${TLS_CERT_PATH:}
+    certificate-private-key: ${TLS_KEY_PATH:}
+  forward-headers-strategy: framework
+
+logging:
+  level:
+    com.polar.hrms: INFO
+    org.springframework.web: INFO
