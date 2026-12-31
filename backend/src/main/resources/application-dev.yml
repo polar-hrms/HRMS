@@ -1,0 +1,42 @@
+spring:
+  jpa:
+    show-sql: true
+  flyway:
+    enabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  encryption:
+    # Local development only. Production must set APP_ENCRYPTION_MASTER_KEY to a
+    # secret 32-byte base64 value; the application refuses to start otherwise.
+    master-key: ${APP_ENCRYPTION_MASTER_KEY:drDuw5vrRXypvq7KfKilnNKxFMxn5g+tCHPNdaUe/Kc=}
+  security:
+    public-api-docs: true
+  tenant:
+    test-header:
+      enabled: true
+  email:
+    provider: logging
+    capture-enabled: true
+    # Dev convenience: registration marks the admin verified and skips the
+    # verification email so /register -> login works immediately. Set
+    # EMAIL_VERIFICATION_REQUIRED=true to exercise the verification flow.
+    verification-required: ${EMAIL_VERIFICATION_REQUIRED:false}
+  auth:
+    refresh-cookie-secure: false
+
+logging:
+  level:
+    com.polar.hrms: DEBUG
+    org.springframework.web: DEBUG

@@ -1,0 +1,12 @@
+# Keep the files that CI compares byte-for-byte deterministic on every OS.
+# The OpenAPI baseline is generated with LF and workflows/scripts must run with
+# LF so GitHub Actions and Windows Git Bash see the same content.
+.github/workflows/*.yml text eol=lf
+scripts/*.sh text eol=lf
+docs/audit/openapi.json text eol=lf
+database/*.sh text eol=lf
+frontend/package-lock.json text eol=lf
+.env.example text eol=lf
+backend/.env.example text eol=lf
+database/.env.example text eol=lf
+frontend/.env.example text eol=lf

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: polar-hrms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: polar_hrms
+      POSTGRES_USER: polar_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - polar_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U polar_app -d polar_hrms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  polar_postgres_data:

@@ -1,0 +1,78 @@
+/*
+ * Shared primitives are React components in `src/components/ui` (DS-001).
+ * The former `.card`, `.btn-*` and `.badge-*` classes had zero usages and were
+ * removed; keeping a second, unused styling layer is what produced 114 literal
+ * card wrappers. Only the field classes and the base table typography remain.
+ */
+
+@layer components {
+  .label {
+    @apply mb-1 block text-sm font-medium text-text-secondary;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-border-default px-3 py-2 text-sm text-text-primary transition-shadow placeholder:text-text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-blue disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-text-muted;
+  }
+}
+
+@layer base {
+  /* Tables (Section 7.5). Header, row and cell defaults apply across modules. */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background-color: var(--surface-bg);
+  }
+
+  thead th {
+    padding: 0.45rem 0.675rem;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 0.45rem 0.675rem;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--text-primary);
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color 0.15s ease;
+  }
+
+  tbody tr:hover {
+    background-color: var(--surface-hover);
+  }
+
+  tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  /* Accessible focus indicator (Section 14.3). */
+  :focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
+
+  /* Respect reduced-motion preferences (Section 18.2). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

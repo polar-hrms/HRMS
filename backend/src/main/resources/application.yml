@@ -1,0 +1,203 @@
+spring:
+  application:
+    name: polar-hrms
+  profiles:
+    default: dev
+  datasource:
+    # Application runtime connection. This is intentionally separate from the
+    # Flyway owner credentials below.
+    url: ${DB_URL}
+    username: ${APP_DB_RUNTIME_USERNAME}
+    password: ${APP_DB_RUNTIME_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jackson:
+    time-zone: Asia/Kolkata
+    use-jackson2-defaults: true
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        type:
+          json_format_mapper: org.hibernate.type.format.jackson.Jackson3JsonFormatMapper
+        jdbc:
+          time_zone: Asia/Kolkata
+  servlet:
+    multipart:
+      # Employee import enforces its own 5 MB limit with a 400 error envelope.
+      max-file-size: 6MB
+      max-request-size: 7MB
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    # Flyway must use the owner credentials (polar_app locally), not the
+    # restricted runtime credentials used by the application datasource.
+    url: ${DB_URL}
+    user: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    # Flyway uses #{...} so its placeholders cannot collide with Spring's ${...}.
+    placeholder-prefix: '#{'
+    placeholder-suffix: '}'
+    placeholders:
+      runtimePassword: ${APP_DB_RUNTIME_PASSWORD}
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    db:
+      enabled: true
+
+app:
+  platform:
+    # Task 1: require platform operators to enrol MFA before using the
+    # platform console. Tenant MFA behaviour is unchanged. APP_PLATFORM_MFA_REQUIRED=false
+    # skips forced enrolment for platform operators only and logs a startup warning.
+    mfa-required: ${APP_PLATFORM_MFA_REQUIRED:true}
+  demo:
+    # Non-production only. Creates the polar-demo tenant on startup when it
+    # is missing (see DemoTenantSeeder). Default off; local start scripts turn
+    # it on (PA-02).
+    seed-enabled: ${DEMO_SEED_ENABLED:false}
+    # Password for the demo accounts. Required when demo seeding is enabled.
+    admin-password: ${DEMO_ADMIN_PASSWORD:}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  encryption:
+    # Base64-encoded 32-byte AES-256 master key. Required outside the dev
+    # profile; the dev profile supplies a documented local-only default.
+    master-key: ${APP_ENCRYPTION_MASTER_KEY:}
+  security:
+    public-api-docs: false
+    # SEC-004: metric endpoints are authenticated unless a separate, loopback-
+    # bound management listener is configured (see application-prod.yml).
+    metrics-public: false
+    rate-limit:
+      # Per-IP in-memory fixed windows. Disable only for automated test runs.
+      enabled: ${RATE_LIMIT_ENABLED:true}
+      # Comma-separated proxy addresses whose X-Forwarded-For header is trusted.
+      # Empty means the socket peer address is always used (PA-03).
+      trusted-proxies: ${RATE_LIMIT_TRUSTED_PROXIES:}
+  test:
+    # Marks this process as an isolated disposable test stack. The Playwright
+    # global setup refuses to run against a backend that does not return this
+    # marker as true. Never enable it on the persistent dev stack.
+    disposable: ${DISPOSABLE_STACK:false}
+  tenant:
+    # Test-only tenant header. Never enabled in prod.
+    test-header:
+      enabled: false
+  jwt:
+    secret: ${JWT_SECRET}
+    access-ttl-minutes: 15
+    refresh-ttl-days: 7
+    issuer: polar-hrms
+  auth:
+    verification-token-ttl-hours: 24
+    password-reset-token-ttl-minutes: 60
+    frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:5173}
+  email:
+    provider: ${EMAIL_PROVIDER:logging}
+    capture-enabled: false
+    # When true, registration creates an unverified admin and sends a 24 h
+    # verification link; login is blocked until verified. Defaults to true;
+    # the dev profile defaults it to false and the prod profile forces true.
+    verification-required: ${EMAIL_VERIFICATION_REQUIRED:true}
+  storage:
+    # GAP-M4-02 local file storage root. Empty uses a folder under the system
+    # temp directory; production should set APP_STORAGE_ROOT to persistent disk.
+    root: ${APP_STORAGE_ROOT:}
+    max-bytes: ${APP_STORAGE_MAX_BYTES:5242880}
+  offboarding:
+    # GAP-M2-04: permanent tenant purge stays disabled unless an operator
+    # explicitly enables it after legal and backup checks.
+    purge-enabled: ${OFFBOARDING_PURGE_ENABLED:false}
+  employee:
+    # Employee creation rejects a date of joining further in the future than
+    # this many days. Configurable per environment.
+    date-of-joining-lookahead-days: ${EMPLOYEE_JOINING_LOOKAHEAD_DAYS:30}
+  shift:
+    # Reassigning a shift with a later effective-from date closes the previous
+    # open assignment on the day before the new assignment starts.
+    auto-close-previous-on-reassign: ${SHIFT_AUTO_CLOSE_PREVIOUS_ON_REASSIGN:true}
+  scheduler:
+    # Cron dispatch is off until backups are verified in prod (D-56).
+    enabled: ${SCHEDULER_ENABLED:false}
+    auto-absent-cron: "${SCHEDULER_AUTO_ABSENT_CRON:0 15 2 * * *}"
+    leave-accrual-cron: "${SCHEDULER_LEAVE_ACCRUAL_CRON:0 30 2 1 * *}"
+    retention-cron: "${SCHEDULER_RETENTION_CRON:0 0 3 * * *}"
+    data-retention-cron: "${SCHEDULER_DATA_RETENTION_CRON:0 30 3 * * *}"
+    breach-reminder-cron: "${SCHEDULER_BREACH_REMINDER_CRON:0 0 8 * * *}"
+    document-expiry-cron: "${SCHEDULER_DOCUMENT_EXPIRY_CRON:0 0 7 * * *}"
+    leave-escalation-cron: "${SCHEDULER_LEAVE_ESCALATION_CRON:0 */30 * * * *}"
+    leave-carry-forward-cron: "${SCHEDULER_LEAVE_CARRY_FORWARD_CRON:0 45 2 1 1 *}"
+    overtime-calculation-cron: "${SCHEDULER_OVERTIME_CALCULATION_CRON:0 10 1 * * *}"
+    missing-punch-detection-cron: "${SCHEDULER_MISSING_PUNCH_DETECTION_CRON:0 5 1 * * *}"
+    subscription-trial-reminder-cron: "${SCHEDULER_SUBSCRIPTION_TRIAL_REMINDER_CRON:0 0 9 * * *}"
+  audit:
+    # DPDP retention window for tenant audit events (GAP-012). 0 disables the
+    # purge job; platform-level events are not tenant data and are not purged.
+    retention-days: ${AUDIT_RETENTION_DAYS:365}
+  privacy:
+    retention:
+      # GAP-M10-04 / owner decision 4: dry-run is the default for the data
+      # retention job; set DATA_RETENTION_DRY_RUN=false to enable destructive purge.
+      dry-run: ${DATA_RETENTION_DRY_RUN:true}
+      batch-size: ${DATA_RETENTION_BATCH_SIZE:500}
+    breach:
+      # GAP-M10-05: configurable breach notification deadlines (hours/days)
+      # documented in docs/OPERATIONS.md; legal/owner review can adjust.
+      board-notification-hours: ${BREACH_BOARD_NOTIFICATION_HOURS:0}
+      detailed-report-days: ${BREACH_DETAILED_REPORT_DAYS:3}
+      cert-in-hours: ${BREACH_CERT_IN_HOURS:6}
+      dpdp-detailed-hours: ${BREACH_DPDP_DETAILED_HOURS:72}
+  billing:
+    # Part A: Razorpay TEST keys come from environment variables only and are
+    # never logged or returned. Live payments are enabled only after the owner
+    # confirms the billing settings in the platform console.
+    razorpay-key-id: ${RAZORPAY_KEY_ID:}
+    razorpay-key-secret: ${RAZORPAY_KEY_SECRET:}
+    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    razorpay-api-base: ${RAZORPAY_API_BASE:https://api.razorpay.com/v1}
+    # Simulated payments are off by default and must be enabled explicitly in
+    # local/test environments. Startup refuses true in the prod profile and
+    # requires an explicit BILLING_SIMULATED_SECRET (no default secret).
+    simulation-enabled: ${BILLING_SIMULATION_ENABLED:false}
+    simulated-secret: ${BILLING_SIMULATED_SECRET:}
+    # Owner switch for live Razorpay keys. Off by default; LIVE also requires
+    # the platform setting billing.mode=LIVE, billing.live_enabled=true, real
+    # confirmed supplier fields and no dummy values.
+    live-enabled: ${BILLING_LIVE_ENABLED:false}
+    # G-11 auto-pay feature flag. Off by default; requires TEST keys only in
+    # this release and the platform setting billing.autopay_enabled=true.
+    autopay-enabled: ${BILLING_AUTOPAY_ENABLED:false}
+  leave:
+    # Maximum calendar span of a single leave application.
+    max-request-days: ${LEAVE_MAX_REQUEST_DAYS:30}
+    # A leave request may not start further than this many days in the past.
+    max-lookback-days: ${LEAVE_MAX_LOOKBACK_DAYS:90}
+    # Self-approval is disabled by default; enabling it must be a deliberate
+    # environment decision, never a side effect of a missing value.
+    allow-self-approval: ${LEAVE_ALLOW_SELF_APPROVAL:false}
+
+logging:
+  level:
+    com.polar.hrms: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
