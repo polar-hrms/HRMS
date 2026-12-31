@@ -1924,6 +1924,9 @@ function Main {
         }
 
         try {
+            # Reload .env files before every menu action so edits made while the
+            # menu is open (including shared DB credentials) take effect immediately.
+            Load-EnvFiles
             Invoke-MenuAction -Choice $number
         } catch {
             $code = Get-ErrorExitCode $_
