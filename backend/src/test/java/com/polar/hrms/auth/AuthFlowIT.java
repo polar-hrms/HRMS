@@ -771,7 +771,7 @@ class AuthFlowIT extends AbstractPostgresIT {
             headers.setBearerAuth(accessToken);
         }
         if (refreshCookie != null) {
-            headers.set(HttpHeaders.COOKIE, "refresh_token=" + refreshCookie);
+            headers.set(HttpHeaders.COOKIE, "polar_refresh_token=" + refreshCookie);
         }
         return headers;
     }
@@ -780,16 +780,16 @@ class AuthFlowIT extends AbstractPostgresIT {
         List<String> setCookies = response.getHeaders().get(HttpHeaders.SET_COOKIE);
         assertThat(setCookies).isNotNull();
         return setCookies.stream()
-                .filter(value -> value.startsWith("refresh_token="))
+                .filter(value -> value.startsWith("polar_refresh_token="))
                 .findFirst()
-                .orElseThrow(() -> new AssertionError("Missing refresh_token Set-Cookie header"));
+                .orElseThrow(() -> new AssertionError("Missing polar_refresh_token Set-Cookie header"));
     }
 
     private String refreshCookie(ResponseEntity<?> response) {
         String setCookie = refreshSetCookie(response);
         int separator = setCookie.indexOf(';');
         String pair = separator >= 0 ? setCookie.substring(0, separator) : setCookie;
-        return pair.substring("refresh_token=".length());
+        return pair.substring("polar_refresh_token=".length());
     }
 
     private String capturedToken(String email, String type) {

@@ -54,7 +54,7 @@ import java.util.List;
 @RequestMapping("/api/v1/auth")
 public class AuthController {
 
-    public static final String REFRESH_COOKIE = "refresh_token";
+    public static final String REFRESH_COOKIE = "polar_refresh_token";
     private static final String REFRESH_COOKIE_PATH = "/api/v1/auth";
 
     private final AuthService authService;

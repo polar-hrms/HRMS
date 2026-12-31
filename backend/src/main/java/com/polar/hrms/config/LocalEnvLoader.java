@@ -28,7 +28,11 @@ public final class LocalEnvLoader {
             "DB_PASSWORD",
             "APP_DB_RUNTIME_USERNAME",
             "APP_DB_RUNTIME_PASSWORD",
-            "APP_STORAGE_ROOT");
+            "APP_STORAGE_ROOT",
+            "DB_PORT",
+            "BACKEND_PORT",
+            "FRONTEND_PORT",
+            "MANAGEMENT_PORT");
 
     private LocalEnvLoader() {
     }

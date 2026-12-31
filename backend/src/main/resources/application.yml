@@ -49,7 +49,7 @@ spring:
       runtimePassword: ${APP_DB_RUNTIME_PASSWORD}
 
 server:
-  port: 8080
+  port: ${BACKEND_PORT:18080}
 
 management:
   endpoints:
@@ -77,10 +77,10 @@ app:
     # Password for the demo accounts. Required when demo seeding is enabled.
     admin-password: ${DEMO_ADMIN_PASSWORD:}
   cors:
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:${FRONTEND_PORT:15173}}
   encryption:
-    # Base64-encoded 32-byte AES-256 master key. Required outside the dev
-    # profile; the dev profile supplies a documented local-only default.
+    # Base64-encoded 32-byte AES-256 master key. Required in every profile;
+    # generate a unique key per installation and never commit it.
     master-key: ${APP_ENCRYPTION_MASTER_KEY:}
   security:
     public-api-docs: false
@@ -110,7 +110,7 @@ app:
   auth:
     verification-token-ttl-hours: 24
     password-reset-token-ttl-minutes: 60
-    frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:5173}
+    frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:${FRONTEND_PORT:15173}}
   email:
     provider: ${EMAIL_PROVIDER:logging}
     capture-enabled: false

@@ -1,4 +1,6 @@
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
+import { loadEnv } from 'vite'
 import { defineConfig, type Plugin } from 'vitest/config'
 
 // Production CSP for the built app shell. Dev keeps Vite HMR unrestricted.
@@ -34,61 +36,68 @@ function cspPlugin(): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), cspPlugin()],
-  server: {
-    port: 5173,
-    strictPort: true,
-  },
-  build: {
-    rolldownOptions: {
-      output: {
-        codeSplitting: {
-          groups: [
-            {
-              name: 'vendor-react',
-              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
-              priority: 30,
-            },
-            {
-              name: 'vendor-router',
-              test: /node_modules[\\/](react-router|react-router-dom)[\\/]/,
-              priority: 25,
-            },
-            {
-              name: 'vendor-query',
-              test: /node_modules[\\/]@tanstack[\\/]/,
-              priority: 25,
-            },
-            {
-              name: 'vendor-forms',
-              test: /node_modules[\\/](react-hook-form|@hookform|zod)[\\/]/,
-              priority: 25,
-            },
-            {
-              name: 'vendor-http',
-              test: /node_modules[\\/]axios[\\/]/,
-              priority: 25,
-            },
-            {
-              name: 'vendor-icons',
-              test: /node_modules[\\/]lucide-react[\\/]/,
-              priority: 25,
-            },
-            {
-              name: 'vendor',
-              test: /node_modules[\\/]/,
-              priority: 10,
-            },
-          ],
+export default defineConfig(({ mode }) => {
+  const repoRoot = fileURLToPath(new URL('..', import.meta.url))
+  const rootEnv = loadEnv(mode, repoRoot, 'FRONTEND_PORT')
+  const frontendPort =
+    Number(process.env.FRONTEND_PORT || rootEnv.FRONTEND_PORT) || 15173
+
+  return {
+    plugins: [react(), cspPlugin()],
+    server: {
+      port: frontendPort,
+      strictPort: true,
+    },
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-react',
+                test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority: 30,
+              },
+              {
+                name: 'vendor-router',
+                test: /node_modules[\\/](react-router|react-router-dom)[\\/]/,
+                priority: 25,
+              },
+              {
+                name: 'vendor-query',
+                test: /node_modules[\\/]@tanstack[\\/]/,
+                priority: 25,
+              },
+              {
+                name: 'vendor-forms',
+                test: /node_modules[\\/](react-hook-form|@hookform|zod)[\\/]/,
+                priority: 25,
+              },
+              {
+                name: 'vendor-http',
+                test: /node_modules[\\/]axios[\\/]/,
+                priority: 25,
+              },
+              {
+                name: 'vendor-icons',
+                test: /node_modules[\\/]lucide-react[\\/]/,
+                priority: 25,
+              },
+              {
+                name: 'vendor',
+                test: /node_modules[\\/]/,
+                priority: 10,
+              },
+            ],
+          },
         },
       },
     },
-  },
-  test: {
-    environment: 'jsdom',
-    globals: true,
-    setupFiles: './src/test/setup.ts',
-    exclude: ['**/e2e/**', '**/node_modules/**'],
-  },
+    test: {
+      environment: 'jsdom',
+      globals: true,
+      setupFiles: './src/test/setup.ts',
+      exclude: ['**/e2e/**', '**/node_modules/**'],
+    },
+  }
 })

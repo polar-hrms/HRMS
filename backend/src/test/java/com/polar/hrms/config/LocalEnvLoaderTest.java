@@ -20,19 +20,27 @@ class LocalEnvLoaderTest {
                         + "DB_PASSWORD=root_password\n"
                         + "APP_DB_RUNTIME_USERNAME=polar_runtime\n"
                         + "APP_DB_RUNTIME_PASSWORD=runtime_password\n"
-                        + "APP_STORAGE_ROOT=/var/lib/polar-hrms/storage\n");
+                        + "APP_STORAGE_ROOT=/var/lib/polar-hrms/storage\n"
+                        + "DB_PORT=5440\n"
+                        + "BACKEND_PORT=18080\n"
+                        + "FRONTEND_PORT=15173\n"
+                        + "MANAGEMENT_PORT=19090\n");
         Files.createDirectories(root.resolve("backend"));
         Files.writeString(root.resolve("backend").resolve(".env"),
                 "JWT_SECRET=backend_secret\n"
-                        + "DB_URL=jdbc:postgresql://localhost:5432/polar_hrms\n");
+                        + "DB_URL=jdbc:postgresql://localhost:5440/polar_hrms\n");
 
         Map<String, String> values = LocalEnvLoader.read(root);
 
         assertThat(values)
                 .containsEntry("DB_PASSWORD", "root_password")
                 .containsEntry("APP_STORAGE_ROOT", "/var/lib/polar-hrms/storage")
+                .containsEntry("DB_PORT", "5440")
+                .containsEntry("BACKEND_PORT", "18080")
+                .containsEntry("FRONTEND_PORT", "15173")
+                .containsEntry("MANAGEMENT_PORT", "19090")
                 .containsEntry("JWT_SECRET", "backend_secret")
-                .containsEntry("DB_URL", "jdbc:postgresql://localhost:5432/polar_hrms");
+                .containsEntry("DB_URL", "jdbc:postgresql://localhost:5440/polar_hrms");
     }
 
     @Test

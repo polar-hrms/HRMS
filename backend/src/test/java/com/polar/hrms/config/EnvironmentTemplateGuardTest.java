@@ -29,7 +29,7 @@ class EnvironmentTemplateGuardTest {
     private static final Pattern TEMPLATE_ENTRY = Pattern.compile(
             "^\\s*#?\\s*(?:export\\s+)?([A-Z][A-Z0-9_]*)\\s*=\\s*(.*)$");
     private static final Pattern YML_PLACEHOLDER = Pattern.compile(
-            "\\$\\{([A-Z][A-Z0-9_]*)(?::[^}]*)?\\}");
+            "\\$\\{([A-Z][A-Z0-9_]*)(?=[:}])");
     private static final Pattern JAVA_ENV_READ = Pattern.compile(
             "(?:getProperty|getenv)\\(\\s*\"([A-Z][A-Z0-9_]*)\"");
     private static final Pattern PS_ENV_READ = Pattern.compile(
@@ -37,7 +37,7 @@ class EnvironmentTemplateGuardTest {
     private static final Pattern SH_BRACED_VAR = Pattern.compile(
             "\\$\\{([A-Z][A-Z0-9_]*)(?::[-=][^}]*)?\\}");
     private static final Pattern COMPOSE_VAR = Pattern.compile(
-            "\\$\\{([A-Z][A-Z0-9_]*)\\}");
+            "\\$\\{([A-Z][A-Z0-9_]*)(?::[-?=][^}]*)?\\}");
     private static final Pattern VITE_ENV_READ = Pattern.compile(
             "import\\.meta\\.env\\.(VITE_[A-Z0-9_]+)");
 
@@ -49,11 +49,16 @@ class EnvironmentTemplateGuardTest {
             "DB_PASSWORD",
             "APP_DB_RUNTIME_USERNAME",
             "APP_DB_RUNTIME_PASSWORD",
-            "APP_STORAGE_ROOT");
+            "APP_STORAGE_ROOT",
+            "DB_PORT",
+            "BACKEND_PORT",
+            "FRONTEND_PORT",
+            "MANAGEMENT_PORT");
 
     // Derived by the database scripts from the shared variables; never stored.
     private static final Set<String> DERIVED_DATABASE_VARIABLES = Set.of(
             "PGPASSWORD",
+            "PGPORT",
             "PGUSER");
 
     private static final List<Pattern> HARD_SECRET_PATTERNS = List.of(

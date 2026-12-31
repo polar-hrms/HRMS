@@ -14009,7 +14009,7 @@
         "operationId" : "logout",
         "parameters" : [ {
           "in" : "cookie",
-          "name" : "refresh_token",
+          "name" : "polar_refresh_token",
           "required" : false,
           "schema" : {
             "type" : "string"
@@ -14209,7 +14209,7 @@
         "operationId" : "refresh",
         "parameters" : [ {
           "in" : "cookie",
-          "name" : "refresh_token",
+          "name" : "polar_refresh_token",
           "required" : false,
           "schema" : {
             "type" : "string"
@@ -14305,7 +14305,7 @@
         "operationId" : "sessions",
         "parameters" : [ {
           "in" : "cookie",
-          "name" : "refresh_token",
+          "name" : "polar_refresh_token",
           "required" : false,
           "schema" : {
             "type" : "string"

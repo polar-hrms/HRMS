@@ -13,7 +13,7 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 
 const OUT_DIR = path.resolve(import.meta.dirname, '../../docs/assets/phase-11')
-const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173'
+const BASE_URL = process.env.BASE_URL ?? 'http://localhost:15173'
 
 const countryNames = [
   ['IN', 'IND', 'India', true],

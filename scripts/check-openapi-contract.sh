@@ -25,6 +25,7 @@ API_DESIGN="docs/API_DESIGN.md"
 # variables. Real environments override them with their own values.
 export SPRING_PROFILES_ACTIVE="${SPRING_PROFILES_ACTIVE:-dev}"
 export JWT_SECRET="${JWT_SECRET:-ci-only-test-jwt-secret-0123456789abcdef}"
+export APP_ENCRYPTION_MASTER_KEY="${APP_ENCRYPTION_MASTER_KEY:-cG9sYXItaHJtcy10ZXN0LW9ubHktYWVzLWtleS0zMmI=}"
 export APP_PLATFORM_ADMIN_PASSWORD="${APP_PLATFORM_ADMIN_PASSWORD:-CiOnlyPlatformAdmin#2026}"
 
 BASE_REF="${OPENAPI_BASE_REF:-}"

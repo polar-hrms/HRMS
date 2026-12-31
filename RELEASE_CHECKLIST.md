@@ -50,7 +50,7 @@ Required at startup (startup fails fast when one is missing):
   `APP_DB_RUNTIME_USERNAME=polar_runtime`, `APP_DB_RUNTIME_PASSWORD` and
   `APP_STORAGE_ROOT` in root `.env` — owner and NOBYPASSRLS runtime credentials.
 - [ ] `JWT_SECRET` — at least 32 bytes of random material.
-- [ ] `APP_ENCRYPTION_MASTER_KEY` — base64-encoded 32-byte key outside dev.
+- [ ] `APP_ENCRYPTION_MASTER_KEY` — base64-encoded 32-byte key required in every profile; generate a fresh key and never reuse the compromised development key.
 - [ ] `APP_PLATFORM_ADMIN_PASSWORD` — strong, not the documented placeholder.
 - [ ] `CORS_ALLOWED_ORIGINS`, `FRONTEND_BASE_URL`.
 - [ ] `EMAIL_VERIFICATION_REQUIRED` is dev-only: in dev it defaults to `false`
@@ -80,9 +80,10 @@ Production profile (`SPRING_PROFILES_ACTIVE=prod` is load-bearing, SEC-005):
   secret is placed in any `VITE_*` variable.
 - [ ] Database backup/restore variables are set: `PGPASSWORD` and `PGUSER`
   are derived from the shared `DB_PASSWORD` and `DB_USERNAME` (do not store
-  copies), `APP_STORAGE_ROOT` comes from root `.env`, and `PGHOST`, `PGPORT`,
-  `PGDATABASE`, `BACKUP_DIR`, `RESTORE_STORAGE_DIR` are reviewed (defaults in
-  `database/.env.example`).
+  copies), `APP_STORAGE_ROOT`, `DB_PORT`, `BACKEND_PORT`, `FRONTEND_PORT` and
+  `MANAGEMENT_PORT` come from root `.env`, `PGPORT` is derived from `DB_PORT`,
+  and `PGHOST`, `PGDATABASE`, `BACKUP_DIR`, `RESTORE_STORAGE_DIR` are reviewed
+  (defaults in `database/.env.example`).
 
 ## 3. Database and migrations
 

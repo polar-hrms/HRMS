@@ -29,6 +29,8 @@ class LauncherEnvChecksTest {
     private static final String DB_PASSWORD = "test-db-password-0123456789abcdef";
     private static final String RUNTIME_PASSWORD = "test-runtime-password-0123456789";
     private static final String JWT_SECRET = "test-jwt-secret-0123456789abcdefghijklmnop";
+    private static final String ENCRYPTION_KEY = "cG9sYXItaHJtcy10ZXN0LW9ubHktYWVzLWtleS0zMmI=";
+    private static final String COMPROMISED_ENCRYPTION_KEY = "drDuw5vrRXypvq7KfKilnNKxFMxn5g+tCHPNdaUe/Kc=";
     private static final String STORAGE_SUFFIX = "/storage";
 
     @Test
@@ -67,6 +69,49 @@ class LauncherEnvChecksTest {
         assertThat(result.output())
                 .contains("backend/.env is missing required environment variables")
                 .contains("JWT_SECRET");
+    }
+
+    @Test
+    void bashRejectsMissingEncryptionKey(@TempDir Path temp) throws Exception {
+        assumeBash();
+        Files.createDirectories(temp.resolve("storage"));
+        Map<String, String> files = validEnvFiles(temp, STORAGE_SUFFIX);
+        files.put("backend/.env", removeLine(files.get("backend/.env"), "APP_ENCRYPTION_MASTER_KEY"));
+        Path repo = createRepo(temp, files);
+        ProcessResult result = runBash(repo);
+        assertThat(result.exitCode()).isEqualTo(3);
+        assertThat(result.output())
+                .contains("backend/.env is missing required environment variables")
+                .contains("APP_ENCRYPTION_MASTER_KEY");
+    }
+
+    @Test
+    void bashRejectsCompromisedEncryptionKeyWithoutPrintingIt(@TempDir Path temp) throws Exception {
+        assumeBash();
+        Files.createDirectories(temp.resolve("storage"));
+        Map<String, String> files = validEnvFiles(temp, STORAGE_SUFFIX);
+        files.put("backend/.env", replaceValue(
+                files.get("backend/.env"), "APP_ENCRYPTION_MASTER_KEY", COMPROMISED_ENCRYPTION_KEY));
+        Path repo = createRepo(temp, files);
+        ProcessResult result = runBash(repo);
+        assertThat(result.exitCode()).isEqualTo(3);
+        assertThat(result.output())
+                .contains("APP_ENCRYPTION_MASTER_KEY")
+                .contains("compromised")
+                .doesNotContain(COMPROMISED_ENCRYPTION_KEY);
+    }
+
+    @Test
+    void bashDoesNotCreateMissingEnvFileFromExample(@TempDir Path temp) throws Exception {
+        assumeBash();
+        Files.createDirectories(temp.resolve("storage"));
+        Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
+        Path rootEnv = repo.resolve(".env");
+        Files.delete(rootEnv);
+        ProcessResult result = runBash(repo);
+        assertThat(result.exitCode()).isEqualTo(3);
+        assertThat(result.output()).contains("Missing required env file .env.");
+        assertThat(rootEnv).doesNotExist();
     }
 
     @Test
@@ -125,111 +170,146 @@ class LauncherEnvChecksTest {
     }
 
     @Test
-    void frontendViteConfigUsesFixedPort5173() throws IOException {
+    void powershellContainerOwnershipCheckUsesJsonLabelsForPs51Quoting() throws IOException {
+        String script = Files.readString(repoRoot().resolve("scripts/polar-hrms-start.ps1"));
+        assertThat(script)
+                .contains("'{{json .Config.Labels}}'")
+                .doesNotContain("{{index .Config.Labels \"com.docker.compose.project\"}}");
+    }
+
+    @Test
+    void frontendViteConfigUsesConfiguredFrontendPort() throws IOException {
         String config = Files.readString(repoRoot().resolve("frontend/vite.config.ts"));
         assertThat(config)
                 .contains("server: {")
-                .contains("port: 5173")
+                .contains("FRONTEND_PORT")
+                .contains("15173")
                 .contains("strictPort: true");
     }
 
     @Test
     void bashCheckPortsPassesWhenStackPortsAreFree(@TempDir Path temp) throws Exception {
         assumeBash();
-        assumePortsFree(5173, 8080, 5432);
+        assumePortsFree(15173, 18080, 5440, 19090);
         Files.createDirectories(temp.resolve("storage"));
         Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
         ProcessResult result = runBashAction(repo, "check-ports");
         assertThat(result.exitCode()).as(result.output()).isZero();
-        assertThat(result.output()).contains("Ports 5173, 8080 and 5432 are free or owned by the Polar stack.");
+        assertThat(result.output()).contains("Ports 15173, 18080, 5440 and 19090 are free or owned by the Polar stack.");
     }
 
     @Test
     void bashCheckPortsRejectsForeignFrontendPort(@TempDir Path temp) throws Exception {
         assumeBash();
-        assumePortsFree(5173, 8080, 5432);
+        assumePortsFree(15173, 18080, 5440, 19090);
         Files.createDirectories(temp.resolve("storage"));
         Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
-        try (ServerSocket ignored = bindPort(5173)) {
+        try (ServerSocket ignored = bindPort(15173)) {
             ProcessResult result = runBashAction(repo, "check-ports");
             assertThat(result.exitCode()).as(result.output()).isEqualTo(6);
-            assertThat(result.output()).contains("Port 5173 is already in use");
+            assertThat(result.output()).contains("Port 15173 is already in use");
         }
     }
 
     @Test
     void bashCheckPortsRejectsForeignApiPort(@TempDir Path temp) throws Exception {
         assumeBash();
-        assumePortsFree(5173, 8080, 5432);
+        assumePortsFree(15173, 18080, 5440, 19090);
         Files.createDirectories(temp.resolve("storage"));
         Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
-        try (ServerSocket ignored = bindPort(8080)) {
+        try (ServerSocket ignored = bindPort(18080)) {
             ProcessResult result = runBashAction(repo, "check-ports");
             assertThat(result.exitCode()).as(result.output()).isEqualTo(6);
-            assertThat(result.output()).contains("Port 8080 is already in use");
+            assertThat(result.output()).contains("Port 18080 is already in use");
         }
     }
 
     @Test
     void bashCheckPortsRejectsForeignDatabasePort(@TempDir Path temp) throws Exception {
         assumeBash();
-        assumePortsFree(5173, 8080, 5432);
+        assumePortsFree(15173, 18080, 5440, 19090);
         Files.createDirectories(temp.resolve("storage"));
         Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
-        try (ServerSocket ignored = bindPort(5432)) {
+        try (ServerSocket ignored = bindPort(5440)) {
             ProcessResult result = runBashAction(repo, "check-ports");
             assertThat(result.exitCode()).as(result.output()).isEqualTo(6);
-            assertThat(result.output()).contains("Port 5432 is already in use");
+            assertThat(result.output()).contains("Port 5440 is already in use");
+        }
+    }
+
+    @Test
+    void bashCheckPortsRejectsForeignManagementPort(@TempDir Path temp) throws Exception {
+        assumeBash();
+        assumePortsFree(15173, 18080, 5440, 19090);
+        Files.createDirectories(temp.resolve("storage"));
+        Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
+        try (ServerSocket ignored = bindPort(19090)) {
+            ProcessResult result = runBashAction(repo, "check-ports");
+            assertThat(result.exitCode()).as(result.output()).isEqualTo(6);
+            assertThat(result.output()).contains("Port 19090 is already in use");
         }
     }
 
     @Test
     void powershellCheckPortsPassesWhenStackPortsAreFree(@TempDir Path temp) throws Exception {
         String shell = assumePowerShell();
-        assumePortsFree(5173, 8080, 5432);
+        assumePortsFree(15173, 18080, 5440, 19090);
         Files.createDirectories(temp.resolve("storage"));
         Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
         ProcessResult result = runPowerShellAction(shell, repo, "check-ports");
         assertThat(result.exitCode()).as(result.output()).isZero();
-        assertThat(result.output()).contains("Ports 5173, 8080 and 5432 are free or owned by the Polar stack.");
+        assertThat(result.output()).contains("Ports 15173, 18080, 5440 and 19090 are free or owned by the Polar stack.");
     }
 
     @Test
     void powershellCheckPortsRejectsForeignFrontendPort(@TempDir Path temp) throws Exception {
         String shell = assumePowerShell();
-        assumePortsFree(5173, 8080, 5432);
+        assumePortsFree(15173, 18080, 5440, 19090);
         Files.createDirectories(temp.resolve("storage"));
         Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
-        try (ServerSocket ignored = bindPort(5173)) {
+        try (ServerSocket ignored = bindPort(15173)) {
             ProcessResult result = runPowerShellAction(shell, repo, "check-ports");
             assertThat(result.exitCode()).as(result.output()).isEqualTo(6);
-            assertThat(result.output()).contains("Port 5173 is already in use");
+            assertThat(result.output()).contains("Port 15173 is already in use");
         }
     }
 
     @Test
     void powershellCheckPortsRejectsForeignApiPort(@TempDir Path temp) throws Exception {
         String shell = assumePowerShell();
-        assumePortsFree(5173, 8080, 5432);
+        assumePortsFree(15173, 18080, 5440, 19090);
         Files.createDirectories(temp.resolve("storage"));
         Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
-        try (ServerSocket ignored = bindPort(8080)) {
+        try (ServerSocket ignored = bindPort(18080)) {
             ProcessResult result = runPowerShellAction(shell, repo, "check-ports");
             assertThat(result.exitCode()).as(result.output()).isEqualTo(6);
-            assertThat(result.output()).contains("Port 8080 is already in use");
+            assertThat(result.output()).contains("Port 18080 is already in use");
         }
     }
 
     @Test
     void powershellCheckPortsRejectsForeignDatabasePort(@TempDir Path temp) throws Exception {
         String shell = assumePowerShell();
-        assumePortsFree(5173, 8080, 5432);
+        assumePortsFree(15173, 18080, 5440, 19090);
         Files.createDirectories(temp.resolve("storage"));
         Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
-        try (ServerSocket ignored = bindPort(5432)) {
+        try (ServerSocket ignored = bindPort(5440)) {
             ProcessResult result = runPowerShellAction(shell, repo, "check-ports");
             assertThat(result.exitCode()).as(result.output()).isEqualTo(6);
-            assertThat(result.output()).contains("Port 5432 is already in use");
+            assertThat(result.output()).contains("Port 5440 is already in use");
+        }
+    }
+
+    @Test
+    void powershellCheckPortsRejectsForeignManagementPort(@TempDir Path temp) throws Exception {
+        String shell = assumePowerShell();
+        assumePortsFree(15173, 18080, 5440, 19090);
+        Files.createDirectories(temp.resolve("storage"));
+        Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
+        try (ServerSocket ignored = bindPort(19090)) {
+            ProcessResult result = runPowerShellAction(shell, repo, "check-ports");
+            assertThat(result.exitCode()).as(result.output()).isEqualTo(6);
+            assertThat(result.output()).contains("Port 19090 is already in use");
         }
     }
 
@@ -255,6 +335,49 @@ class LauncherEnvChecksTest {
         assertThat(result.output())
                 .contains("Root .env is missing required environment variables")
                 .contains("APP_DB_RUNTIME_PASSWORD");
+    }
+
+    @Test
+    void powershellRejectsMissingEncryptionKey(@TempDir Path temp) throws Exception {
+        String shell = assumePowerShell();
+        Files.createDirectories(temp.resolve("storage"));
+        Map<String, String> files = validEnvFiles(temp, STORAGE_SUFFIX);
+        files.put("backend/.env", removeLine(files.get("backend/.env"), "APP_ENCRYPTION_MASTER_KEY"));
+        Path repo = createRepo(temp, files);
+        ProcessResult result = runPowerShell(shell, repo);
+        assertThat(result.exitCode()).isEqualTo(3);
+        assertThat(result.output())
+                .contains("backend/.env is missing required environment variables")
+                .contains("APP_ENCRYPTION_MASTER_KEY");
+    }
+
+    @Test
+    void powershellRejectsCompromisedEncryptionKeyWithoutPrintingIt(@TempDir Path temp) throws Exception {
+        String shell = assumePowerShell();
+        Files.createDirectories(temp.resolve("storage"));
+        Map<String, String> files = validEnvFiles(temp, STORAGE_SUFFIX);
+        files.put("backend/.env", replaceValue(
+                files.get("backend/.env"), "APP_ENCRYPTION_MASTER_KEY", COMPROMISED_ENCRYPTION_KEY));
+        Path repo = createRepo(temp, files);
+        ProcessResult result = runPowerShell(shell, repo);
+        assertThat(result.exitCode()).isEqualTo(3);
+        assertThat(result.output())
+                .contains("APP_ENCRYPTION_MASTER_KEY")
+                .contains("compromised")
+                .doesNotContain(COMPROMISED_ENCRYPTION_KEY);
+    }
+
+    @Test
+    void powershellDoesNotCreateMissingEnvFileFromExample(@TempDir Path temp) throws Exception {
+        String shell = assumePowerShell();
+        Files.createDirectories(temp.resolve("storage"));
+        Path repo = createRepo(temp, validEnvFiles(temp, STORAGE_SUFFIX));
+        Path rootEnv = repo.resolve(".env");
+        Files.delete(rootEnv);
+        ProcessResult result = runPowerShell(shell, repo);
+        assertThat(result.exitCode()).isEqualTo(3);
+        assertThat(result.output()).contains("Missing required env file .env.");
+        assertThat(rootEnv).doesNotExist();
     }
 
     @Test
@@ -311,15 +434,19 @@ class LauncherEnvChecksTest {
                 "DB_PASSWORD=" + DB_PASSWORD,
                 "APP_DB_RUNTIME_USERNAME=polar_runtime",
                 "APP_DB_RUNTIME_PASSWORD=" + RUNTIME_PASSWORD,
-                "APP_STORAGE_ROOT=" + storage));
+                "APP_STORAGE_ROOT=" + storage,
+                "DB_PORT=5440",
+                "BACKEND_PORT=18080",
+                "FRONTEND_PORT=15173",
+                "MANAGEMENT_PORT=19090"));
         files.put("backend/.env", String.join("\n",
-                "DB_URL=jdbc:postgresql://localhost:5432/polar_hrms",
+                "DB_URL=jdbc:postgresql://localhost:5440/polar_hrms",
                 "JWT_SECRET=" + JWT_SECRET,
-                "APP_ENCRYPTION_MASTER_KEY=",
+                "APP_ENCRYPTION_MASTER_KEY=" + ENCRYPTION_KEY,
                 "SPRING_PROFILES_ACTIVE=dev",
                 "RAZORPAY_WEBHOOK_SECRET=test-webhook-secret-0123456789"));
         files.put("database/.env", "# database-only settings\nPGHOST=localhost\n");
-        files.put("frontend/.env", "VITE_API_BASE_URL=http://localhost:8080/api/v1");
+        files.put("frontend/.env", "VITE_API_BASE_URL=http://localhost:18080/api/v1");
         return files;
     }
 
@@ -327,7 +454,9 @@ class LauncherEnvChecksTest {
         Path repo = temp.toAbsolutePath().normalize();
         Files.createDirectories(repo.resolve("scripts"));
         Path sourceScripts = repoRoot().resolve("scripts");
-        for (String name : List.of("polar-hrms-start.sh", "polar-hrms-start.ps1")) {
+        for (String name : List.of(
+                "polar-hrms-start.sh", "polar-hrms-start.ps1",
+                "polar-hrms-stop.sh", "polar-hrms-stop.ps1")) {
             Files.copy(sourceScripts.resolve(name), repo.resolve("scripts").resolve(name));
         }
         for (Map.Entry<String, String> entry : envFiles.entrySet()) {
@@ -397,6 +526,7 @@ class LauncherEnvChecksTest {
         for (String key : new ArrayList<>(env.keySet())) {
             if (key.startsWith("DB_") || key.startsWith("APP_") || key.startsWith("PG")
                     || key.equals("JWT_SECRET") || key.equals("SPRING_PROFILES_ACTIVE")
+                    || key.endsWith("_PORT")
                     || key.startsWith("RAZORPAY_") || key.startsWith("BILLING_")) {
                 env.remove(key);
             }

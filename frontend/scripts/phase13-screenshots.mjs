@@ -14,7 +14,7 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 
 const OUT_DIR = path.resolve(import.meta.dirname, '../../docs/assets/phase-13')
-const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173'
+const BASE_URL = process.env.BASE_URL ?? 'http://localhost:15173'
 // Optional state pass: SCREENSHOT_STATE=empty|error captures the Overtime list
 // in its shared EmptyState/ErrorState presentation after the normal captures.
 const SCREENSHOT_STATE = process.env.SCREENSHOT_STATE ?? ''

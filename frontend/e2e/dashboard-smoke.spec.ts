@@ -8,7 +8,7 @@ const PASSWORD = 'StrongPass#2026'
 /**
  * Local-only Phase 8 dashboard smoke test. Tagged @smoke and not CI-gated.
  *
- * Requires the backend on :8080 with the dev profile (email capture enabled)
+ * Requires the backend on :18080 with the dev profile (email capture enabled)
  * and a configured platform administrator password. The tenant admin path
  * covers the admin dashboard; the second sign-in covers the platform dashboard.
  * Manager and employee views are covered by Vitest and the backend integration
@@ -21,7 +21,7 @@ test.describe('@smoke Phase 8 dashboards', () => {
   }) => {
     test.setTimeout(180_000)
     const health = await request.get(`${API_BASE}/health`).catch(() => null)
-    test.skip(!health || !health.ok(), 'Backend is not running on :8080 with the dev profile')
+    test.skip(!health || !health.ok(), 'Backend is not running on :18080 with the dev profile')
 
     page.on('dialog', (dialog) => dialog.accept())
 

@@ -156,6 +156,11 @@ $script:OptBackupFile = $BackupFile
 $script:RootEnvMissing = @()
 $script:BackendEnvMissing = @()
 $script:LoadedEnvKeys = @{}
+$script:DbPort = 5440
+$script:BackendPort = 18080
+$script:FrontendPort = 15173
+$script:ManagementPort = 19090
+$script:CompromisedEncryptionKey = 'drDuw5vrRXypvq7KfKilnNKxFMxn5g+tCHPNdaUe/Kc='
 
 function Get-PidFile { param([string]$Name) Join-Path $PID_DIR "$Name.pid" }
 function Get-LogFile { param([string]$Name) Join-Path $LOG_DIR "$Name.log" }
@@ -247,42 +252,65 @@ function Get-ProcessCommandLine {
     }
 }
 
+function Test-PolarProcess {
+    param([string]$Name, [int]$ProcessId)
+    if (-not $ProcessId -or $ProcessId -le 0) { return $false }
+    $cmd = Get-ProcessCommandLine $ProcessId
+    if ([string]::IsNullOrWhiteSpace($cmd)) { return $false }
+    $normalized = $cmd.ToLowerInvariant().Replace('\', '/')
+    $root = $RepoRoot.ToLowerInvariant().Replace('\', '/')
+    switch ($Name.ToLowerInvariant()) {
+        'backend' {
+            return ($normalized.Contains("$root/backend/") -and $normalized.Contains('polar-hrms'))
+        }
+        'frontend' {
+            return ($normalized.Contains("$root/frontend/"))
+        }
+        default { return $false }
+    }
+}
+
 function Test-RepoFrontendOwner {
     param([int]$OwnerPid)
-    if (-not $OwnerPid) { return $false }
-    $tracked = Load-Pid 'frontend'
-    if ($tracked -and [int]$tracked -eq $OwnerPid) { return $true }
-    $cmd = Get-ProcessCommandLine $OwnerPid
-    if (-not $cmd) { return $false }
-    $normalized = $cmd.ToLowerInvariant().Replace('\', '/')
-    $front = $FrontendDir.ToLowerInvariant().Replace('\', '/')
-    return ($normalized.Contains($front) -or $normalized.Contains('polar'))
+    return (Test-PolarProcess 'frontend' $OwnerPid)
 }
 
 function Assert-StackPortsAvailable {
-    $dbOwner = Get-PortOwnerPid 5432
+    $dbPort = $script:DbPort
+    $backendPort = $script:BackendPort
+    $frontendPort = $script:FrontendPort
+    $dbOwner = Get-PortOwnerPid $dbPort
     if ($dbOwner -and -not (Test-DatabaseHealthy)) {
-        Fail-Action "Port 5432 is already in use by PID $dbOwner, but it is not the healthy Polar database container. Stop that service or process first." 6
+        Fail-Action "Port $dbPort is already in use by PID $dbOwner, but it is not the healthy Polar database container. Stop that service or process first." 6
     }
-    $apiOwner = Get-PortOwnerPid 8080
+    $apiOwner = Get-PortOwnerPid $backendPort
     if ($apiOwner -and -not (Test-BackendHealthy)) {
-        Fail-Action "Port 8080 is already in use by PID $apiOwner, but it is not a healthy Polar backend. Stop that service or process first." 6
+        Fail-Action "Port $backendPort is already in use by PID $apiOwner, but it is not a healthy Polar backend. Stop that service or process first." 6
     }
-    $webOwner = Get-PortOwnerPid 5173
+    $webOwner = Get-PortOwnerPid $frontendPort
     if ($webOwner -and (-not (Test-FrontendReady) -or -not (Test-RepoFrontendOwner $webOwner))) {
-        Fail-Action "Port 5173 is already in use by PID $webOwner, but it is not the Polar frontend. Stop that service or process first." 6
+        Fail-Action "Port $frontendPort is already in use by PID $webOwner, but it is not the Polar frontend. Stop that service or process first." 6
+    }
+    $managementOwner = Get-PortOwnerPid $script:ManagementPort
+    if ($managementOwner) {
+        Fail-Action "Port $($script:ManagementPort) is already in use by PID $managementOwner, but it is not a Polar management listener. Stop that service or process first." 6
     }
 }
 
 function Check-Ports {
     Assert-StackPortsAvailable
-    Log 'init' 'Ports 5173, 8080 and 5432 are free or owned by the Polar stack.'
+    Log 'init' "Ports $($script:FrontendPort), $($script:BackendPort), $($script:DbPort) and $($script:ManagementPort) are free or owned by the Polar stack."
 }
 
 function Stop-TrackedProcess {
     param([string]$Name)
     $processId = Load-Pid $Name
     if (-not $processId -or -not (Test-ProcessRunning $processId)) {
+        Remove-Pid $Name
+        return $false
+    }
+    if (-not (Test-PolarProcess $Name $processId)) {
+        Log $Name "PID $processId from the PID file is not the Polar $Name process; not stopping it." 'WARN'
         Remove-Pid $Name
         return $false
     }
@@ -300,40 +328,6 @@ function Stop-TrackedProcess {
     Remove-Pid $Name
     Log $Name "Stopped (PID $processId)"
     return $true
-}
-
-function Stop-PortOwner {
-    param(
-        [int]$Port,
-        [string]$Name,
-        [string[]]$AllowedNames = @()
-    )
-
-    $owner = Get-PortOwnerPid $Port
-    if (-not $owner) { return }
-
-    $process = Get-Process -Id $owner -ErrorAction SilentlyContinue
-    if (-not $process) {
-        $null = Wait-PortFree $Port 5
-        return
-    }
-
-    $allowed = ($AllowedNames.Count -eq 0) -or ($AllowedNames -contains $process.ProcessName)
-    if (-not $allowed) {
-        $cmd = Get-ProcessCommandLine $owner
-        if ($cmd -and $cmd -match 'polar') { $allowed = $true }
-    }
-    if (-not $allowed) {
-        Log $Name "Port $Port is held by unrelated PID $owner ($($process.ProcessName)); not stopping it." 'WARN'
-        return
-    }
-
-    $null = & taskkill.exe /PID $owner /T /F 2>&1
-    if (-not (Wait-PortFree $Port 15)) {
-        Log $Name "Port $Port is still in use by PID $owner after stopping it." 'WARN'
-    } else {
-        Log $Name "Stopped process holding port $Port (PID $owner)"
-    }
 }
 
 # ---------------------------------------------------------------------------
@@ -405,33 +399,48 @@ function Read-EnvFile {
     return $result
 }
 
+function Assert-PortNumber {
+    param([string]$Name, [string]$Value)
+    $parsed = 0
+    if ([string]::IsNullOrWhiteSpace($Value) -or
+        -not [int]::TryParse($Value.Trim(), [ref]$parsed) -or
+        $parsed -lt 1 -or $parsed -gt 65535) {
+        Fail-Action "$Name must be a TCP port number between 1 and 65535." 3
+    }
+    return $parsed
+}
+
+function Update-PortSettings {
+    param([hashtable]$RootEnv)
+    $dbPort = Assert-PortNumber 'DB_PORT' ([string]$RootEnv['DB_PORT'])
+    $backendPort = Assert-PortNumber 'BACKEND_PORT' ([string]$RootEnv['BACKEND_PORT'])
+    $frontendPort = Assert-PortNumber 'FRONTEND_PORT' ([string]$RootEnv['FRONTEND_PORT'])
+    $managementPort = Assert-PortNumber 'MANAGEMENT_PORT' ([string]$RootEnv['MANAGEMENT_PORT'])
+    $ports = @($dbPort, $backendPort, $frontendPort, $managementPort)
+    if (($ports | Select-Object -Unique).Count -ne 4) {
+        Fail-Action 'DB_PORT, BACKEND_PORT, FRONTEND_PORT and MANAGEMENT_PORT must be distinct.' 3
+    }
+    $script:DbPort = $dbPort
+    $script:BackendPort = $backendPort
+    $script:FrontendPort = $frontendPort
+    $script:ManagementPort = $managementPort
+    [Environment]::SetEnvironmentVariable('DB_PORT', "$dbPort", 'Process')
+    [Environment]::SetEnvironmentVariable('BACKEND_PORT', "$backendPort", 'Process')
+    [Environment]::SetEnvironmentVariable('FRONTEND_PORT', "$frontendPort", 'Process')
+    [Environment]::SetEnvironmentVariable('MANAGEMENT_PORT', "$managementPort", 'Process')
+}
+
 function Load-EnvFiles {
-    if (-not (Test-Path -LiteralPath $ROOT_ENV)) {
-        if (Test-Path -LiteralPath $ROOT_ENV_EXAMPLE) {
-            Copy-Item -LiteralPath $ROOT_ENV_EXAMPLE -Destination $ROOT_ENV -Force
-            Log 'init' 'Created root .env from example - set shared database values.'
-        } else {
-            Fail-Action 'Missing root .env and .env.example.' 3
+    $requiredFiles = @(
+        @{ Path = $ROOT_ENV; Name = '.env'; Example = '.env.example' },
+        @{ Path = $BE_ENV; Name = 'backend/.env'; Example = 'backend/.env.example' },
+        @{ Path = $DB_ENV; Name = 'database/.env'; Example = 'database/.env.example' },
+        @{ Path = $FE_ENV; Name = 'frontend/.env'; Example = 'frontend/.env.example' }
+    )
+    foreach ($entry in $requiredFiles) {
+        if (-not (Test-Path -LiteralPath $entry.Path)) {
+            Fail-Action "Missing required env file $($entry.Name). Copy $($entry.Example) to $($entry.Name) and fill in real values." 3
         }
-    }
-    if (-not (Test-Path -LiteralPath $BE_ENV)) {
-        if (Test-Path -LiteralPath $BE_ENV_EXAMPLE) {
-            Copy-Item -LiteralPath $BE_ENV_EXAMPLE -Destination $BE_ENV -Force
-            Log 'init' 'Created backend/.env from example - edit secrets before starting.'
-        } else {
-            Fail-Action 'Missing backend/.env and backend/.env.example.' 3
-        }
-    }
-    if (-not (Test-Path -LiteralPath $DB_ENV)) {
-        if (Test-Path -LiteralPath $DB_ENV_EXAMPLE) {
-            Copy-Item -LiteralPath $DB_ENV_EXAMPLE -Destination $DB_ENV -Force
-            Log 'init' 'Created database/.env from example - review database settings.'
-        } else {
-            Fail-Action 'Missing database/.env and database/.env.example.' 3
-        }
-    }
-    if (-not (Test-Path -LiteralPath $FE_ENV) -and (Test-Path -LiteralPath $FE_ENV_EXAMPLE)) {
-        Copy-Item -LiteralPath $FE_ENV_EXAMPLE -Destination $FE_ENV -Force
     }
 
     $rootEnv = Read-EnvFile $ROOT_ENV
@@ -445,7 +454,10 @@ function Load-EnvFiles {
         @{ Name = 'database/.env'; Map = $databaseEnv },
         @{ Name = 'frontend/.env'; Map = $frontendEnv }
     )
-    $sharedKeys = @('DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_USERNAME', 'APP_DB_RUNTIME_PASSWORD', 'APP_STORAGE_ROOT')
+    $sharedKeys = @(
+        'DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_USERNAME', 'APP_DB_RUNTIME_PASSWORD',
+        'APP_STORAGE_ROOT', 'DB_PORT', 'BACKEND_PORT', 'FRONTEND_PORT', 'MANAGEMENT_PORT'
+    )
     for ($i = 0; $i -lt $fileMaps.Count; $i++) {
         for ($j = $i + 1; $j -lt $fileMaps.Count; $j++) {
             $mapI = $fileMaps[$i].Map
@@ -465,11 +477,13 @@ function Load-EnvFiles {
     # Detect missing required entries directly in the files so a value
     # inherited from the process environment cannot hide an incomplete file.
     $script:RootEnvMissing = @()
-    foreach ($key in @('DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_USERNAME', 'APP_DB_RUNTIME_PASSWORD', 'APP_STORAGE_ROOT')) {
+    foreach ($key in @(
+        'DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_USERNAME', 'APP_DB_RUNTIME_PASSWORD',
+        'APP_STORAGE_ROOT', 'DB_PORT', 'BACKEND_PORT', 'FRONTEND_PORT', 'MANAGEMENT_PORT')) {
         if (-not $rootEnv.ContainsKey($key)) { $script:RootEnvMissing += $key }
     }
     $script:BackendEnvMissing = @()
-    foreach ($key in @('DB_URL', 'JWT_SECRET')) {
+    foreach ($key in @('DB_URL', 'JWT_SECRET', 'APP_ENCRYPTION_MASTER_KEY')) {
         if (-not $backendEnv.ContainsKey($key)) { $script:BackendEnvMissing += $key }
     }
 
@@ -483,6 +497,7 @@ function Load-EnvFiles {
             $script:LoadedEnvKeys[$key] = $true
         }
     }
+    Update-PortSettings $rootEnv
 }
 
 function Show-BillingKeyStatus {
@@ -538,11 +553,24 @@ function Assert-BackendEnv {
     if ($script:BackendEnvMissing.Count -gt 0) {
         Fail-Action "backend/.env is missing required environment variables: $($script:BackendEnvMissing -join ', '). Add them to backend/.env." 3
     }
-    Assert-RequiredEnv @('DB_URL', 'DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_USERNAME', 'APP_DB_RUNTIME_PASSWORD', 'JWT_SECRET', 'APP_STORAGE_ROOT')
+    Assert-RequiredEnv @('DB_URL', 'DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_USERNAME', 'APP_DB_RUNTIME_PASSWORD', 'JWT_SECRET', 'APP_ENCRYPTION_MASTER_KEY', 'APP_STORAGE_ROOT')
 
     $jwt = Get-ProcessEnv 'JWT_SECRET'
     if ([System.Text.Encoding]::UTF8.GetByteCount($jwt) -lt 32) {
         Fail-Action 'JWT_SECRET must contain at least 32 bytes.' 3
+    }
+
+    $encryptionKey = (Get-ProcessEnv 'APP_ENCRYPTION_MASTER_KEY').Trim()
+    if ($encryptionKey -ceq $script:CompromisedEncryptionKey) {
+        Fail-Action 'APP_ENCRYPTION_MASTER_KEY is set to the compromised development key that was previously committed; generate a new base64-encoded 32-byte key.' 3
+    }
+    try {
+        $decodedKey = [Convert]::FromBase64String($encryptionKey)
+    } catch {
+        Fail-Action 'APP_ENCRYPTION_MASTER_KEY must be valid base64 encoding of a 32-byte key.' 3
+    }
+    if ($decodedKey.Length -ne 32) {
+        Fail-Action 'APP_ENCRYPTION_MASTER_KEY must decode to exactly 32 bytes.' 3
     }
 
     $owner = Get-OwnerUser
@@ -628,14 +656,33 @@ function Get-DatabaseState {
     return [pscustomobject]@{ Status = $parts[0]; Health = $parts[1] }
 }
 
+function Test-PolarContainer {
+    if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { return $false }
+    # Use json instead of a template containing quoted keys: Windows
+    # PowerShell 5.1 strips inner double quotes when passing native args, which
+    # made the compose-project ownership check fail for every container.
+    $result = Invoke-Docker @('inspect', '--format', '{{json .Config.Labels}}', $script:ContainerName)
+    if ($result.ExitCode -ne 0) { return $false }
+    $text = ($result.Output -join "`n").Trim()
+    if ($text -eq '' -or $text -eq 'null') { return $false }
+    try {
+        $labels = $text | ConvertFrom-Json -ErrorAction Stop
+    } catch {
+        return $false
+    }
+    if ($null -eq $labels) { return $false }
+    $property = $labels.PSObject.Properties['com.docker.compose.project']
+    return ($null -ne $property -and "$($property.Value)".Trim() -eq 'polar-hrms')
+}
+
 function Test-DatabaseHealthy {
     $state = Get-DatabaseState
-    return ($null -ne $state -and $state.Status -eq 'running' -and $state.Health -eq 'healthy')
+    return ($null -ne $state -and $state.Status -eq 'running' -and $state.Health -eq 'healthy' -and (Test-PolarContainer))
 }
 
 function Test-BackendHealthy {
     try {
-        $response = Invoke-RestMethod -Uri 'http://localhost:8080/api/v1/health' -Method Get -TimeoutSec 3 -ErrorAction Stop
+        $response = Invoke-RestMethod -Uri "http://localhost:$($script:BackendPort)/api/v1/health" -Method Get -TimeoutSec 3 -ErrorAction Stop
         $first = if ($response -is [array]) { $response[0] } else { $response }
         return ($first.status -eq 'UP' -and $first.service -eq 'polar-hrms')
     } catch {
@@ -645,7 +692,7 @@ function Test-BackendHealthy {
 
 function Test-FrontendReady {
     try {
-        $response = Invoke-WebRequest -Uri 'http://localhost:5173' -UseBasicParsing -TimeoutSec 3 -ErrorAction Stop
+        $response = Invoke-WebRequest -Uri "http://localhost:$($script:FrontendPort)" -UseBasicParsing -TimeoutSec 3 -ErrorAction Stop
         return ($response.StatusCode -eq 200)
     } catch {
         return $false
@@ -671,9 +718,9 @@ function Start-Database {
         return
     }
 
-    $dbOwner = Get-PortOwnerPid 5432
+    $dbOwner = Get-PortOwnerPid $script:DbPort
     if ($dbOwner) {
-        Fail-Action "Port 5432 is already in use by PID $dbOwner, but it is not the healthy Polar database container. Stop that service or process first." 6
+        Fail-Action "Port $($script:DbPort) is already in use by PID $dbOwner, but it is not the healthy Polar database container. Stop that service or process first." 6
     }
 
     $dbPassword = Get-ProcessEnv 'DB_PASSWORD'
@@ -731,6 +778,10 @@ function Stop-Database {
         Log 'db' 'Database container does not exist.'
         return
     }
+    if (-not (Test-PolarContainer)) {
+        Log 'db' "Container $($script:ContainerName) is not owned by the Polar HRMS Compose project; not stopping it." 'WARN'
+        return
+    }
     if ($state.Status -ne 'running') {
         Log 'db' 'Database is already stopped.'
         return
@@ -748,8 +799,12 @@ function Stop-Database {
 function Remove-Database {
     Assert-DockerRunning
 
+    if ($null -ne (Get-DatabaseState) -and -not (Test-PolarContainer)) {
+        Fail-Action "Container $($script:ContainerName) is not owned by the Polar HRMS Compose project; refusing to remove it." 1
+    }
+
     $backendPid = Load-Pid 'backend'
-    if (($backendPid -and (Test-ProcessRunning $backendPid)) -or (Get-PortOwnerPid 8080)) {
+    if (($backendPid -and (Test-ProcessRunning $backendPid)) -or (Get-PortOwnerPid $script:BackendPort)) {
         Log 'db' 'Stopping the backend before removing its database...'
         Stop-Backend -Quiet
     }
@@ -947,7 +1002,7 @@ function Test-BackendRebuildRequired {
     $jar = Find-BackendJar
     if (-not $jar) { return $false }
     if (-not (Test-BackendJarStale $jar)) { return $false }
-    return (Test-JavaListenerOnPort 8080)
+    return (Test-JavaListenerOnPort $script:BackendPort)
 }
 
 function Test-JarContains {
@@ -1008,7 +1063,7 @@ function Get-BackendJar {
 
     if ($jar -and (Test-BackendJarStale $jar)) {
         # The JAR is locked by a running JVM on Windows, so it must be stopped first.
-        if (Test-JavaListenerOnPort 8080) {
+        if (Test-JavaListenerOnPort $script:BackendPort) {
             Fail-Action 'The backend JAR is older than backend/src, so rebuilding is required but the JAR is locked by the running backend. Stop the backend (menu option 6) and retry.' 1
         }
         Log 'api' 'The backend JAR is older than backend sources or migrations; rebuilding...' 'WARN'
@@ -1018,7 +1073,7 @@ function Get-BackendJar {
     if (-not $jar) { $jar = Build-Backend }
 
     if (-not (Test-SpringBootLauncher $jar.FullName)) {
-        if (Test-JavaListenerOnPort 8080) {
+        if (Test-JavaListenerOnPort $script:BackendPort) {
             Fail-Action 'The backend JAR does not contain the Spring Boot launcher, so rebuilding is required but the JAR is locked by the running backend. Stop the backend (menu option 6) and retry.' 1
         }
         Log 'api' 'The backend JAR does not contain the Spring Boot launcher; rebuilding...' 'WARN'
@@ -1042,7 +1097,7 @@ function Run-DatabaseMigrations {
     param([switch]$Repair)
     Assert-DockerRunning
     Ensure-Database
-    Assert-RequiredEnv @('DB_URL', 'DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_PASSWORD')
+    Assert-RequiredEnv @('DB_URL', 'DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_PASSWORD', 'APP_ENCRYPTION_MASTER_KEY')
     Assert-Java21
 
     $jar = Get-BackendJar -RequireMigrator
@@ -1107,7 +1162,7 @@ function Run-DatabaseMigrations {
 # Backend
 # ---------------------------------------------------------------------------
 function Assert-BackendStartable {
-    $owner = Get-PortOwnerPid 8080
+    $owner = Get-PortOwnerPid $script:BackendPort
     if (-not $owner) { return $true }
 
     if (Test-BackendHealthy) {
@@ -1116,7 +1171,7 @@ function Assert-BackendStartable {
         return $false
     }
 
-    Fail-Action "Port 8080 is already in use by PID $owner, but it is not a healthy Polar backend. Stop it first (menu option 6 or 'stop-all')." 6
+    Fail-Action "Port $($script:BackendPort) is already in use by PID $owner, but it is not a healthy Polar backend. Stop it first (menu option 6 or 'stop-all')." 6
     return $false
 }
 
@@ -1129,7 +1184,8 @@ function Start-Backend {
     Load-EnvFiles
     Show-BillingKeyStatus
 
-    Assert-RequiredEnv @('DB_URL', 'DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_USERNAME', 'APP_DB_RUNTIME_PASSWORD', 'JWT_SECRET')
+    Assert-RequiredEnv @('DB_URL', 'DB_USERNAME', 'DB_PASSWORD', 'APP_DB_RUNTIME_USERNAME', 'APP_DB_RUNTIME_PASSWORD', 'JWT_SECRET', 'APP_ENCRYPTION_MASTER_KEY')
+    Assert-BackendEnv
 
     if (Test-BackendRebuildRequired) {
         Log 'api' 'Backend sources or migrations changed since the last build; restarting to rebuild...' 'WARN'
@@ -1138,7 +1194,6 @@ function Start-Backend {
 
     if (-not (Assert-BackendStartable)) { return }
 
-    Assert-BackendEnv
     Assert-DockerRunning
     Ensure-Database
 
@@ -1199,7 +1254,7 @@ function Start-Backend {
         }
 
         if (Test-BackendHealthy) {
-            $owner = Get-PortOwnerPid 8080
+            $owner = Get-PortOwnerPid $script:BackendPort
             if ($owner) { Save-Pid 'backend' $owner }
             Log 'api' 'Health check passed.'
             Show-FlywayStatus | Out-Null
@@ -1218,9 +1273,8 @@ function Stop-Backend {
     param([switch]$Quiet)
     Stop-TrackedProcess 'backend' | Out-Null
     Remove-Pid 'backend'
-    Stop-PortOwner 8080 'backend' @('java', 'javaw')
-    if (-not (Wait-PortFree 8080 20)) {
-        if (-not $Quiet) { Log 'api' 'Port 8080 is still in use after stopping the backend.' 'WARN' }
+    if (-not (Wait-PortFree $script:BackendPort 20)) {
+        if (-not $Quiet) { Log 'api' "Port $($script:BackendPort) is still in use after stopping the backend." 'WARN' }
         return
     }
     if (-not $Quiet) { Log 'api' 'Backend stopped.' }
@@ -1237,12 +1291,12 @@ function Backend-Status {
         return
     }
 
-    $owner = Get-PortOwnerPid 8080
+    $owner = Get-PortOwnerPid $script:BackendPort
     if ($owner) {
         if (Test-BackendHealthy) {
             Log 'api' "Running (PID $owner, untracked) - healthy"
         } else {
-            Log 'api' "Port 8080 held by PID $owner (untracked) - health check failed" 'WARN'
+            Log 'api' "Port $($script:BackendPort) held by PID $owner (untracked) - health check failed" 'WARN'
         }
     } else {
         Log 'api' 'Not running' 'WARN'
@@ -1278,7 +1332,7 @@ function Get-NpmCommand {
 }
 
 function Assert-FrontendStartable {
-    $owner = Get-PortOwnerPid 5173
+    $owner = Get-PortOwnerPid $script:FrontendPort
     if (-not $owner) { return $true }
 
     if ((Test-FrontendReady) -and (Test-RepoFrontendOwner $owner)) {
@@ -1287,7 +1341,7 @@ function Assert-FrontendStartable {
         return $false
     }
 
-    Fail-Action "Port 5173 is already in use by PID $owner, but it is not the Polar frontend. Stop it first (menu option 11 or 'stop-all')." 6
+    Fail-Action "Port $($script:FrontendPort) is already in use by PID $owner, but it is not the Polar frontend. Stop it first (menu option 11 or 'stop-all')." 6
     return $false
 }
 
@@ -1321,7 +1375,7 @@ function Start-Frontend {
     $err = Get-LogFile 'frontend-error'
     # Start node directly instead of `npm run dev`: npm spawns a cmd.exe
     # intermediary, which makes PID tracking and clean shutdown unreliable.
-    $process = Start-Process -FilePath 'node' -ArgumentList @("`"$vite`"") `
+    $process = Start-Process -FilePath 'node' -ArgumentList @("`"$vite`"", '--port', "$($script:FrontendPort)", '--strictPort') `
         -WorkingDirectory $FrontendDir `
         -RedirectStandardOutput $log -RedirectStandardError $err `
         -PassThru -WindowStyle Hidden
@@ -1331,11 +1385,11 @@ function Start-Frontend {
 
     $deadline = (Get-Date).AddSeconds(120)
     while ((Get-Date) -lt $deadline) {
-        $owner = Get-PortOwnerPid 5173
+        $owner = Get-PortOwnerPid $script:FrontendPort
         if (Test-FrontendReady) {
-            $liveOwner = Get-PortOwnerPid 5173
+            $liveOwner = Get-PortOwnerPid $script:FrontendPort
             if ($liveOwner) { Save-Pid 'frontend' $liveOwner }
-            Log 'web' 'Vite dev server is ready on http://localhost:5173'
+            Log 'web' "Vite dev server is ready on http://localhost:$($script:FrontendPort)"
             return
         }
         if (-not (Test-ProcessRunning $process.Id) -and -not $owner) {
@@ -1357,9 +1411,8 @@ function Stop-Frontend {
     param([switch]$Quiet)
     Stop-TrackedProcess 'frontend' | Out-Null
     Remove-Pid 'frontend'
-    Stop-PortOwner 5173 'frontend' @('node', 'npm', 'cmd')
-    if (-not (Wait-PortFree 5173 20)) {
-        if (-not $Quiet) { Log 'web' 'Port 5173 is still in use after stopping the frontend.' 'WARN' }
+    if (-not (Wait-PortFree $script:FrontendPort 20)) {
+        if (-not $Quiet) { Log 'web' "Port $($script:FrontendPort) is still in use after stopping the frontend." 'WARN' }
         return
     }
     if (-not $Quiet) { Log 'web' 'Frontend stopped.' }
@@ -1367,7 +1420,7 @@ function Stop-Frontend {
 
 function Frontend-Status {
     $processId = Load-Pid 'frontend'
-    $owner = Get-PortOwnerPid 5173
+    $owner = Get-PortOwnerPid $script:FrontendPort
     $ready = Test-FrontendReady
 
     if ($processId -and (Test-ProcessRunning $processId)) {
@@ -1378,7 +1431,7 @@ function Frontend-Status {
 
     if ($owner) {
         if ($ready) { Log 'web' "Running (PID $owner, untracked) - HTTP 200" }
-        else { Log 'web' "Port 5173 held by PID $owner (untracked) - not responding" 'WARN' }
+        else { Log 'web' "Port $($script:FrontendPort) held by PID $owner (untracked) - not responding" 'WARN' }
         return
     }
 
@@ -1396,6 +1449,10 @@ function Follow-FrontendLogs {
 # ---------------------------------------------------------------------------
 function Start-All {
     Log 'init' 'Starting the full stack...'
+    Assert-BackendEnv
+    Assert-Java21
+    Assert-DockerRunning
+    Assert-Node
     Assert-StackPortsAvailable
     Start-Database
 
@@ -1461,26 +1518,27 @@ function Show-Full-Status {
 }
 
 function Show-Summary {
-    $backendPid = Get-PortOwnerPid 8080
+    $backendPid = Get-PortOwnerPid $script:BackendPort
     if (-not $backendPid) { $backendPid = Load-Pid 'backend' }
-    $frontendPid = Get-PortOwnerPid 5173
+    $frontendPid = Get-PortOwnerPid $script:FrontendPort
     if (-not $frontendPid) { $frontendPid = Load-Pid 'frontend' }
 
     Write-Host ''
     Write-Rule ('=' * 64) 'CYAN'
     Write-Host '  POLAR HRMS - STACK READY' -ForegroundColor $Color.BOLD
     Write-Rule ('=' * 64) 'CYAN'
-    Log 'init' 'Backend API:      http://localhost:8080/api/v1'
-    Log 'init' 'Swagger UI:       http://localhost:8080/swagger-ui.html'
-    Log 'init' 'Actuator Health:  http://localhost:8080/actuator/health'
-    Log 'init' 'API Health:       http://localhost:8080/api/v1/health'
-    Log 'init' 'Frontend:         http://localhost:5173'
-    Log 'init' 'Database:         localhost:5432 (container: polar-hrms-postgres)'
+    Log 'init' "Backend API:      http://localhost:$($script:BackendPort)/api/v1"
+    Log 'init' "Swagger UI:       http://localhost:$($script:BackendPort)/swagger-ui.html"
+    Log 'init' "Actuator Health:  http://localhost:$($script:BackendPort)/actuator/health"
+    Log 'init' "API Health:       http://localhost:$($script:BackendPort)/api/v1/health"
+    Log 'init' "Frontend:         http://localhost:$($script:FrontendPort)"
+    Log 'init' "Database:         localhost:$($script:DbPort) (container: polar-hrms-postgres)"
+    Log 'init' "Management:       http://localhost:$($script:ManagementPort) (prod profile)"
     if ($backendPid) { Log 'init' "Backend PID:      $backendPid" }
     if ($frontendPid) { Log 'init' "Frontend PID:     $frontendPid" }
     Show-FlywayStatus | Out-Null
     Write-Rule ('=' * 64) 'CYAN'
-    Log 'init' "Stop everything later with menu option 15 or -Action stop-all."
+    Log 'init' "Stop everything later with menu option 15, -Action stop-all, or scripts\polar-hrms-stop.ps1."
 }
 
 # ---------------------------------------------------------------------------
@@ -1604,7 +1662,7 @@ function Restore-Database {
     $containerPath = "$($script:ContainerName):$remote"
 
     $backendPid = Load-Pid 'backend'
-    $portOwner = Get-PortOwnerPid 8080
+    $portOwner = Get-PortOwnerPid $script:BackendPort
     $backendWasRunning = [bool](($backendPid -and (Test-ProcessRunning $backendPid)) -or $portOwner)
 
     Log 'db' "Restoring from $($file.FullName) ..."

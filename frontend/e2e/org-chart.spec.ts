@@ -92,7 +92,7 @@ test.describe('Organization chart and employee drawer', () => {
   }) => {
     test.setTimeout(180_000)
     const health = await request.get(`${API_BASE}/health`).catch(() => null)
-    test.skip(!health || !health.ok(), 'Backend is not running on :8080')
+    test.skip(!health || !health.ok(), 'Backend is not running on :18080')
 
     const adminFullName = 'Chart Admin'
     const tenant = await registerTenant(request, 'org-chart', adminFullName)

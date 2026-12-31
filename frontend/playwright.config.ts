@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 import { API_BASE, APP_BASE } from './e2e/support/env'
 
-const appPort = new URL(APP_BASE).port || '5174'
+const appPort = new URL(APP_BASE).port || '15174'
 const startWebServer = process.env.PLAYWRIGHT_START_WEB_SERVER !== 'false'
 const webServerTarget = new URL(APP_BASE)
 

@@ -11,7 +11,7 @@
 #   APP_STORAGE_ROOT (persistent file storage root; must exist)
 # Precedence: process environment, then database/.env, then root ../.env.
 # Optional environment (defaults shown):
-#   PGHOST=localhost PGPORT=5432 PGDATABASE=polar_hrms
+#   PGHOST=localhost PGPORT=DB_PORT (5440) PGDATABASE=polar_hrms
 #   PGUSER (derived from DB_USERNAME; default polar_app)
 #   BACKUP_DIR=./backups
 set -euo pipefail
@@ -74,7 +74,7 @@ env_nonblank_keys() {
 
 # Fail on conflicting shared values without printing either value.
 if [[ -f "$root_env" && -f "$module_env" ]]; then
-  for key in DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD APP_STORAGE_ROOT; do
+  for key in DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD APP_STORAGE_ROOT DB_PORT BACKEND_PORT FRONTEND_PORT MANAGEMENT_PORT; do
     root_value="$(env_value_from_file "$root_env" "$key")"
     module_value="$(env_value_from_file "$module_env" "$key")"
     if [[ -n "$root_value" && -n "$module_value" && "$root_value" != "$module_value" ]]; then
@@ -116,7 +116,7 @@ load_env_file_if_unset "$module_env"
 load_env_file_if_unset "$root_env"
 
 : "${PGHOST:=localhost}"
-: "${PGPORT:=5432}"
+: "${PGPORT:=${DB_PORT:-5440}}"
 : "${PGDATABASE:=polar_hrms}"
 : "${PGPASSWORD:=${DB_PASSWORD:-}}"
 : "${PGUSER:=${DB_USERNAME:-polar_app}}"

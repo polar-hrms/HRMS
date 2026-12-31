@@ -3,7 +3,7 @@
 ## Base URL
 
 ```text
-http://localhost:8080
+http://localhost:18080
 ```
 
 Business endpoints are versioned under `/api/v1`. Actuator and OpenAPI remain at
@@ -254,7 +254,7 @@ and a short-lived `mfaChallengeToken` (5 minutes). Complete sign-in with
 The response also sets the refresh cookie:
 
 ```text
-Set-Cookie: refresh_token=<opaque>; HttpOnly; SameSite=Strict; Path=/api/v1/auth; Max-Age=604800
+Set-Cookie: polar_refresh_token=<opaque>; HttpOnly; SameSite=Strict; Path=/api/v1/auth; Max-Age=604800
 ```
 
 `Secure` is added in the `prod` profile. The access token is valid for 15
@@ -264,7 +264,7 @@ Platform administrators use the same endpoint. Their login is checked against
 `sys_platform_users` first, the response has `tenantId: null` and platform role
 claims. Operators without confirmed MFA get a pending token and no refresh
 cookie until enrollment; after completed MFA login the same rotating
-`refresh_token` HttpOnly SameSite=Strict cookie is issued and stored in
+`polar_refresh_token` HttpOnly SameSite=Strict cookie is issued and stored in
 `polar_sys.sys_platform_refresh_tokens`. Access tokens stay short-lived
 (15 minutes).
 
@@ -327,7 +327,7 @@ is sent after enable, disable and reset. Admin reset is also covered by the
 
 **POST** `/api/v1/auth/refresh`
 
-No request body. The browser sends the `refresh_token` cookie automatically.
+No request body. The browser sends the `polar_refresh_token` cookie automatically.
 Response `200 OK`:
 
 ```json
@@ -348,7 +348,7 @@ INVALID_REFRESH_TOKEN`. A missing, expired, or malformed token returns the same
 **POST** `/api/v1/auth/logout`
 
 Revokes the presented refresh token when it exists and always returns `204 No
-Content` with a cleared `refresh_token` cookie (`Max-Age=0`). The endpoint is
+Content` with a cleared `polar_refresh_token` cookie (`Max-Age=0`). The endpoint is
 idempotent and does not require an access token.
 
 #### Current User
@@ -473,7 +473,7 @@ local automated tests:
   {
     "type": "EMAIL_VERIFICATION",
     "token": "opaque-token",
-    "link": "http://localhost:5173/verify-email?token=opaque-token",
+    "link": "http://localhost:15173/verify-email?token=opaque-token",
     "capturedAt": "2026-12-04T00:00:00Z"
   }
 ]
@@ -3761,7 +3761,7 @@ shared export helper and audits `AUDIT_EXPORTED`. UI routes:
   case. Enrolling requires `POST /api/v1/auth/mfa/enroll` then
   `POST /api/v1/auth/mfa/verify` with the pending bearer token.
 - Completed platform login (`POST /api/v1/auth/mfa/challenge`) sets the
-  rotating `refresh_token` HttpOnly SameSite=Strict cookie and returns
+  rotating `polar_refresh_token` HttpOnly SameSite=Strict cookie and returns
   role claims (`PLATFORM_ADMIN` + `PLATFORM_OWNER` for Owner, or
   `PLATFORM_<ROLE>` for the other roles).
 - `POST /api/v1/auth/refresh`, `/logout`, `/change-password`,

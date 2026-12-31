@@ -17,7 +17,7 @@ function portOf(url: string): number {
 
 /**
  * Refuses to start the Playwright suite unless it targets a verified disposable
- * stack. The persistent dev backend (8080), dev frontend (5173) and any
+ * stack. The persistent dev backend (18080), dev frontend (15173) and any
  * non-loopback host are always rejected.
  */
 export default async function globalSetup(): Promise<void> {

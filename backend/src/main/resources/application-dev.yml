@@ -17,10 +17,8 @@ management:
         include: health,info
 
 app:
-  encryption:
-    # Local development only. Production must set APP_ENCRYPTION_MASTER_KEY to a
-    # secret 32-byte base64 value; the application refuses to start otherwise.
-    master-key: ${APP_ENCRYPTION_MASTER_KEY:drDuw5vrRXypvq7KfKilnNKxFMxn5g+tCHPNdaUe/Kc=}
+  # APP_ENCRYPTION_MASTER_KEY is required in every profile from the environment;
+  # there is no committed development fallback key.
   security:
     public-api-docs: true
   tenant:

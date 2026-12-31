@@ -13,7 +13,7 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 
 const OUT_DIR = path.resolve(import.meta.dirname, '../../docs/assets/org-chart')
-const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173'
+const BASE_URL = process.env.BASE_URL ?? 'http://localhost:15173'
 
 const user = {
   userId: 'user-tenant',

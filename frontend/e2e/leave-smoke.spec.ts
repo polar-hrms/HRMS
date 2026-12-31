@@ -18,7 +18,7 @@ function nextWorkingDate(): string {
 /**
  * Local-only Phase 7 leave smoke test. Tagged @smoke and not CI-gated.
  *
- * Requires the backend on :8080 with the dev profile (email capture enabled).
+ * Requires the backend on :18080 with the dev profile (email capture enabled).
  * The employee uses the administrator's sign-in email as its official email so
  * self-service leave balances and requests resolve for the signed-in account.
  */
@@ -29,7 +29,7 @@ test.describe('@smoke Phase 7 leave management', () => {
   }) => {
     test.setTimeout(180_000)
     const health = await request.get(`${API_BASE}/health`).catch(() => null)
-    test.skip(!health || !health.ok(), 'Backend is not running on :8080 with the dev profile')
+    test.skip(!health || !health.ok(), 'Backend is not running on :18080 with the dev profile')
 
     page.on('dialog', (dialog) => dialog.accept())
 

@@ -7,7 +7,7 @@ const PASSWORD = 'StrongPass#2026'
 /**
  * Local-only Phase 5 smoke test. Tagged @smoke and not CI-gated.
  *
- * Requires the backend on :8080 with the dev profile (email capture enabled).
+ * Requires the backend on :18080 with the dev profile (email capture enabled).
  * Registration auto-provisions the administrator's employee profile, so the
  * test renames that profile and assigns the shift to it.
  */
@@ -18,7 +18,7 @@ test.describe('@smoke Phase 5 shift management', () => {
   }) => {
     test.setTimeout(120_000)
     const health = await request.get(`${API_BASE}/health`).catch(() => null)
-    test.skip(!health || !health.ok(), 'Backend is not running on :8080 with the dev profile')
+    test.skip(!health || !health.ok(), 'Backend is not running on :18080 with the dev profile')
 
     const suffix = Date.now().toString(36)
     const email = `shift-smoke-${suffix}@example.com`

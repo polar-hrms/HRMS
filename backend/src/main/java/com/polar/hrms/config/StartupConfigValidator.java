@@ -49,7 +49,8 @@ public class StartupConfigValidator {
             "DB_PASSWORD",
             "APP_DB_RUNTIME_USERNAME",
             "APP_DB_RUNTIME_PASSWORD",
-            "JWT_SECRET"
+            "JWT_SECRET",
+            "APP_ENCRYPTION_MASTER_KEY"
     );
 
     private static final List<String> REQUIRED_PROD_MAIL_VARIABLES = List.of(
@@ -228,28 +229,27 @@ public class StartupConfigValidator {
     }
 
     /**
-     * Validates APP_ENCRYPTION_MASTER_KEY when supplied. The dev profile uses a
-     * documented local-only default when it is blank; all other profiles must
-     * set a real 32-byte base64 key. Errors name only the variable.
+     * Validates APP_ENCRYPTION_MASTER_KEY. It is required in every profile and
+     * must decode to exactly 32 bytes. The previously committed development key
+     * is treated as compromised and refused everywhere. Errors name only the
+     * variable.
      */
     static void assertEncryptionKey(Environment environment) {
-        boolean prodProfile = Arrays.asList(environment.getActiveProfiles())
-                .contains(PROD_PROFILE);
         String configured = environment.getProperty("APP_ENCRYPTION_MASTER_KEY");
         if (!StringUtils.hasText(configured)) {
-            if (prodProfile) {
-                throw new IllegalStateException(
-                        "APP_ENCRYPTION_MASTER_KEY must be set to a base64-encoded 32-byte key "
-                                + "in the 'prod' profile.");
-            }
-            log.warn("APP_ENCRYPTION_MASTER_KEY is not set; the dev profile uses the "
-                    + "documented local-only default key. Existing encrypted data is readable "
-                    + "only with that key; set a real key outside dev.");
-            return;
+            throw new IllegalStateException(
+                    "APP_ENCRYPTION_MASTER_KEY must be set to a base64-encoded 32-byte key "
+                            + "in every profile; generate a unique key for each installation.");
+        }
+        String trimmed = configured.trim();
+        if (trimmed.equals(DEV_LOCAL_MASTER_KEY)) {
+            throw new IllegalStateException(
+                    "APP_ENCRYPTION_MASTER_KEY is set to the compromised development key that "
+                            + "was previously committed; generate a new base64-encoded 32-byte key.");
         }
         byte[] decoded;
         try {
-            decoded = Base64.getDecoder().decode(configured.trim());
+            decoded = Base64.getDecoder().decode(trimmed);
         } catch (IllegalArgumentException exception) {
             throw new IllegalStateException(
                     "APP_ENCRYPTION_MASTER_KEY is not valid base64; set a base64-encoded "

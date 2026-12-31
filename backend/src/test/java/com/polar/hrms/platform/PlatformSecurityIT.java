@@ -514,7 +514,7 @@ class PlatformSecurityIT extends Phase9ITSupport {
 
     private HttpHeaders cookieHeaders(String token, String refreshCookie) {
         HttpHeaders headers = jsonHeaders(token);
-        headers.set(HttpHeaders.COOKIE, "refresh_token=" + refreshCookie);
+        headers.set(HttpHeaders.COOKIE, "polar_refresh_token=" + refreshCookie);
         return headers;
     }
 
@@ -524,8 +524,8 @@ class PlatformSecurityIT extends Phase9ITSupport {
             return null;
         }
         for (String cookie : cookies) {
-            if (cookie.startsWith("refresh_token=")) {
-                return cookie.substring("refresh_token=".length(), cookie.indexOf(';'));
+            if (cookie.startsWith("polar_refresh_token=")) {
+                return cookie.substring("polar_refresh_token=".length(), cookie.indexOf(';'));
             }
         }
         return null;

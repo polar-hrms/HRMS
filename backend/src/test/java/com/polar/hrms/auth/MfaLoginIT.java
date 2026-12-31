@@ -107,7 +107,7 @@ class MfaLoginIT extends Phase9ITSupport {
 
         HttpHeaders refreshHeaders = new HttpHeaders();
         refreshHeaders.setContentType(MediaType.APPLICATION_JSON);
-        refreshHeaders.add(HttpHeaders.COOKIE, "refresh_token=" + refreshCookie);
+        refreshHeaders.add(HttpHeaders.COOKIE, "polar_refresh_token=" + refreshCookie);
         ResponseEntity<JsonNode> refreshed = restTemplate.exchange(
                 "/api/v1/auth/refresh",
                 HttpMethod.POST,
@@ -306,7 +306,7 @@ class MfaLoginIT extends Phase9ITSupport {
         if (cookies == null) {
             return null;
         }
-        Pattern pattern = Pattern.compile("refresh_token=([^;]+)");
+        Pattern pattern = Pattern.compile("polar_refresh_token=([^;]+)");
         for (String cookie : cookies) {
             Matcher matcher = pattern.matcher(cookie);
             if (matcher.find()) {

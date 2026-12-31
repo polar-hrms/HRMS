@@ -219,6 +219,9 @@
                         <APP_DB_RUNTIME_PASSWORD>change-me</APP_DB_RUNTIME_PASSWORD>
                         <!-- Phase 3 test-only constants. Never used outside tests. -->
                         <JWT_SECRET>phase3-test-jwt-secret-0123456789abcdef</JWT_SECRET>
+                        <!-- Test-only 32-byte AES key; production/local runs must
+                             supply a fresh unique key via the environment. -->
+                        <APP_ENCRYPTION_MASTER_KEY>cG9sYXItaHJtcy10ZXN0LW9ubHktYWVzLWtleS0zMmI=</APP_ENCRYPTION_MASTER_KEY>
                         <APP_PLATFORM_ADMIN_PASSWORD>TestPlatformAdmin#2026</APP_PLATFORM_ADMIN_PASSWORD>
                         <!-- Rate limiting has a dedicated direct-construction test;
                              the shared integration suite disables it so parallel

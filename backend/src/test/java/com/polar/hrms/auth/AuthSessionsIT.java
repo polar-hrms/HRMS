@@ -154,7 +154,7 @@ class AuthSessionsIT extends AbstractPostgresIT {
             headers.setBearerAuth(token);
         }
         if (refreshCookie != null) {
-            headers.set(HttpHeaders.COOKIE, "refresh_token=" + refreshCookie);
+            headers.set(HttpHeaders.COOKIE, "polar_refresh_token=" + refreshCookie);
         }
         return headers;
     }
@@ -163,11 +163,11 @@ class AuthSessionsIT extends AbstractPostgresIT {
         List<String> cookies = response.getHeaders().get(HttpHeaders.SET_COOKIE);
         assertThat(cookies).isNotNull();
         String setCookie = cookies.stream()
-                .filter(value -> value.startsWith("refresh_token="))
+                .filter(value -> value.startsWith("polar_refresh_token="))
                 .findFirst().orElseThrow();
         int separator = setCookie.indexOf(';');
         String pair = separator >= 0 ? setCookie.substring(0, separator) : setCookie;
-        return pair.substring("refresh_token=".length());
+        return pair.substring("polar_refresh_token=".length());
     }
 
     private record Registered(UUID tenantId, String email) {

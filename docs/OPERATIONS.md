@@ -12,7 +12,7 @@ and common incidents.
   cron window. When dispatch is disabled it reports `UP` with
   `scheduler=disabled`; this is expected before the scheduler is enabled.
 - `GET /actuator/prometheus` is served by a **separate management listener** in
-  production: `MANAGEMENT_PORT` (default `9090`) bound to `MANAGEMENT_ADDRESS`
+  production: `MANAGEMENT_PORT` (default `19090`) bound to `MANAGEMENT_ADDRESS`
   (default `127.0.0.1`). It is not reachable from another host and must not be
   published by the reverse proxy. The prod profile sets
   `app.security.metrics-public=true` so a local Prometheus agent can scrape it
@@ -23,7 +23,7 @@ and common incidents.
 - Scrape recipe (on the application host):
 
   ```bash
-  curl -fsS http://127.0.0.1:9090/actuator/prometheus | head
+  curl -fsS http://127.0.0.1:19090/actuator/prometheus | head
   ```
 
   Prometheus job:
@@ -31,7 +31,7 @@ and common incidents.
   ```yaml
   - job_name: polar-hrms
     static_configs:
-      - targets: ["127.0.0.1:9090"]
+      - targets: ["127.0.0.1:19090"]
   ```
 
 - In dev and test the management endpoints share the application port and remain
@@ -206,7 +206,7 @@ it works from any subfolder. `PGPASSWORD` is derived from `DB_PASSWORD` and
 
 ```bash
 export PGHOST=db.internal
-export PGPORT=5432
+export PGPORT=5440
 export PGDATABASE=polar_hrms
 export BACKUP_DIR=/var/backups/polar
 export APP_STORAGE_ROOT=/var/lib/polar-hrms/storage
@@ -749,7 +749,7 @@ statutory timelines.
   logs a warning and writes a `PLATFORM_MFA_OPTIONAL` platform audit event.
   Step-up tokens still expire after 5 minutes.
 - **Sessions:** platform login and MFA challenge set an `HttpOnly`,
-  `SameSite=Strict` `refresh_token` cookie scoped to `/api/v1/auth` (Secure in
+  `SameSite=Strict` `polar_refresh_token` cookie scoped to `/api/v1/auth` (Secure in
   production). `POST /api/v1/auth/refresh` rotates it. Replaying a rotated,
   revoked or logged-out token revokes every platform session for that operator
   and audits `AUTH_REFRESH_REUSED`. Operators can list and revoke sessions at
@@ -870,7 +870,7 @@ statutory timelines.
 - **Local webhook testing (cloudflared, Windows PowerShell):** use only a
   disposable local stack with Razorpay TEST keys in `backend/.env`
   (  `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`) and the
-  backend running at `http://localhost:8080` (adjust the port if different).
+  backend running at `http://localhost:18080` (adjust the port if different).
   The templates are `.env.example` (shared backend/database values),
   `backend/.env.example`, `database/.env.example` and
   `frontend/.env.example`. Each variable lives in exactly one file;
@@ -879,7 +879,7 @@ statutory timelines.
   1. Install `cloudflared` and open a new PowerShell window.
   2. Start a quick tunnel to the local backend:
      ```powershell
-     cloudflared tunnel --url http://localhost:8080
+     cloudflared tunnel --url http://localhost:18080
      ```
      Copy the `https://<random>.trycloudflare.com` URL printed in the output.
   3. In Razorpay Dashboard → Settings → Webhooks (Test Mode), add the webhook
