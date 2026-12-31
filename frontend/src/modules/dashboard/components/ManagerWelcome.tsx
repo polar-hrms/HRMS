@@ -67,7 +67,7 @@ export function ManagerWelcome({
   return (
     <section
       aria-labelledby="manager-dashboard-title"
-      className="relative overflow-hidden rounded-xl border border-blue-100 bg-sky-50 px-4 py-3 shadow-sm"
+      className="relative overflow-hidden rounded-xl border border-brand-navy/15 bg-brand-navy/5 px-4 py-3 shadow-sm"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
@@ -76,7 +76,7 @@ export function ManagerWelcome({
             className="text-2xl font-semibold tracking-tight text-text-primary"
           >
             {greetingFor(now)},{' '}
-            <span className="text-brand-blue">{firstNameFor(user)}</span>.
+            <span className="text-brand-navy">{firstNameFor(user)}</span>.
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
             Here&apos;s what&apos;s happening across your department today.
@@ -84,7 +84,7 @@ export function ManagerWelcome({
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-secondary">
             {department && (
               <span className="inline-flex items-center gap-1.5 font-medium text-text-primary">
-                <Briefcase className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+                <Briefcase className="h-3.5 w-3.5 text-brand-navy" aria-hidden="true" />
                 {department}
               </span>
             )}
@@ -92,14 +92,14 @@ export function ManagerWelcome({
             <span className="inline-flex items-center gap-1.5">{designation}</span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+              <CalendarDays className="h-3.5 w-3.5 text-brand-navy" aria-hidden="true" />
               {dateLabel}
             </span>
             {refreshTime && (
               <>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+                  <Clock className="h-3.5 w-3.5 text-brand-navy" aria-hidden="true" />
                   As of {refreshTime}
                 </span>
               </>

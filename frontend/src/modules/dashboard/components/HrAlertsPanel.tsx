@@ -15,7 +15,7 @@ const SEVERITY_STYLES: Record<
   { icon: typeof AlertTriangle; className: string }
 > = {
   warning: { icon: AlertTriangle, className: 'bg-amber-50 text-amber-600' },
-  info: { icon: Info, className: 'bg-blue-50 text-blue-600' },
+  info: { icon: Info, className: 'bg-brand-navy/10 text-brand-navy' },
 }
 
 /**
@@ -75,7 +75,7 @@ export function HrAlertsPanel({
                   {alert.to ? (
                     <Link
                       to={alert.to}
-                      className="block rounded-lg transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue"
+                      className="block rounded-lg transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-navy"
                     >
                       {content}
                     </Link>

@@ -80,6 +80,11 @@ mkdir -p "$PID_DIR" "$LOG_DIR" "$BACKUP_DIR"
 
 CONTAINER="polar-hrms-postgres"
 DB_NAME="polar_hrms"
+DB_PORT=""
+BACKEND_PORT=""
+FRONTEND_PORT=""
+MANAGEMENT_PORT=""
+COMPROMISED_ENCRYPTION_KEY="drDuw5vrRXypvq7KfKilnNKxFMxn5g+tCHPNdaUe/Kc="
 IN_MENU=0
 MIGRATIONS_RAN=0
 MISSING_ROOT_KEYS=()
@@ -119,6 +124,11 @@ stop_by_pid() {
     local name="$1" pid t=0
     pid="$(load_pid "$name")"
     if [[ -n "$pid" ]] && is_running "$pid"; then
+        if ! is_polar_process "$name" "$pid"; then
+            log "$name" "PID $pid from the PID file is not the Polar $name process; not stopping it." "WARN"
+            remove_pid "$name"
+            return 0
+        fi
         kill -TERM "$pid" 2>/dev/null || true
         while is_running "$pid" && [[ $t -lt 10 ]]; do sleep 1; t=$((t + 1)); done
         if is_running "$pid"; then kill -KILL "$pid" 2>/dev/null || true; fi
@@ -180,38 +190,29 @@ process_name() {
     fi
 }
 
-stop_port_owner() {
-    local port="$1" name="$2"; shift 2
-    local allowed=("$@") owner pname args ok t=0
-    owner="$(port_owner "$port")"
-    [[ -z "$owner" ]] && return 0
-    is_running "$owner" || { sleep 1; return 0; }
-
-    pname="$(process_name "$owner")"
-    args="$(process_args "$owner")"
-    ok=0
-    if [[ ${#allowed[@]} -eq 0 ]]; then
-        ok=1
-    else
-        local item
-        for item in "${allowed[@]}"; do
-            [[ "$pname" == "$item" ]] && ok=1
-        done
-        [[ "$args" == *polar* ]] && ok=1
+is_polar_process() {
+    local name="$1" pid="$2" args norm_args root_candidate norm_root
+    [[ -n "$pid" ]] || return 1
+    args="$(process_args "$pid")"
+    [[ -n "$args" ]] || return 1
+    norm_args="$(printf '%s' "$args" | tr '\\' '/' | tr '[:upper:]' '[:lower:]')"
+    local roots=("$REPO_ROOT")
+    if command -v cygpath >/dev/null 2>&1; then
+        roots+=("$(cygpath -m "$REPO_ROOT" 2>/dev/null || true)")
     fi
-    if [[ $ok -ne 1 ]]; then
-        log "$name" "Port $port is held by unrelated PID $owner ($pname); not stopping it." "WARN"
-        return 0
-    fi
-
-    kill -TERM "$owner" 2>/dev/null || true
-    while is_running "$owner" && [[ $t -lt 10 ]]; do sleep 1; t=$((t + 1)); done
-    is_running "$owner" && kill -KILL "$owner" 2>/dev/null || true
-    if wait_port_free "$port" 10; then
-        log "$name" "Stopped process holding port $port (PID $owner)"
-    else
-        log "$name" "Port $port is still in use by PID $owner." "WARN"
-    fi
+    for root_candidate in "${roots[@]}"; do
+        [[ -n "$root_candidate" ]] || continue
+        norm_root="$(printf '%s' "$root_candidate" | tr '\\' '/' | tr '[:upper:]' '[:lower:]')"
+        case "$name" in
+            backend)
+                [[ "$norm_args" == *"$norm_root/backend/"* && "$norm_args" == *"polar-hrms"* ]] && return 0
+                ;;
+            frontend)
+                [[ "$norm_args" == *"$norm_root/frontend/"* ]] && return 0
+                ;;
+        esac
+    done
+    return 1
 }
 
 # -----------------------------------------------------------------------------
@@ -249,7 +250,8 @@ export_env_file() {
 
 check_env_conflicts() {
     local files=("$ROOT_ENV" "$BE_ENV" "$DB_ENV" "$FE_ENV")
-    local shared=(DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD APP_STORAGE_ROOT)
+    local shared=(DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD APP_STORAGE_ROOT
+        DB_PORT BACKEND_PORT FRONTEND_PORT MANAGEMENT_PORT)
     local i j file_i file_j key value_i value_j
     local count=${#files[@]}
     for key in "${shared[@]}"; do
@@ -303,25 +305,38 @@ env_file_defines() {
     [[ -n "$value" ]]
 }
 
+require_env_file() {
+    local path="$1" name="$2" example="$3"
+    [[ -f "$path" ]] || fail "Missing required env file $name. Copy $example to $name and fill in real values." 3
+}
+
+validate_port_number() {
+    local name="$1" value="$2"
+    [[ "$value" =~ ^[0-9]+$ ]] && ((10#$value >= 1 && 10#$value <= 65535)) \
+        || fail "$name must be a TCP port number between 1 and 65535." 3
+}
+
+update_port_settings() {
+    local name value numeric
+    local ports=()
+    for name in DB_PORT BACKEND_PORT FRONTEND_PORT MANAGEMENT_PORT; do
+        value="$(read_env_value "$ROOT_ENV" "$name")"
+        validate_port_number "$name" "$value"
+        numeric=$((10#$value))
+        export "$name=$numeric"
+        ports+=("$numeric")
+    done
+    if [[ "${ports[0]}" == "${ports[1]}" || "${ports[0]}" == "${ports[2]}" || "${ports[0]}" == "${ports[3]}" \
+        || "${ports[1]}" == "${ports[2]}" || "${ports[1]}" == "${ports[3]}" || "${ports[2]}" == "${ports[3]}" ]]; then
+        fail "DB_PORT, BACKEND_PORT, FRONTEND_PORT and MANAGEMENT_PORT must be distinct." 3
+    fi
+}
+
 load_env_files() {
-    if [[ ! -f "$ROOT_ENV" ]]; then
-        [[ -f "$ROOT_ENV_EXAMPLE" ]] || fail "Missing root .env and .env.example." 3
-        cp "$ROOT_ENV_EXAMPLE" "$ROOT_ENV"
-        log "init" "Created root .env from example - set shared database values."
-    fi
-    if [[ ! -f "$BE_ENV" ]]; then
-        [[ -f "$BE_ENV_EXAMPLE" ]] || fail "Missing backend/.env and backend/.env.example." 3
-        cp "$BE_ENV_EXAMPLE" "$BE_ENV"
-        log "init" "Created backend/.env from example - edit secrets before starting."
-    fi
-    if [[ ! -f "$DB_ENV" ]]; then
-        [[ -f "$DB_ENV_EXAMPLE" ]] || fail "Missing database/.env and database/.env.example." 3
-        cp "$DB_ENV_EXAMPLE" "$DB_ENV"
-        log "init" "Created database/.env from example - review database settings."
-    fi
-    if [[ ! -f "$FE_ENV" && -f "$FE_ENV_EXAMPLE" ]]; then
-        cp "$FE_ENV_EXAMPLE" "$FE_ENV"
-    fi
+    require_env_file "$ROOT_ENV" ".env" ".env.example"
+    require_env_file "$BE_ENV" "backend/.env" "backend/.env.example"
+    require_env_file "$DB_ENV" "database/.env" "database/.env.example"
+    require_env_file "$FE_ENV" "frontend/.env" "frontend/.env.example"
 
     check_env_conflicts
 
@@ -330,10 +345,11 @@ load_env_files() {
     MISSING_ROOT_KEYS=()
     MISSING_BACKEND_KEYS=()
     local key
-    for key in DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD APP_STORAGE_ROOT; do
+    for key in DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD APP_STORAGE_ROOT \
+        DB_PORT BACKEND_PORT FRONTEND_PORT MANAGEMENT_PORT; do
         env_file_defines "$ROOT_ENV" "$key" || MISSING_ROOT_KEYS+=("$key")
     done
-    for key in DB_URL JWT_SECRET; do
+    for key in DB_URL JWT_SECRET APP_ENCRYPTION_MASTER_KEY; do
         env_file_defines "$BE_ENV" "$key" || MISSING_BACKEND_KEYS+=("$key")
     done
 
@@ -344,6 +360,7 @@ load_env_files() {
     export_env_file "$DB_ENV"
     export_env_file "$FE_ENV"
     export_env_file "$ROOT_ENV"
+    update_port_settings
 }
 
 log_billing_key_status() {
@@ -375,6 +392,22 @@ require_env() {
 owner_user() { printf '%s' "${DB_USERNAME:-polar_app}"; }
 runtime_user() { printf '%s' "${APP_DB_RUNTIME_USERNAME:-polar_runtime}"; }
 
+assert_encryption_key() {
+    local key="${APP_ENCRYPTION_MASTER_KEY:-}" decoded_len=""
+    [[ "$key" != "$COMPROMISED_ENCRYPTION_KEY" ]] \
+        || fail "APP_ENCRYPTION_MASTER_KEY is set to the compromised development key that was previously committed; generate a new base64-encoded 32-byte key." 3
+    [[ "$key" =~ ^[A-Za-z0-9+/]+={0,2}$ ]] \
+        || fail "APP_ENCRYPTION_MASTER_KEY must be valid base64 encoding of a 32-byte key." 3
+    if printf '%s' "$key" | base64 -d >/dev/null 2>&1; then
+        decoded_len="$(printf '%s' "$key" | base64 -d 2>/dev/null | wc -c | tr -d ' ')"
+    elif printf '%s' "$key" | base64 -D >/dev/null 2>&1; then
+        decoded_len="$(printf '%s' "$key" | base64 -D 2>/dev/null | wc -c | tr -d ' ')"
+    else
+        fail "APP_ENCRYPTION_MASTER_KEY must be valid base64 encoding of a 32-byte key." 3
+    fi
+    [[ "$decoded_len" == "32" ]] || fail "APP_ENCRYPTION_MASTER_KEY must decode to exactly 32 bytes." 3
+}
+
 assert_backend_env() {
     if [[ ${#MISSING_ROOT_KEYS[@]} -gt 0 ]]; then
         fail "Root .env is missing required environment variables: ${MISSING_ROOT_KEYS[*]}. Add them to .env." 3
@@ -382,11 +415,13 @@ assert_backend_env() {
     if [[ ${#MISSING_BACKEND_KEYS[@]} -gt 0 ]]; then
         fail "backend/.env is missing required environment variables: ${MISSING_BACKEND_KEYS[*]}. Add them to backend/.env." 3
     fi
-    require_env DB_URL DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD JWT_SECRET APP_STORAGE_ROOT
+    require_env DB_URL DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD JWT_SECRET APP_ENCRYPTION_MASTER_KEY APP_STORAGE_ROOT
 
     local jwt_len
     jwt_len=$(printf '%s' "$JWT_SECRET" | wc -c | tr -d ' ')
     [[ $jwt_len -ge 32 ]] || fail "JWT_SECRET must contain at least 32 bytes." 3
+
+    assert_encryption_key
 
     local owner runtime
     owner="$(owner_user)"
@@ -435,8 +470,15 @@ db_state() {
     docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$CONTAINER" 2>/dev/null || true
 }
 
+container_owned() {
+    command -v docker >/dev/null 2>&1 || return 1
+    local project
+    project="$(docker inspect --format '{{index .Config.Labels "com.docker.compose.project"}}' "$CONTAINER" 2>/dev/null || true)"
+    [[ "$project" == "polar-hrms" ]]
+}
+
 db_healthy() {
-    [[ "$(db_state)" == "running|healthy" ]]
+    [[ "$(db_state)" == "running|healthy" ]] && container_owned
 }
 
 wait_db_healthy() {
@@ -457,9 +499,9 @@ start_database() {
         return 0
     fi
     local db_owner
-    db_owner="$(port_owner 5432)"
+    db_owner="$(port_owner "$DB_PORT")"
     if [[ -n "$db_owner" ]]; then
-        fail "Port 5432 is already in use by PID $db_owner, but it is not the healthy Polar database container. Stop that service or process first." 6
+        fail "Port $DB_PORT is already in use by PID $db_owner, but it is not the healthy Polar database container. Stop that service or process first." 6
     fi
     if [[ "${DB_PASSWORD:-}" == "change-me" || "${DB_PASSWORD:-}" == "your_secure_password_here" ]]; then
         log "db" "DB_PASSWORD still contains the example placeholder." "WARN"
@@ -505,6 +547,10 @@ stop_database() {
         log "db" "Database container does not exist."
         return 0
     fi
+    if ! container_owned; then
+        log "db" "Container $CONTAINER is not owned by the Polar HRMS Compose project; not stopping it." "WARN"
+        return 0
+    fi
     [[ "$state" == running* ]] || { log "db" "Database is already stopped."; return 0; }
 
     log "db" "Stopping PostgreSQL..."
@@ -516,9 +562,12 @@ stop_database() {
 
 remove_database() {
     assert_docker
+    if [[ -n "$(db_state)" ]] && ! container_owned; then
+        fail "Container $CONTAINER is not owned by the Polar HRMS Compose project; refusing to remove it." 1
+    fi
     local pid
     pid="$(load_pid backend)"
-    if { [[ -n "$pid" ]] && is_running "$pid"; } || [[ -n "$(port_owner 8080)" ]]; then
+    if { [[ -n "$pid" ]] && is_running "$pid"; } || [[ -n "$(port_owner "$BACKEND_PORT")" ]]; then
         log "db" "Stopping the backend before removing its database..."
         stop_backend quiet
     fi
@@ -685,7 +734,7 @@ resolve_backend_jar() {
 run_database_migrations() {
     assert_docker
     ensure_database
-    require_env DB_URL DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_PASSWORD
+    require_env DB_URL DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_PASSWORD APP_ENCRYPTION_MASTER_KEY
     assert_java21
     resolve_backend_jar 1
 
@@ -715,7 +764,7 @@ run_database_migrations() {
 run_database_repair() {
     assert_docker
     ensure_database
-    require_env DB_URL DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_PASSWORD
+    require_env DB_URL DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_PASSWORD APP_ENCRYPTION_MASTER_KEY
     assert_java21
     resolve_backend_jar 1
 
@@ -744,14 +793,14 @@ run_database_repair() {
 # -----------------------------------------------------------------------------
 backend_healthy() {
     local body
-    body="$(http_get 'http://localhost:8080/api/v1/health')" || return 1
+    body="$(http_get "http://localhost:$BACKEND_PORT/api/v1/health")" || return 1
     grep -Eq '"status"[[:space:]]*:[[:space:]]*"UP"' <<< "$body" &&
         grep -Eq '"service"[[:space:]]*:[[:space:]]*"polar-hrms"' <<< "$body"
 }
 
 assert_backend_startable() {
     local owner
-    owner="$(port_owner 8080)"
+    owner="$(port_owner "$BACKEND_PORT")"
     [[ -z "$owner" ]] && return 0
 
     if backend_healthy; then
@@ -759,7 +808,7 @@ assert_backend_startable() {
         log "api" "Backend is already running (PID $owner) and healthy."
         return 1
     fi
-    fail "Port 8080 is already in use by PID $owner, but it is not a healthy Polar backend. Stop it first." 6
+    fail "Port $BACKEND_PORT is already in use by PID $owner, but it is not a healthy Polar backend. Stop it first." 6
 }
 
 start_backend() {
@@ -769,7 +818,7 @@ start_backend() {
     load_env_files
     log_billing_key_status
 
-    require_env DB_URL DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD JWT_SECRET
+    require_env DB_URL DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD JWT_SECRET APP_ENCRYPTION_MASTER_KEY
     assert_backend_startable || return 0
     assert_backend_env
     assert_docker
@@ -821,7 +870,7 @@ start_backend() {
         fi
         if backend_healthy; then
             local owner
-            owner="$(port_owner 8080)"
+            owner="$(port_owner "$BACKEND_PORT")"
             [[ -n "$owner" ]] && save_pid backend "$owner"
             log "api" "Health check passed."
             show_flyway_status || true
@@ -840,9 +889,8 @@ start_backend() {
 stop_backend() {
     local quiet="${1:-}"
     stop_by_pid backend
-    stop_port_owner 8080 backend java
-    if ! wait_port_free 8080 20; then
-        [[ -n "$quiet" ]] || log "api" "Port 8080 is still in use after stopping the backend." "WARN"
+    if ! wait_port_free "$BACKEND_PORT" 20; then
+        [[ -n "$quiet" ]] || log "api" "Port $BACKEND_PORT is still in use after stopping the backend." "WARN"
         return 0
     fi
     [[ -n "$quiet" ]] || log "api" "Backend stopped."
@@ -859,12 +907,12 @@ backend_status() {
         fi
         return 0
     fi
-    owner="$(port_owner 8080)"
+    owner="$(port_owner "$BACKEND_PORT")"
     if [[ -n "$owner" ]]; then
         if backend_healthy; then
             log "api" "Running (PID $owner, untracked) - healthy"
         else
-            log "api" "Port 8080 held by PID $owner (untracked) - health check failed" "WARN"
+            log "api" "Port $BACKEND_PORT held by PID $owner (untracked) - health check failed" "WARN"
         fi
     else
         log "api" "Not running" "WARN"
@@ -889,50 +937,49 @@ http_get() {
 }
 
 frontend_ready() {
-    http_get 'http://localhost:5173' >/dev/null 2>&1
+    http_get "http://localhost:$FRONTEND_PORT" >/dev/null 2>&1
 }
 
 port_is_repo_frontend() {
-    local owner="$1" tracked args
-    [[ -n "$owner" ]] || return 1
-    tracked="$(load_pid frontend)"
-    [[ -n "$tracked" && "$tracked" == "$owner" ]] && return 0
-    args="$(process_args "$owner")"
-    [[ "${args,,}" == *polar* ]] && return 0
-    return 1
+    local owner="$1"
+    is_polar_process frontend "$owner"
 }
 
 assert_stack_ports_available() {
     local owner
-    owner="$(port_owner 5432)"
+    owner="$(port_owner "$DB_PORT")"
     if [[ -n "$owner" ]] && ! db_healthy; then
-        fail "Port 5432 is already in use by PID $owner, but it is not the healthy Polar database container. Stop that service or process first." 6
+        fail "Port $DB_PORT is already in use by PID $owner, but it is not the healthy Polar database container. Stop that service or process first." 6
     fi
-    owner="$(port_owner 8080)"
+    owner="$(port_owner "$BACKEND_PORT")"
     if [[ -n "$owner" ]] && ! backend_healthy; then
-        fail "Port 8080 is already in use by PID $owner, but it is not a healthy Polar backend. Stop that service or process first." 6
+        fail "Port $BACKEND_PORT is already in use by PID $owner, but it is not a healthy Polar backend. Stop that service or process first." 6
     fi
-    owner="$(port_owner 5173)"
+    owner="$(port_owner "$FRONTEND_PORT")"
     if [[ -n "$owner" ]] && { ! frontend_ready || ! port_is_repo_frontend "$owner"; }; then
-        fail "Port 5173 is already in use by PID $owner, but it is not the Polar frontend. Stop that service or process first." 6
+        fail "Port $FRONTEND_PORT is already in use by PID $owner, but it is not the Polar frontend. Stop that service or process first." 6
+    fi
+    owner="$(port_owner "$MANAGEMENT_PORT")"
+    if [[ -n "$owner" ]]; then
+        fail "Port $MANAGEMENT_PORT is already in use by PID $owner, but it is not a Polar management listener. Stop that service or process first." 6
     fi
 }
 
 check_ports() {
     assert_stack_ports_available
-    log "init" "Ports 5173, 8080 and 5432 are free or owned by the Polar stack."
+    log "init" "Ports $FRONTEND_PORT, $BACKEND_PORT, $DB_PORT and $MANAGEMENT_PORT are free or owned by the Polar stack."
 }
 
 assert_frontend_startable() {
     local owner
-    owner="$(port_owner 5173)"
+    owner="$(port_owner "$FRONTEND_PORT")"
     [[ -z "$owner" ]] && return 0
     if frontend_ready && port_is_repo_frontend "$owner"; then
         save_pid frontend "$owner"
         log "web" "Frontend is already running (PID $owner)."
         return 1
     fi
-    fail "Port 5173 is already in use by PID $owner, but it is not the Polar frontend. Stop it first." 6
+    fail "Port $FRONTEND_PORT is already in use by PID $owner, but it is not the Polar frontend. Stop it first." 6
 }
 
 start_frontend() {
@@ -954,17 +1001,17 @@ start_frontend() {
     vite="$FRONTEND_DIR/node_modules/vite/bin/vite.js"
     [[ -f "$vite" ]] || fail "Vite is not installed at $vite. Remove frontend/node_modules and start the frontend again to reinstall." 4
 
-    cd "$FRONTEND_DIR" && nohup node "$vite" >"$logf" 2>"$errf" &
+    cd "$FRONTEND_DIR" && nohup node "$vite" --port "$FRONTEND_PORT" --strictPort >"$logf" 2>"$errf" &
     pid=$!
     save_pid frontend "$pid"
     log "web" "Started (PID $pid) - log: $logf"
 
     while [[ $t -lt 120 ]]; do
         local owner
-        owner="$(port_owner 5173)"
+        owner="$(port_owner "$FRONTEND_PORT")"
         if frontend_ready; then
             [[ -n "$owner" ]] && save_pid frontend "$owner"
-            log "web" "Vite dev server is ready on http://localhost:5173"
+            log "web" "Vite dev server is ready on http://localhost:$FRONTEND_PORT"
             return 0
         fi
         if ! is_running "$pid" && [[ -z "$owner" ]]; then
@@ -986,9 +1033,8 @@ start_frontend() {
 stop_frontend() {
     local quiet="${1:-}"
     stop_by_pid frontend
-    stop_port_owner 5173 frontend node npm
-    if ! wait_port_free 5173 20; then
-        [[ -n "$quiet" ]] || log "web" "Port 5173 is still in use after stopping the frontend." "WARN"
+    if ! wait_port_free "$FRONTEND_PORT" 20; then
+        [[ -n "$quiet" ]] || log "web" "Port $FRONTEND_PORT is still in use after stopping the frontend." "WARN"
         return 0
     fi
     [[ -n "$quiet" ]] || log "web" "Frontend stopped."
@@ -997,7 +1043,7 @@ stop_frontend() {
 frontend_status() {
     local pid owner
     pid="$(load_pid frontend)"
-    owner="$(port_owner 5173)"
+    owner="$(port_owner "$FRONTEND_PORT")"
     if [[ -n "$pid" ]] && is_running "$pid"; then
         if frontend_ready; then log "web" "Running (PID $pid) - HTTP 200"
         else log "web" "Running (PID $pid) - not responding yet" "WARN"; fi
@@ -1005,7 +1051,7 @@ frontend_status() {
     fi
     if [[ -n "$owner" ]]; then
         if frontend_ready; then log "web" "Running (PID $owner, untracked) - HTTP 200"
-        else log "web" "Port 5173 held by PID $owner (untracked) - not responding" "WARN"; fi
+        else log "web" "Port $FRONTEND_PORT held by PID $owner (untracked) - not responding" "WARN"; fi
         return 0
     fi
     log "web" "Not running" "WARN"
@@ -1018,6 +1064,10 @@ follow_frontend_logs() { tail -f "$(log_file frontend)"; }
 # -----------------------------------------------------------------------------
 start_all() {
     log "init" "Starting the full stack..."
+    assert_backend_env
+    assert_java21
+    assert_docker
+    assert_node
     assert_stack_ports_available
     start_database
     run_database_migrations
@@ -1069,24 +1119,25 @@ show_full_status() {
 
 show_summary() {
     local b f
-    b="$(port_owner 8080)"; [[ -z "$b" ]] && b="$(load_pid backend)"
-    f="$(port_owner 5173)"; [[ -z "$f" ]] && f="$(load_pid frontend)"
+    b="$(port_owner "$BACKEND_PORT")"; [[ -z "$b" ]] && b="$(load_pid backend)"
+    f="$(port_owner "$FRONTEND_PORT")"; [[ -z "$f" ]] && f="$(load_pid frontend)"
 
     printf '\n'
     rule "================================================================" "$C_CYAN"
     printf '%b  POLAR HRMS - STACK READY%b\n' "$C_BOLD" "$C_RESET"
     rule "================================================================" "$C_CYAN"
-    log "init" "Backend API:      http://localhost:8080/api/v1"
-    log "init" "Swagger UI:       http://localhost:8080/swagger-ui.html"
-    log "init" "Actuator Health:  http://localhost:8080/actuator/health"
-    log "init" "API Health:       http://localhost:8080/api/v1/health"
-    log "init" "Frontend:         http://localhost:5173"
-    log "init" "Database:         localhost:5432 (container: $CONTAINER)"
+    log "init" "Backend API:      http://localhost:$BACKEND_PORT/api/v1"
+    log "init" "Swagger UI:       http://localhost:$BACKEND_PORT/swagger-ui.html"
+    log "init" "Actuator Health:  http://localhost:$BACKEND_PORT/actuator/health"
+    log "init" "API Health:       http://localhost:$BACKEND_PORT/api/v1/health"
+    log "init" "Frontend:         http://localhost:$FRONTEND_PORT"
+    log "init" "Database:         localhost:$DB_PORT (container: $CONTAINER)"
+    log "init" "Management:       http://localhost:$MANAGEMENT_PORT (prod profile)"
     [[ -n "$b" ]] && log "init" "Backend PID:      $b"
     [[ -n "$f" ]] && log "init" "Frontend PID:     $f"
     show_flyway_status || true
     rule "================================================================" "$C_CYAN"
-    log "init" "Stop everything later with menu option 15 or --action stop-all."
+    log "init" "Stop everything later with menu option 15, --action stop-all, or scripts/polar-hrms-stop.sh."
 }
 
 # -----------------------------------------------------------------------------
@@ -1195,7 +1246,7 @@ restore_database() {
     container_path="$CONTAINER:$remote"
 
     bpid="$(load_pid backend)"
-    if { [[ -n "$bpid" ]] && is_running "$bpid"; } || [[ -n "$(port_owner 8080)" ]]; then
+    if { [[ -n "$bpid" ]] && is_running "$bpid"; } || [[ -n "$(port_owner "$BACKEND_PORT")" ]]; then
         backend_was_running=1
     fi
 

@@ -47,12 +47,12 @@ describe('Menu', () => {
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   })
 
-  it('uses the darker brand-blue focus ring on menu items on the light panel', () => {
+  it('uses the darker brand-navy focus ring on menu items on the light panel', () => {
     setup()
     fireEvent.click(screen.getByRole('button', { name: /Account menu/ }))
     for (const item of screen.getAllByRole('menuitem')) {
-      expect(item.className).toContain('focus-visible:outline-brand-blue')
-      expect(item.className).not.toContain('focus-visible:outline-brand-teal')
+      expect(item.className).toContain('focus-visible:outline-brand-navy')
+      expect(item.className).not.toContain('focus-visible:outline-brand-orange')
     }
   })
 })

@@ -132,7 +132,7 @@ export function ManagerTeamTable({
       render: (employee) => (
         <Link
           to={`/dashboard/employees/${employee.employeeId}`}
-          className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-brand-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
         >
           View
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -145,14 +145,14 @@ export function ManagerTeamTable({
     <Card className="flex h-full min-w-0 flex-col">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy">
             <Users className="h-4 w-4" aria-hidden="true" />
           </span>
           <h2 className="text-base font-semibold text-text-primary">My team</h2>
         </div>
         <Link
           to="/dashboard/my-team"
-          className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-brand-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
         >
           View all team members
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -366,7 +366,7 @@ export function EmployeeFormPage() {
         />
         <Link
           to="/dashboard/employees"
-          className="inline-block text-sm font-medium text-brand-blue hover:underline"
+          className="inline-block text-sm font-medium text-brand-navy hover:underline"
         >
           ← Back to employees
         </Link>
@@ -378,7 +378,7 @@ export function EmployeeFormPage() {
     <RequirePermission permission="EMPLOYEE_WRITE">
       <div className="space-y-4">
         <div>
-          <Link to="/dashboard/employees" className="text-sm text-brand-blue hover:underline">
+          <Link to="/dashboard/employees" className="text-sm text-brand-navy hover:underline">
             ← Back to employees
           </Link>
         </div>

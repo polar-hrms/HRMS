@@ -19,14 +19,12 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
 }
 
 const COLORFUL_TONES = [
-  'bg-blue-100 text-blue-700',
-  'bg-teal-100 text-teal-700',
+  'bg-brand-navy/10 text-brand-navy',
+  'bg-brand-orange/10 text-brand-orange-strong',
   'bg-violet-100 text-violet-700',
   'bg-amber-100 text-amber-800',
   'bg-rose-100 text-rose-700',
-  'bg-emerald-100 text-emerald-700',
-  'bg-cyan-100 text-cyan-800',
-  'bg-indigo-100 text-indigo-700',
+  'bg-slate-100 text-slate-700',
 ]
 
 function initialsFor(name: string): string {
@@ -47,7 +45,7 @@ function toneFor(name: string): string {
   for (let index = 0; index < name.length; index += 1) {
     hash = (hash * 31 + name.charCodeAt(index)) >>> 0
   }
-  return COLORFUL_TONES[hash % COLORFUL_TONES.length] ?? 'bg-blue-100 text-blue-700'
+  return COLORFUL_TONES[hash % COLORFUL_TONES.length] ?? 'bg-brand-navy/10 text-brand-navy'
 }
 
 /** Initial- or photo-based avatar. The accessible name is always the full name. */
@@ -65,7 +63,7 @@ export function Avatar({ name, size = 'md', src, variant = 'default' }: AvatarPr
   const initial = name.trim().charAt(0).toUpperCase() || '?'
   const content = variant === 'colorful' ? initialsFor(name) : initial
   const tone =
-    variant === 'colorful' ? toneFor(name) : 'bg-brand-blue/10 text-brand-blue'
+    variant === 'colorful' ? toneFor(name) : 'bg-brand-navy/10 text-brand-navy'
   return (
     <span
       aria-hidden="true"

@@ -21,11 +21,13 @@ class StartupConfigValidatorTest {
     void missingRequiredVariableMessageNamesVariableAndNeverItsValue() {
         MockEnvironment environment = new MockEnvironment();
         environment.setActiveProfiles("dev");
-        environment.setProperty("DB_URL", "jdbc:postgresql://localhost:5432/polar_hrms");
+        environment.setProperty("DB_URL", "jdbc:postgresql://localhost:5440/polar_hrms");
         environment.setProperty("DB_USERNAME", "polar_app");
         environment.setProperty("DB_PASSWORD", "super-secret-value-123");
         environment.setProperty("APP_DB_RUNTIME_USERNAME", "polar_runtime");
         environment.setProperty("APP_DB_RUNTIME_PASSWORD", "runtime-secret-456");
+        environment.setProperty("APP_ENCRYPTION_MASTER_KEY",
+                "cG9sYXItaHJtcy10ZXN0LW9ubHktYWVzLWtleS0zMmI=");
 
         BeanFactoryPostProcessor validator =
                 StartupConfigValidator.startupEnvironmentValidator(environment);
@@ -41,11 +43,13 @@ class StartupConfigValidatorTest {
     void shortJwtSecretMessageNamesVariableAndNeverItsValue() {
         MockEnvironment environment = new MockEnvironment();
         environment.setActiveProfiles("dev");
-        environment.setProperty("DB_URL", "jdbc:postgresql://localhost:5432/polar_hrms");
+        environment.setProperty("DB_URL", "jdbc:postgresql://localhost:5440/polar_hrms");
         environment.setProperty("DB_USERNAME", "polar_app");
         environment.setProperty("DB_PASSWORD", "super-secret-value-123");
         environment.setProperty("APP_DB_RUNTIME_USERNAME", "polar_runtime");
         environment.setProperty("APP_DB_RUNTIME_PASSWORD", "runtime-secret-456");
+        environment.setProperty("APP_ENCRYPTION_MASTER_KEY",
+                "cG9sYXItaHJtcy10ZXN0LW9ubHktYWVzLWtleS0zMmI=");
         environment.setProperty("JWT_SECRET", "short-secret");
 
         BeanFactoryPostProcessor validator =
@@ -246,14 +250,39 @@ class StartupConfigValidatorTest {
     }
 
     @Test
-    void nonProdProfileWarnsWhenEncryptionKeyIsBlank(CapturedOutput output) {
+    void nonProdProfileRejectsBlankEncryptionKey() {
         MockEnvironment environment = new MockEnvironment();
         environment.setActiveProfiles("dev");
 
+        assertThatThrownBy(() -> StartupConfigValidator.assertEncryptionKey(environment))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("APP_ENCRYPTION_MASTER_KEY")
+                .hasMessageContaining("every profile");
+    }
+
+    @Test
+    void compromisedDevelopmentEncryptionKeyIsRejectedInEveryProfile() {
+        MockEnvironment environment = new MockEnvironment();
+        environment.setActiveProfiles("dev");
+        environment.setProperty("APP_ENCRYPTION_MASTER_KEY",
+                "drDuw5vrRXypvq7KfKilnNKxFMxn5g+tCHPNdaUe/Kc=");
+
+        assertThatThrownBy(() -> StartupConfigValidator.assertEncryptionKey(environment))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("APP_ENCRYPTION_MASTER_KEY")
+                .hasMessageContaining("compromised")
+                .hasMessageNotContaining("drDuw5vrRXypvq7KfKilnNKxFMxn5g");
+    }
+
+    @Test
+    void validEncryptionKeyIsAccepted() {
+        MockEnvironment environment = new MockEnvironment();
+        environment.setActiveProfiles("dev");
+        environment.setProperty("APP_ENCRYPTION_MASTER_KEY",
+                "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=");
+
         assertThatCode(() -> StartupConfigValidator.assertEncryptionKey(environment))
                 .doesNotThrowAnyException();
-        org.assertj.core.api.Assertions.assertThat(output.getAll())
-                .contains("APP_ENCRYPTION_MASTER_KEY is not set");
     }
 
     @Test
@@ -289,7 +318,7 @@ class StartupConfigValidatorTest {
         assertThatThrownBy(() -> StartupConfigValidator.assertEncryptionKey(environment))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("APP_ENCRYPTION_MASTER_KEY")
-                .hasMessageContaining("prod");
+                .hasMessageContaining("every profile");
     }
 
     @Test

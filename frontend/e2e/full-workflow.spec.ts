@@ -208,7 +208,7 @@ test.describe('@phase9 full workflow', () => {
     test.setTimeout(240_000)
 
     const health = await request.get(`${API_BASE}/health`).catch(() => null)
-    test.skip(!health || !health.ok(), 'Backend is not running on :8080')
+    test.skip(!health || !health.ok(), 'Backend is not running on :18080')
 
     // 1. Register tenant A.
     const tenantA = await registerTenant(request, 'workflow-a')

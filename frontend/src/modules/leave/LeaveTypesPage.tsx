@@ -237,7 +237,7 @@ export function LeaveTypesPage() {
               Looking for annual entitlement, carry-forward or approval rules? Open{' '}
               <a
                 href="/dashboard/leave/policies"
-                className="font-medium text-brand-blue hover:underline"
+                className="font-medium text-brand-navy hover:underline"
               >
                 Leave Policies
               </a>.
@@ -299,7 +299,7 @@ export function LeaveTypesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('paid')}
                 />
                 Paid leave
@@ -307,7 +307,7 @@ export function LeaveTypesPage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('active')}
                 />
                 Active

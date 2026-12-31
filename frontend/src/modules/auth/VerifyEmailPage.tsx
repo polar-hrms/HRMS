@@ -26,7 +26,7 @@ export function VerifyEmailPage() {
   if (state === 'verifying') {
     return (
       <div className="text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-navy/10 text-brand-navy">
           <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
         </div>
         <h2 className="text-xl font-semibold text-text-primary mb-2">Verifying your email</h2>
@@ -47,7 +47,7 @@ export function VerifyEmailPage() {
         </p>
         <Link
           to="/login"
-          className="mt-6 inline-block text-sm font-medium text-brand-blue hover:text-brand-blue/80"
+          className="mt-6 inline-block text-sm font-medium text-brand-navy hover:text-brand-navy/80"
         >
           Continue to sign in
         </Link>
@@ -67,7 +67,7 @@ export function VerifyEmailPage() {
       </p>
       <Link
         to="/login"
-        className="mt-6 inline-block text-sm font-medium text-brand-blue hover:text-brand-blue/80"
+        className="mt-6 inline-block text-sm font-medium text-brand-navy hover:text-brand-navy/80"
       >
         Back to sign in
       </Link>

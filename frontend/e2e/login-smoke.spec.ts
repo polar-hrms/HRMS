@@ -6,7 +6,7 @@ const PASSWORD = 'StrongPass#2026'
 /**
  * Local-only login smoke test. Tagged @smoke and not CI-gated.
  *
- * The full flow requires the backend on :8080 with the dev profile, where
+ * The full flow requires the backend on :18080 with the dev profile, where
  * email capture is enabled. When the backend is unavailable the flow test is
  * skipped so UI-only checks still run.
  */
@@ -26,7 +26,7 @@ test.describe('@smoke Login', () => {
   test('registers, verifies, signs in, and restores the session', async ({ page, request }) => {
     test.setTimeout(60_000)
     const health = await request.get(`${API_BASE}/health`).catch(() => null)
-    test.skip(!health || !health.ok(), 'Backend is not running on :8080 with the dev profile')
+    test.skip(!health || !health.ok(), 'Backend is not running on :18080 with the dev profile')
 
     const suffix = Date.now().toString(36)
     const email = `smoke-${suffix}@example.com`

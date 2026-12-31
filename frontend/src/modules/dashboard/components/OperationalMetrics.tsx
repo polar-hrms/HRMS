@@ -14,11 +14,11 @@ export interface OperationalMetric {
 }
 
 const TONE_CLASSES: Record<KpiTone, string> = {
-  blue: 'bg-blue-50 text-blue-600',
+  navy: 'bg-brand-navy/10 text-brand-navy',
   green: 'bg-emerald-50 text-emerald-600',
   amber: 'bg-amber-50 text-amber-600',
   violet: 'bg-violet-50 text-violet-600',
-  cyan: 'bg-cyan-50 text-cyan-600',
+  orange: 'bg-brand-orange/10 text-brand-orange-strong',
 }
 
 /**
@@ -70,7 +70,7 @@ export function OperationalMetrics({ items }: { items: OperationalMetric[] }) {
             <Link
               key={item.key}
               to={item.to}
-              className="group block transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue"
+              className="group block transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-navy"
             >
               {content}
             </Link>

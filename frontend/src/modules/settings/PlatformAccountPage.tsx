@@ -92,7 +92,7 @@ export function PlatformAccountPage() {
           </p>
           <Link
             to="/dashboard/platform/security"
-            className="text-sm font-medium text-brand-blue hover:underline"
+            className="text-sm font-medium text-brand-navy hover:underline"
           >
             Manage multi-factor authentication
           </Link>

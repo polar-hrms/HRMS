@@ -66,7 +66,7 @@ function NotificationsInbox() {
           >
             {notification.title}
             {!notification.read && (
-              <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-medium text-blue-800">
+              <span className="ml-2 rounded-full bg-brand-navy/10 px-2 py-0.5 text-[11px] font-medium text-brand-navy">
                 Unread
               </span>
             )}
@@ -96,7 +96,7 @@ function NotificationsInbox() {
                 type="button"
                 onClick={() => markOne.mutate(notification.notificationId)}
                 disabled={markOne.isPending}
-                className="font-medium text-brand-blue hover:underline disabled:opacity-60"
+                className="font-medium text-brand-navy hover:underline disabled:opacity-60"
               >
                 Mark read
               </button>
@@ -109,7 +109,7 @@ function NotificationsInbox() {
                     markOne.mutate(notification.notificationId)
                   }
                 }}
-                className="font-medium text-brand-blue hover:underline"
+                className="font-medium text-brand-navy hover:underline"
               >
                 Open
               </Link>

@@ -111,24 +111,24 @@ Required assets:
 
 | Asset                      | Purpose                    |
 | -------------------------- | -------------------------- |
-| `polar-hrms-icon.png` | Standalone V brand symbol (collapsed sidebar and favicon) |
-| `polar-hrms-logo.png` | Complete POLAR HRMS logo (opaque navy plate) |
-| `polar-hrms-logo-transparent.png` | Complete logo, transparent background, white wordmark (expanded sidebar and dark surfaces) |
-| `polar-hrms-logo-on-light.png` | Complete logo, transparent background, navy wordmark (light surfaces) |
+| `polar-hrms-icon.png` | Standalone Polar mark, 252x226 transparent (collapsed sidebar and favicon) |
+| `polar-hrms-logo-transparent.png` | Complete logo, 962x226 transparent, white wordmark for dark surfaces (expanded sidebar) |
+| `polar-hrms-logo-on-light.png` | Complete logo, 962x226 transparent, navy wordmark for light surfaces (authentication screens) |
 
 Additional brand files referenced by the app (also kept in `frontend/public/brand/`):
 
 | Asset | Purpose |
 | -------------------------- | -------------------------- |
 | `auth-workspace.jpg` | Sign-in and registration workspace image |
-| `polar-org-logo.png` | Organization logo on authentication screens |
-| `pwa-icon-192.png` | Apple touch icon and PWA manifest icon |
-| `pwa-icon-512.png` | PWA manifest and service-worker icon |
+| `polar-org-logo.png` | Organization logo on authentication screens, 400x400 square |
+| `pwa-icon-192.png` | Apple touch icon and PWA manifest icon, 192x192 opaque white |
+| `pwa-icon-512.png` | PWA manifest and service-worker icon, 512x512 opaque white |
 
-The flattened logo is opaque by design, so blend utilities cannot remove its
-plate. Use the transparent variants instead, choosing the wordmark colour that
-matches the surface. Regenerate them from the master artwork with
-`node scripts/make-transparent-logo.mjs`.
+Both horizontal lockups are exactly 962x226 with a transparent background.
+Build them from the Polar master with uniform scaling only; never stretch.
+The PWA icons have an opaque white background, a centred mark, and the mark
+stays inside the central 80% circle for maskable use. The legacy helper
+`scripts/make-transparent-logo.mjs` refuses to overwrite these shipped lockups.
 
 ### Logo Implementation Rules
 
@@ -153,9 +153,11 @@ Use the complete logo:
 
 ### Expanded Sidebar
 
-Use `polar-hrms-logo-transparent.png` (white wordmark for the navy sidebar).
+Use `polar-hrms-logo-transparent.png` (white wordmark for the `#061A40` sidebar).
 
-The logo may use `brightness-0 invert` to provide a monochrome white appearance on the navy sidebar.
+Never apply brightness, invert or other colour filters to the Polar logo. The
+white wordmark and recoloured navy elements keep the logo visible on the dark
+sidebar without a filter.
 
 ### Collapsed Sidebar
 
@@ -179,11 +181,16 @@ Developers must not independently introduce arbitrary colors, shadows, spacing v
 
 | Token           | Hex Value   | Usage                                    |
 | --------------- | ----------- | ---------------------------------------- |
-| `brand-teal`  | `#00D2FF` | Primary brand accent                     |
-| `brand-blue`  | `#0052D4` | Primary actions and interactive elements |
-| `brand-green` | `#00E676` | Brand accent and positive highlights     |
-| `brand-navy`  | `#0B132B` | Sidebar and dark surfaces                |
+| `brand-navy`  | `#013D94` | Primary buttons, links and focus rings   |
+| `brand-orange` | `#FD6E09` | Accent, active nav indicator, highlights |
+| `brand-orange-strong` | `#C2410C` | Orange buttons or text on white surfaces |
+| `brand-sidebar` | `#061A40` | Sidebar and dark surfaces              |
 | `surface-bg`  | `#F8FAFC` | Main application background              |
+
+Contrast rules: never put white or small text on `brand-orange` (#FD6E09).
+Use `brand-orange-strong` (#C2410C) for orange text on white and for orange
+buttons with white text. `brand-orange` stays on dark surfaces and as a
+non-text accent/indicator.
 
 ## 3.2 Supporting Colors
 
@@ -229,13 +236,13 @@ Status must never be communicated through color alone. Always display meaningful
 Official gradient:
 
 ```css
-linear-gradient(90deg, #00D2FF 0%, #0052D4 100%);
+linear-gradient(90deg, #013D94 0%, #C2410C 100%);
 ```
 
 Tailwind implementation:
 
 ```tsx
-bg-gradient-to-r from-brand-teal to-brand-blue
+bg-gradient-to-r from-brand-navy to-brand-orange-strong
 ```
 
 Usage is restricted to important primary call-to-action buttons, including:
@@ -395,20 +402,20 @@ The sidebar is the primary navigation component.
 
 | Property          | Standard             |
 | ----------------- | -------------------- |
-| Background        | `#0B132B`          |
+| Background        | `#061A40`          |
 | Expanded Width    | 188px                |
 | Collapsed Width   | 64px                 |
 | Text              | Slate 300            |
 | Active Text       | White                |
 | Active Background | White / 10%          |
-| Active Indicator  | 4px Teal Left Border |
+| Active Indicator  | 4px Orange Left Border |
 
 ### Active Navigation Item
 
 ```tsx
 bg-white/10
 text-white
-border-l-4 border-brand-teal
+border-l-4 border-brand-orange
 ```
 
 ### Navigation Behavior
@@ -460,7 +467,7 @@ border-l-4 border-brand-teal
   both expanded and collapsed states.
 - Keep it an accessible icon button: `aria-label` and `title` of
   `Collapse sidebar` / `Expand sidebar`, `aria-expanded` reflecting the
-  expanded state, a visible `brand-blue` focus ring on light surfaces, hover
+  expanded state, a visible `brand-navy` focus ring on light surfaces, hover
   state and about a 32-36px hit area. On mobile the same `Menu` icon is the
   drawer trigger labelled `Open navigation`.
 
@@ -725,7 +732,7 @@ Use compact white cards with subtle borders.
 Statistic values:
 
 ```tsx
-text-2xl font-bold text-brand-blue
+text-2xl font-bold text-brand-navy
 ```
 
 Do not make cards unnecessarily large.
@@ -857,7 +864,7 @@ All shared components should reside in:
 Used for the main action.
 
 ```tsx
-bg-gradient-to-r from-brand-teal to-brand-blue
+bg-gradient-to-r from-brand-navy to-brand-orange-strong
 text-white rounded-lg px-4 py-2
 text-sm font-medium hover:opacity-90
 transition-opacity
@@ -911,7 +918,7 @@ w-full border border-border-default rounded-lg
 px-3 py-2 text-sm text-text-primary
 placeholder:text-text-muted
 focus:outline-none focus:ring-2
-focus:ring-brand-blue focus:border-transparent
+focus:ring-brand-navy focus:border-transparent
 transition-shadow
 ```
 
@@ -1946,10 +1953,10 @@ Example conceptual CSS variables:
 
 ```css
 :root {
-  --brand-teal: #00D2FF;
-  --brand-blue: #0052D4;
-  --brand-green: #00E676;
-  --brand-navy: #0B132B;
+  --brand-navy: #013D94;
+  --brand-orange: #FD6E09;
+  --brand-orange-strong: #C2410C;
+  --brand-sidebar: #061A40;
 
   --surface-bg: #F8FAFC;
   --surface-white: #FFFFFF;
@@ -2243,15 +2250,15 @@ Before merging frontend changes, verify the following.
 ## Branding
 
 - [ ] Official POLAR logo assets are used.
-- [ ] Authentication uses `logo-lockup.png`.
-- [ ] Expanded sidebar uses `logo-lockup.png`.
-- [ ] Collapsed sidebar uses `logo-icon.png`.
-- [ ] Browser favicon uses `logo-icon.png`.
-- [ ] Logo proportions are preserved.
+- [ ] Authentication uses `polar-hrms-logo-on-light.png`.
+- [ ] Expanded sidebar uses `polar-hrms-logo-transparent.png`.
+- [ ] Collapsed sidebar uses `polar-hrms-icon.png`.
+- [ ] Browser favicon uses `polar-hrms-icon.png`.
+- [ ] Logo proportions are preserved and no colour filter is applied.
 
 ## Design System
 
-- [ ] Sidebar uses brand navy.
+- [ ] Sidebar uses `brand-sidebar` (#061A40).
 - [ ] Primary actions use the brand gradient.
 - [ ] Supporting actions use the standard secondary style.
 - [ ] Status badges use semantic colors.
@@ -2333,7 +2340,7 @@ POLAR HRMS must maintain one consistent, premium and professional SaaS design la
 | Category          | Official Standard                 |
 | ----------------- | --------------------------------- |
 | Brand             | POLAR HRMS                      |
-| Visual Identity   | Navy + Teal + Blue + Green        |
+| Visual Identity   | Navy + Orange                     |
 | Interface         | Clean Enterprise SaaS             |
 | Theme             | Light-First                       |
 | Primary Font      | Plus Jakarta Sans                 |

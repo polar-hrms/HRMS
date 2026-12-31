@@ -123,7 +123,7 @@ function RolePermissionsDrawer({
           type="button"
           onClick={onClose}
           aria-label="Close permissions"
-          className="shrink-0 rounded-lg p-1.5 text-text-muted transition-colors hover:bg-surface-muted hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          className="shrink-0 rounded-lg p-1.5 text-text-muted transition-colors hover:bg-surface-muted hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

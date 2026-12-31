@@ -861,7 +861,7 @@ export function EmployeeDocumentsSection({
                   href={document.documentUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-brand-blue underline break-all"
+                  className="text-brand-navy underline break-all"
                 >
                   {document.documentUrl}
                 </a>

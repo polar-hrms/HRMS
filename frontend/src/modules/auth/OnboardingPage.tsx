@@ -53,7 +53,7 @@ export function OnboardingPage() {
         </p>
         <Link
           to="/login"
-          className="mt-6 inline-block text-sm font-medium text-brand-blue hover:text-brand-blue/80"
+          className="mt-6 inline-block text-sm font-medium text-brand-navy hover:text-brand-navy/80"
         >
           Back to sign in
         </Link>
@@ -73,7 +73,7 @@ export function OnboardingPage() {
         </p>
         <Link
           to="/login"
-          className="mt-6 inline-block text-sm font-medium text-brand-blue hover:text-brand-blue/80"
+          className="mt-6 inline-block text-sm font-medium text-brand-navy hover:text-brand-navy/80"
         >
           Sign in
         </Link>

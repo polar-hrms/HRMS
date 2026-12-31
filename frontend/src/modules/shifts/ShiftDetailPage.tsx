@@ -106,7 +106,7 @@ export function ShiftDetailPage() {
     <RequirePermission permission="SHIFT_READ">
       <div className="max-w-5xl mx-auto space-y-4">
         <div>
-          <Link to="/dashboard/shifts" className="text-sm text-brand-blue hover:underline">
+          <Link to="/dashboard/shifts" className="text-sm text-brand-navy hover:underline">
             Back to shifts
           </Link>
         </div>
@@ -123,7 +123,7 @@ export function ShiftDetailPage() {
             <button
               type="button"
               onClick={() => shiftQuery.refetch()}
-              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
             >
               Retry
             </button>
@@ -157,7 +157,7 @@ export function ShiftDetailPage() {
                 <div className="flex flex-wrap gap-2">
                   <Link
                     to={`/dashboard/shifts/${shiftId}/edit`}
-                    className="px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+                    className="px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
                   >
                     Edit shift
                   </Link>

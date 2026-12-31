@@ -201,7 +201,7 @@ export function LeaveEncashmentPage() {
           <div className="flex justify-end gap-3">
             <button
               type="button"
-              className="text-sm font-medium text-emerald-700 hover:underline"
+              className="text-sm font-medium text-brand-navy hover:underline"
               onClick={() =>
                 review.mutate({ id: request.encashmentRequestId, approve: true })
               }
@@ -231,7 +231,7 @@ export function LeaveEncashmentPage() {
           canManage ? (
             <button
               type="button"
-              className="inline-flex items-center gap-1 rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white hover:bg-brand-blue/90"
+              className="inline-flex items-center gap-1 rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white hover:bg-brand-navy/90"
               onClick={() => setRequestOpen(true)}
             >
               <Plus className="h-4 w-4" aria-hidden /> Request encashment
@@ -304,7 +304,7 @@ export function LeaveEncashmentPage() {
             </button>
             <button
               type="button"
-              className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
               disabled={savePolicy.isPending || !policyTypeId}
               onClick={() => savePolicy.mutate()}
             >
@@ -374,7 +374,7 @@ export function LeaveEncashmentPage() {
             </button>
             <button
               type="button"
-              className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
               disabled={
                 createRequest.isPending ||
                 !requestEmployeeId ||

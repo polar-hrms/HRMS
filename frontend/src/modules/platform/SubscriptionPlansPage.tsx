@@ -353,7 +353,7 @@ export function SubscriptionPlansPage() {
               aria-pressed={selected}
               className={`p-4 text-left transition-colors ${
                 selected
-                  ? 'border-brand-blue bg-blue-50/60 ring-1 ring-brand-blue/30'
+                  ? 'border-brand-navy bg-brand-navy/5 ring-1 ring-brand-navy/30'
                   : 'hover:bg-surface-hover'
               }`}
             >

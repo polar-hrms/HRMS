@@ -20,8 +20,8 @@ POLAR HRMS targets **WCAG 2.1 Level AA** for its web UI.
 
 ```bash
 cd frontend
-PLAYWRIGHT_APP_BASE_URL=http://127.0.0.1:5174 \
-PLAYWRIGHT_API_BASE_URL=http://127.0.0.1:8081/api/v1 \
+PLAYWRIGHT_APP_BASE_URL=http://127.0.0.1:15174 \
+PLAYWRIGHT_API_BASE_URL=http://127.0.0.1:18081/api/v1 \
 PLAYWRIGHT_START_WEB_SERVER=false \
 DEMO_ADMIN_PASSWORD='<disposable demo admin password>' \
 npx playwright test e2e/accessibility.spec.ts

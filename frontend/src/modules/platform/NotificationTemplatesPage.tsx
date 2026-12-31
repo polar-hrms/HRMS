@@ -181,7 +181,7 @@ function NotificationTemplateModal({
             type="checkbox"
             checked={active}
             onChange={(event) => setActive(event.target.checked)}
-            className="h-4 w-4 rounded border-border-default text-brand-blue focus:ring-brand-blue"
+            className="h-4 w-4 rounded border-border-default text-brand-navy focus:ring-brand-navy"
           />
           Active
         </label>

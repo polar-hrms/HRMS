@@ -259,7 +259,7 @@ class PlatformMfaOptionalIT extends Phase9ITSupport {
 
     private HttpHeaders cookieHeaders(String refreshCookie) {
         HttpHeaders headers = jsonHeaders(null);
-        headers.add(HttpHeaders.COOKIE, "refresh_token=" + refreshCookie);
+        headers.add(HttpHeaders.COOKIE, "polar_refresh_token=" + refreshCookie);
         return headers;
     }
 
@@ -274,7 +274,7 @@ class PlatformMfaOptionalIT extends Phase9ITSupport {
         if (cookies == null) {
             return null;
         }
-        Pattern pattern = Pattern.compile("refresh_token=([^;]+)");
+        Pattern pattern = Pattern.compile("polar_refresh_token=([^;]+)");
         for (String cookie : cookies) {
             Matcher matcher = pattern.matcher(cookie);
             if (matcher.find()) {

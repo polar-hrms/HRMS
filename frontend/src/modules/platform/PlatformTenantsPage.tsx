@@ -337,7 +337,7 @@ export function PlatformTenantsPage() {
         <div className="flex items-center justify-end gap-2">
           <Link
             to={`/dashboard/platform/tenants/${tenant.tenantId}`}
-            className="inline-flex items-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-brand-blue hover:underline"
+            className="inline-flex items-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-brand-navy hover:underline"
           >
             Open
           </Link>
@@ -436,7 +436,7 @@ export function PlatformTenantsPage() {
           <button
             type="button"
             onClick={() => setSearchParams({})}
-            className="font-medium text-brand-blue hover:underline"
+            className="font-medium text-brand-navy hover:underline"
           >
             Show all tenants
           </button>
@@ -491,7 +491,7 @@ export function PlatformTenantsPage() {
               <button
                 type="button"
                 onClick={() => historyQuery.refetch()}
-                className="font-medium text-brand-blue hover:underline"
+                className="font-medium text-brand-navy hover:underline"
               >
                 Retry
               </button>

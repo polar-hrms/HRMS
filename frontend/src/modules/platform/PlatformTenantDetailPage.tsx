@@ -187,7 +187,7 @@ export function PlatformTenantDetailPage() {
         title={data ? data.tenant.displayName : 'Tenant 360'}
         description="Metadata only: profile, plan, usage, offboarding and history. No employee HR content."
         actions={
-          <Link to="/dashboard/platform/tenants" className="text-sm font-medium text-brand-blue hover:underline">
+          <Link to="/dashboard/platform/tenants" className="text-sm font-medium text-brand-navy hover:underline">
             Back to tenants
           </Link>
         }
@@ -269,7 +269,7 @@ export function PlatformTenantDetailPage() {
                     </div>
                     <div className="mt-1 h-2 rounded-full bg-surface-muted">
                       <div
-                        className={`h-2 rounded-full ${pct >= 80 ? 'bg-red-500' : 'bg-brand-blue'}`}
+                        className={`h-2 rounded-full ${pct >= 80 ? 'bg-red-500' : 'bg-brand-navy'}`}
                         style={{ width: `${limit == null ? 10 : pct}%` }}
                       />
                     </div>

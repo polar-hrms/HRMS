@@ -59,7 +59,7 @@ export function ManagerAvailabilityCalendar({
     <Card className="flex h-full min-w-0 flex-col">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy">
             <CalendarRange className="h-4 w-4" aria-hidden="true" />
           </span>
           <h2 className="text-base font-semibold text-text-primary">
@@ -67,7 +67,7 @@ export function ManagerAvailabilityCalendar({
           </h2>
         </div>
         <span className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
-          <span className="h-2.5 w-2.5 rounded-full bg-brand-blue" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-navy" aria-hidden="true" />
           Approved leave
         </span>
       </div>
@@ -139,7 +139,7 @@ export function ManagerAvailabilityCalendar({
                                   : undefined
                               }
                               className={`h-4 rounded-sm ${
-                                covering ? 'bg-brand-blue' : 'bg-surface-muted'
+                                covering ? 'bg-brand-navy' : 'bg-surface-muted'
                               }`}
                             />
                           </td>

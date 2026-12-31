@@ -187,7 +187,7 @@ export function ShiftSwapPage() {
                 <>
                   <button
                     type="button"
-                    className="text-sm font-medium text-emerald-700 hover:underline"
+                    className="text-sm font-medium text-brand-navy hover:underline"
                     onClick={() =>
                       reviewMutation.mutate({
                         swapRequestId: swap.swapRequestId,
@@ -215,7 +215,7 @@ export function ShiftSwapPage() {
                 <>
                   <button
                     type="button"
-                    className="text-sm font-medium text-emerald-700 hover:underline"
+                    className="text-sm font-medium text-brand-navy hover:underline"
                     onClick={() =>
                       reviewMutation.mutate({
                         swapRequestId: swap.swapRequestId,
@@ -274,7 +274,7 @@ export function ShiftSwapPage() {
           canCreate ? (
             <button
               type="button"
-              className="inline-flex items-center gap-1 rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white hover:bg-brand-blue/90"
+              className="inline-flex items-center gap-1 rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white hover:bg-brand-navy/90"
               onClick={() => setRequestOpen(true)}
             >
               <Plus className="h-4 w-4" aria-hidden /> Request swap
@@ -333,7 +333,7 @@ export function ShiftSwapPage() {
             </button>
             <button
               type="button"
-              className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+              className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
               disabled={
                 createMutation.isPending ||
                 !targetEmployeeId ||

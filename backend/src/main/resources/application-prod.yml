@@ -10,7 +10,7 @@ management:
   # another machine. Do not change the address without adding an authenticated
   # scrape path. See docs/OPERATIONS.md.
   server:
-    port: ${MANAGEMENT_PORT:9090}
+    port: ${MANAGEMENT_PORT:19090}
     address: ${MANAGEMENT_ADDRESS:127.0.0.1}
   endpoints:
     web:

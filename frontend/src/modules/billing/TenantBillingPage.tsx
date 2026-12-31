@@ -583,7 +583,7 @@ export function TenantBillingPage() {
             </p>
           )}
           {status.scheduledPlanCode && (
-            <p className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">
+            <p className="rounded-lg bg-brand-navy/5 p-3 text-sm text-brand-navy">
               A change to {status.scheduledPlanName ?? status.scheduledPlanCode}
               {status.scheduledBillingCycle ? ` (${status.scheduledBillingCycle})` : ''} is scheduled
               for {formatBillingDate(status.scheduledPlanEffectiveDate ?? status.currentPeriodEnd)}.
@@ -717,7 +717,7 @@ export function TenantBillingPage() {
                   </div>
                 </dl>
                 {autopay.nextDebit && (
-                  <p className="rounded-lg bg-blue-50 p-3 text-xs text-blue-900">
+                  <p className="rounded-lg bg-brand-navy/5 p-3 text-xs text-brand-navy">
                     Next debit: {formatPaise(autopay.nextDebit.amountPaise)} · {autopay.nextDebit.status}
                     {autopay.nextDebit.chargeNotBefore
                       ? ` · not before ${formatBillingDate(autopay.nextDebit.chargeNotBefore)}`

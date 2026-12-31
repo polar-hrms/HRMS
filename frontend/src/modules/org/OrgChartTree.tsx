@@ -41,13 +41,13 @@ function OrgChartNodeCard({
       data-match={matched ? 'true' : undefined}
       className={[
         'group flex flex-col items-center rounded-xl border bg-surface-white p-3 text-center shadow-sm transition-all',
-        'hover:-translate-y-0.5 hover:border-brand-blue/50 hover:shadow-md',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2',
+        'hover:-translate-y-0.5 hover:border-brand-navy/50 hover:shadow-md',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2',
         isRoot ? 'w-48 sm:w-60' : 'w-48 sm:w-56',
         matched
-          ? 'border-brand-blue bg-blue-50/50 ring-2 ring-brand-blue/30'
+          ? 'border-brand-navy bg-brand-navy/5 ring-2 ring-brand-navy/30'
           : isRoot
-            ? 'border-brand-blue/40'
+            ? 'border-brand-navy/40'
             : 'border-border-default',
       ].join(' ')}
     >
@@ -159,7 +159,7 @@ export function OrgChartBranch({
                   ? `Expand reports of ${node.fullName}`
                   : `Collapse reports of ${node.fullName}`
               }
-              className="absolute left-1/2 top-full z-10 mt-3 inline-flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-surface-white text-text-secondary shadow-sm transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-1"
+              className="absolute left-1/2 top-full z-10 mt-3 inline-flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-default bg-surface-white text-text-secondary shadow-sm transition-colors hover:border-brand-navy hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-1"
             >
               {isCollapsed ? (
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -99,7 +99,7 @@ export function Modal({
 
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-brand-navy/60" aria-hidden="true" onClick={onClose} />
+      <div className="absolute inset-0 bg-brand-sidebar/60" aria-hidden="true" onClick={onClose} />
       <div
         ref={panelRef}
         role="dialog"
@@ -123,7 +123,7 @@ export function Modal({
             type="button"
             aria-label="Close dialog"
             onClick={onClose}
-            className="rounded-lg p-1 text-text-muted transition-colors hover:bg-surface-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+            className="rounded-lg p-1 text-text-muted transition-colors hover:bg-surface-hover hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

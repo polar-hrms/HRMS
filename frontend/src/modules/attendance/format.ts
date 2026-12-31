@@ -18,7 +18,7 @@ export const STATUS_CLASSES: Record<AttendanceStatus, string> = {
   WEEKLY_OFF: 'bg-surface-muted text-text-secondary',
   HOLIDAY: 'bg-blue-100 text-blue-800',
   ON_LEAVE: 'bg-purple-100 text-purple-800',
-  WORK_FROM_HOME: 'bg-teal-100 text-teal-800',
+  WORK_FROM_HOME: 'bg-brand-navy/10 text-brand-navy',
   NOT_MARKED: 'bg-surface-muted text-text-secondary',
 }
 

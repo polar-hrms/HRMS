@@ -21,7 +21,7 @@ export function HealthPage() {
         <Card className="p-4" padded={false}>
           <div className="flex items-center space-x-3">
             <svg
-              className="animate-spin h-6 w-6 text-brand-blue"
+              className="animate-spin h-6 w-6 text-brand-navy"
               fill="none"
               viewBox="0 0 24 24"
             >
@@ -67,7 +67,7 @@ export function HealthPage() {
           </p>
           <button
             onClick={() => refetch()}
-            className="mt-4 px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 transition-colors"
+            className="mt-4 px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 transition-colors"
           >
             Retry
           </button>
@@ -113,7 +113,7 @@ export function HealthPage() {
         </dl>
         <button
           onClick={() => refetch()}
-          className="mt-4 px-4 py-2 text-sm font-medium text-brand-blue bg-brand-blue/5 rounded-lg hover:bg-brand-blue/10 transition-colors"
+          className="mt-4 px-4 py-2 text-sm font-medium text-brand-navy bg-brand-navy/5 rounded-lg hover:bg-brand-navy/10 transition-colors"
         >
           Refresh
         </button>
@@ -182,7 +182,7 @@ export function HealthPage() {
                     <td className="py-2 pr-4 font-mono text-xs">
                       {job.tenantId ? (
                         <a
-                          className="text-brand-blue underline"
+                          className="text-brand-navy underline"
                           href={`/dashboard/platform/tenants?tenant=${job.tenantId}`}
                         >
                           {job.tenantId.slice(0, 8)}…

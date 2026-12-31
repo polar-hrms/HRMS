@@ -25,7 +25,7 @@ public class LoggingEmailService implements EmailService {
 
     public LoggingEmailService(
             EmailCaptureService captureService,
-            @Value("${app.auth.frontend-base-url:http://localhost:5173}") String frontendBaseUrl,
+            @Value("${app.auth.frontend-base-url:http://localhost:15173}") String frontendBaseUrl,
             NotificationTemplateResolver templateResolver) {
         this.captureService = captureService;
         this.frontendBaseUrl = frontendBaseUrl;

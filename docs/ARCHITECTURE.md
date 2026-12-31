@@ -392,7 +392,7 @@ adds a narrow pre-authentication lookup role:
   log in and is not used for application traffic; the runtime role receives
   only `EXECUTE` on those functions.
 
-**Six required environment variables** (validated at startup by
+**Seven required environment variables** (validated at startup by
 `StartupConfigValidator`; fail-fast names every missing one):
 
 | Variable | Role | Purpose |
@@ -403,6 +403,11 @@ adds a narrow pre-authentication lookup role:
 | `APP_DB_RUNTIME_USERNAME` | `polar_runtime` | Runtime role username |
 | `APP_DB_RUNTIME_PASSWORD` | `polar_runtime` | Runtime role password |
 | `JWT_SECRET` | application | HS256 signing secret, at least 32 bytes |
+| `APP_ENCRYPTION_MASTER_KEY` | application | Base64-encoded 32-byte AES-256 master key, required in every profile |
+
+The isolated stack ports are also defined once in root `.env`:
+`DB_PORT=5440`, `BACKEND_PORT=18080`, `FRONTEND_PORT=15173` and
+`MANAGEMENT_PORT=19090`.
 
 `PlatformAdminPasswordBootstrap` synchronizes the platform admin email from
 `APP_PLATFORM_ADMIN_EMAIL` (default `platform.admin@polar.local`) and the
@@ -785,22 +790,26 @@ Local development, from the repository root:
 2. Configure the backend from `backend/.env.example`:
 
    ```text
-   DB_URL=jdbc:postgresql://localhost:5432/polar_hrms?stringtype=unspecified&TimeZone=Asia%2FKolkata
+   DB_URL=jdbc:postgresql://localhost:5440/polar_hrms?stringtype=unspecified&TimeZone=Asia%2FKolkata
    DB_USERNAME=polar_app
    DB_PASSWORD=change-me
    APP_DB_RUNTIME_USERNAME=polar_runtime
    APP_DB_RUNTIME_PASSWORD=change-me-runtime
    JWT_SECRET=change-me-at-least-32-bytes-long-please
+   APP_ENCRYPTION_MASTER_KEY=<base64-encoded-32-byte-key>
    APP_PLATFORM_ADMIN_PASSWORD=change-me-platform-admin
-   FRONTEND_BASE_URL=http://localhost:5173
-   CORS_ALLOWED_ORIGINS=http://localhost:5173
+   FRONTEND_BASE_URL=http://localhost:15173
+   CORS_ALLOWED_ORIGINS=http://localhost:15173
    SPRING_PROFILES_ACTIVE=dev
    ```
 
-   Six variables (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`,
-   `APP_DB_RUNTIME_USERNAME`, `APP_DB_RUNTIME_PASSWORD`, `JWT_SECRET`) are
-   required. `DB_PASSWORD` must match the value in `database/.env`;
-   `JWT_SECRET` must be at least 32 bytes. `APP_PLATFORM_ADMIN_PASSWORD` is
+   Seven variables (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`,
+   `APP_DB_RUNTIME_USERNAME`, `APP_DB_RUNTIME_PASSWORD`, `JWT_SECRET`,
+   `APP_ENCRYPTION_MASTER_KEY`) are required. Shared database values come from
+   root `.env`, so `DB_PASSWORD` must match the value there;
+   `JWT_SECRET` must be at least 32 bytes, and `APP_ENCRYPTION_MASTER_KEY` must
+   decode to exactly 32 bytes and must not be the compromised key previously
+   committed to source control. `APP_PLATFORM_ADMIN_PASSWORD` is
    optional in dev but must be set for a production deployment that still has
    the placeholder platform-admin hash. The backend fails fast at startup with
    a message listing every missing required variable; there are no credential
@@ -849,7 +858,7 @@ The dev profile is the default when `SPRING_PROFILES_ACTIVE` is unset. Set
    transaction-local `set_config`.
 6. **No servlet context path.** Mapping the health controller under `/api/v1`
    keeps Actuator and OpenAPI at the root paths required by the specification.
-7. **CORS is restricted.** The development origin is `http://localhost:5173`,
+7. **CORS is restricted.** The development origin is `http://localhost:15173`,
    configurable through `CORS_ALLOWED_ORIGINS`; production origins must be
    explicitly configured.
 8. **No business modules in Phase 1.** Only the foundation, health endpoint, and
@@ -873,8 +882,9 @@ The dev profile is the default when `SPRING_PROFILES_ACTIVE` is unset. Set
 
 11. **Credential split (`polar_app` vs `polar_runtime`).** `polar_app` owns
     migrations and schema objects; `polar_runtime` (NOSUPERUSER NOBYPASSRLS
-    NOCREATEDB NOCREATEROLE) serves all application queries. Six required env
-    vars validated at startup, including `JWT_SECRET`.
+    NOCREATEDB NOCREATEROLE) serves all application queries. Seven required env
+    vars validated at startup, including `JWT_SECRET` and
+    `APP_ENCRYPTION_MASTER_KEY` (no committed dev key fallback).
 12. **Tenant context per transaction via `set_config`.** `TenantAwareTransactionCallback`
     calls `set_config('app.tenant_id', ?, true)` per transaction; context never
     leaks across connections.
@@ -1151,7 +1161,7 @@ consolidated here so the repository has one architecture record.
   `400 VALIDATION_ERROR`. Login-attempt rows store `email_hash` (HMAC-SHA-256
   keyed from `JWT_SECRET`), purged after 90 days at most hourly. Production
   exposes metrics only on the loopback management listener
-  `127.0.0.1:9090` with `app.security.metrics-public=true`; startup fails when
+  `127.0.0.1:19090` with `app.security.metrics-public=true`; startup fails when
   prod-only flags are set under a non-prod profile (SEC-005).
 - **API contract and limits (Phase 10-F).** `OpenApiContractIT` compares
   `/v3/api-docs` against `docs/audit/openapi.json`; `scripts/check-openapi-contract.sh`

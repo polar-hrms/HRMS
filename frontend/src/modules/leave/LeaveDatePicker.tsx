@@ -106,7 +106,7 @@ export function LeaveDatePicker({
             onClick={() => setPickTarget('start')}
             className={`rounded px-2 py-1 font-medium ${
               pickTarget === 'start'
-                ? 'bg-brand-blue text-white'
+                ? 'bg-brand-navy text-white'
                 : 'bg-surface-muted text-text-secondary'
             }`}
           >
@@ -118,7 +118,7 @@ export function LeaveDatePicker({
             onClick={() => setPickTarget('end')}
             className={`rounded px-2 py-1 font-medium ${
               pickTarget === 'end'
-                ? 'bg-brand-blue text-white'
+                ? 'bg-brand-navy text-white'
                 : 'bg-surface-muted text-text-secondary'
             }`}
           >
@@ -185,8 +185,8 @@ export function LeaveDatePicker({
                   : isWeeklyOff
                     ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'
                     : 'border-transparent text-text-primary hover:bg-surface-muted'
-              } ${inRange ? 'ring-1 ring-brand-blue/40' : ''} ${
-                isSelected ? 'ring-2 ring-brand-blue' : ''
+              } ${inRange ? 'ring-1 ring-brand-navy/40' : ''} ${
+                isSelected ? 'ring-2 ring-brand-navy' : ''
               } ${date === today ? 'font-bold' : ''}`}
             >
               <span>{day}</span>{' '}

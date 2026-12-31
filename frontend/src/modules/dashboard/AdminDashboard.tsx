@@ -45,7 +45,7 @@ function DashboardSkeleton({ name }: { name: string }) {
     <div className="space-y-4" aria-busy="true" role="status">
       <div className="grid grid-cols-1 gap-4 xl:relative xl:grid-cols-[minmax(0,1fr)_288px]">
         <div className="min-w-0 space-y-4 xl:col-start-1 xl:row-start-1">
-          <div className="rounded-xl border border-blue-100 bg-sky-50/60 p-4">
+          <div className="rounded-xl border border-brand-navy/15 bg-brand-navy/5 p-4">
             <Skeleton className="h-7 w-64" />
             <Skeleton className="mt-3 h-4 w-80" />
             <Skeleton className="mt-3 h-3 w-56" />
@@ -238,7 +238,7 @@ export function AdminDashboard() {
       value: dashboard.probationDue,
       hint: dashboard.probationDue === null ? 'Not available for your role' : 'Within 30 days',
       icon: UserCheck,
-      tone: 'blue',
+      tone: 'navy',
       to: canEmployeeRead ? '/dashboard/employees' : undefined,
     },
     {
@@ -345,7 +345,7 @@ export function AdminDashboard() {
             label="Total employees"
             value={employees?.totalEmployees ?? null}
             icon={Users}
-            tone="blue"
+            tone="navy"
             hint={canEmployeeRead ? 'All employee records' : 'Not available for your role'}
             to={canEmployeeRead ? '/dashboard/employees' : undefined}
           />
@@ -383,7 +383,7 @@ export function AdminDashboard() {
             label="New joiners this month"
             value={dashboard.newJoinersThisMonth}
             icon={UserPlus}
-            tone="cyan"
+            tone="orange"
             hint={
               dashboard.newJoinersThisMonth === null
                 ? 'Not available for your role'
@@ -448,7 +448,7 @@ export function AdminDashboard() {
           <Card className="flex h-full w-full min-w-0 flex-col">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy">
                   <CalendarCheck className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <h2 className="text-base font-semibold text-text-primary">Attendance Today</h2>
@@ -483,7 +483,7 @@ export function AdminDashboard() {
             {dashboard.leave && canApproveLeave && (
               <Link
                 to="/dashboard/leave/approvals"
-                className="text-sm font-medium text-brand-blue hover:underline"
+                className="text-sm font-medium text-brand-navy hover:underline"
               >
                 Review leave approvals
               </Link>
@@ -491,7 +491,7 @@ export function AdminDashboard() {
             {dashboard.pendingRegularizations !== null && canReviewRegularizations && (
               <Link
                 to="/dashboard/attendance/regularization/review"
-                className="text-sm font-medium text-brand-blue hover:underline"
+                className="text-sm font-medium text-brand-navy hover:underline"
               >
                 Review regularizations
               </Link>
@@ -502,7 +502,7 @@ export function AdminDashboard() {
         {dashboard.upcomingHolidays && (
           <Card className="w-full min-w-0">
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-orange/10 text-brand-orange-strong">
                 <CalendarDays className="h-4 w-4" aria-hidden="true" />
               </span>
               <h2 className="text-base font-semibold text-text-primary">

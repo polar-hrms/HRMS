@@ -44,7 +44,7 @@ export function UpcomingLeaves({
         {viewAllTo && (
           <Link
             to={viewAllTo}
-            className="rounded-sm text-xs font-medium text-brand-blue hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+            className="rounded-sm text-xs font-medium text-brand-navy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
           >
             View All →
           </Link>
@@ -84,7 +84,7 @@ export function UpcomingLeaves({
                   {viewAllTo ? (
                     <Link
                       to={viewAllTo}
-                      className="block rounded-lg transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                      className="block rounded-lg transition-colors hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                     >
                       {row}
                     </Link>

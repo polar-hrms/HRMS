@@ -99,7 +99,7 @@ export function NotificationPreferences() {
               type="button"
               onClick={() => save.mutate()}
               disabled={save.isPending}
-              className="rounded-lg bg-brand-blue px-3 py-2 text-sm font-medium text-white hover:bg-brand-blue/90 disabled:opacity-60"
+              className="rounded-lg bg-brand-navy px-3 py-2 text-sm font-medium text-white hover:bg-brand-navy/90 disabled:opacity-60"
             >
               {save.isPending ? 'Saving...' : 'Save preferences'}
             </button>

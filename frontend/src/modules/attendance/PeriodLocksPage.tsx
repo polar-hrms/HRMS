@@ -143,7 +143,7 @@ export function PeriodLocksPage() {
               setSuccessMessage(null)
               reopenMutation.mutate(lock.periodLockId)
             }}
-            className="text-brand-blue hover:underline disabled:opacity-60"
+            className="text-brand-navy hover:underline disabled:opacity-60"
           >
             Reopen
           </button>
@@ -196,7 +196,7 @@ export function PeriodLocksPage() {
           <button
             type="submit"
             disabled={lockMutation.isPending}
-            className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+            className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
           >
             Lock period
           </button>

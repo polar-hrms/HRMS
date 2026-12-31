@@ -150,7 +150,7 @@ export function PlatformDashboard() {
               <li key={tenant.tenantId} className="py-2">
                 <Link
                   to={`${TENANTS_PATH}?tenant=${tenant.slug}`}
-                  className="text-sm font-medium text-brand-blue hover:underline"
+                  className="text-sm font-medium text-brand-navy hover:underline"
                 >
                   {tenant.displayName}
                 </Link>
@@ -168,7 +168,7 @@ export function PlatformDashboard() {
               <li key={`${item.tenantId}-${item.featureCode}`} className="flex justify-between gap-2 py-2">
                 <Link
                   to={`/dashboard/platform/tenants/${item.tenantId}`}
-                  className="font-medium text-brand-blue hover:underline"
+                  className="font-medium text-brand-navy hover:underline"
                 >
                   {item.tenantName}
                 </Link>
@@ -189,7 +189,7 @@ export function PlatformDashboard() {
             </h2>
             <Link
               to="/dashboard/platform/health"
-              className="text-sm font-medium text-brand-blue hover:underline"
+              className="text-sm font-medium text-brand-navy hover:underline"
             >
               Open system health
             </Link>
@@ -212,7 +212,7 @@ export function PlatformDashboard() {
             <h2 className="text-base font-semibold text-text-primary">Open breach incidents</h2>
             <Link
               to="/dashboard/platform/breach-incidents"
-              className="text-sm font-medium text-brand-blue hover:underline"
+              className="text-sm font-medium text-brand-navy hover:underline"
             >
               Open breach register
             </Link>
@@ -239,7 +239,7 @@ export function PlatformDashboard() {
           </h2>
           <Link
             to={TENANTS_PATH}
-            className="text-sm font-medium text-brand-blue hover:underline"
+            className="text-sm font-medium text-brand-navy hover:underline"
           >
             View all tenants
           </Link>

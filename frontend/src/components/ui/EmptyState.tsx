@@ -46,7 +46,7 @@ export function EmptyState({
           {action.to ? (
             <Link
               to={action.to}
-              className="inline-flex items-center rounded-lg bg-brand-blue px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-blue/90"
+              className="inline-flex items-center rounded-lg bg-brand-navy px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-navy/90"
             >
               {action.label}
             </Link>
@@ -54,7 +54,7 @@ export function EmptyState({
             <button
               type="button"
               onClick={action.onClick}
-              className="inline-flex items-center rounded-lg bg-brand-blue px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-blue/90"
+              className="inline-flex items-center rounded-lg bg-brand-navy px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-navy/90"
             >
               {action.label}
             </button>

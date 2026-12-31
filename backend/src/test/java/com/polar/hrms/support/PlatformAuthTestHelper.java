@@ -142,11 +142,11 @@ public final class PlatformAuthTestHelper {
             List<String> setCookies = completed.getHeaders().get(HttpHeaders.SET_COOKIE);
             assertThat(setCookies).isNotNull();
             String rawCookie = setCookies.stream()
-                    .filter(value -> value.startsWith("refresh_token="))
+                    .filter(value -> value.startsWith("polar_refresh_token="))
                     .findFirst()
                     .orElseThrow();
             String cookieValue = rawCookie.substring(
-                    "refresh_token=".length(), rawCookie.indexOf(';'));
+                    "polar_refresh_token=".length(), rawCookie.indexOf(';'));
             return new LoginSession(state.accessToken, cookieValue, rawCookie);
         }
     }

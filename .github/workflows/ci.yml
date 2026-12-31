@@ -22,12 +22,13 @@ concurrency:
 # test database and test JWT signer, and must never be reused outside CI.
 env:
   SPRING_PROFILES_ACTIVE: dev
-  DB_URL: jdbc:postgresql://localhost:5432/polar_hrms?stringtype=unspecified&TimeZone=Asia%2FKolkata
+  DB_URL: jdbc:postgresql://localhost:5440/polar_hrms?stringtype=unspecified&TimeZone=Asia%2FKolkata
   DB_USERNAME: polar_app
   DB_PASSWORD: change-me
   APP_DB_RUNTIME_USERNAME: polar_runtime
   APP_DB_RUNTIME_PASSWORD: change-me
   JWT_SECRET: ci-only-test-jwt-secret-0123456789abcdef
+  APP_ENCRYPTION_MASTER_KEY: cG9sYXItaHJtcy10ZXN0LW9ubHktYWVzLWtleS0zMmI=
   APP_PLATFORM_ADMIN_PASSWORD: CiOnlyPlatformAdmin#2026
 
 jobs:
@@ -43,7 +44,7 @@ jobs:
           POSTGRES_USER: polar_app
           POSTGRES_PASSWORD: change-me
         ports:
-          - 5432:5432
+          - 5440:5432
         options: >-
           --health-cmd "pg_isready -U polar_app -d polar_hrms"
           --health-interval 10s

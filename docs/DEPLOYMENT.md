@@ -33,16 +33,19 @@ The canonical environment templates are:
 
 - Root `.env.example` - settings shared by the backend and database:
   `DB_USERNAME`, `DB_PASSWORD`, `APP_DB_RUNTIME_USERNAME`,
-  `APP_DB_RUNTIME_PASSWORD` and `APP_STORAGE_ROOT`. Copy it to `.env`.
+  `APP_DB_RUNTIME_PASSWORD`, `APP_STORAGE_ROOT`, `DB_PORT`, `BACKEND_PORT`,
+  `FRONTEND_PORT` and `MANAGEMENT_PORT`. Copy it to `.env`. Approved isolated
+  defaults are `5440`, `18080`, `15173` and `19090` respectively.
 - `backend/.env.example` - backend-only runtime settings: core, `DB_URL`,
   auth and encryption, platform admin and MFA, mail, retention, scheduler,
   rate limit, monitoring/TLS, billing and demo. Required variables are active
   and empty or placeholders; optional variables are commented out with their
   real default. Copy it to `backend/.env`.
 - `database/.env.example` - database-only and backup/restore tooling settings
-  (`PGHOST`, `PGPORT`, `PGDATABASE`, `BACKUP_DIR`, `RESTORE_STORAGE_DIR`).
-  Copy it to `database/.env`. `PGPASSWORD` and `PGUSER` are derived from the
-  shared `DB_PASSWORD` and `DB_USERNAME`; do not store copies.
+  (`PGHOST`, `PGDATABASE`, `BACKUP_DIR`, `RESTORE_STORAGE_DIR`). Copy it to
+  `database/.env`. `PGPORT` is derived from the shared `DB_PORT`;
+  `PGPASSWORD` and `PGUSER` are derived from the shared `DB_PASSWORD` and
+  `DB_USERNAME`; do not store copies.
 - `frontend/.env.example` - browser build variables only (`VITE_*`, no secrets).
   Set `VITE_API_BASE_URL` to the deployed API base URL before building. Copy
   it to `frontend/.env`.
@@ -58,8 +61,9 @@ fails and names only the variable, never its value.
 Copy the templates to untracked `.env` files, or supply values in
 an orchestrator/secret manager. Do not commit any real `.env` file, CSV key
 export or secret. Startup fails fast when a required variable is missing or
-invalid and names the variable without its value. Under `prod`, documented
-placeholders and the committed dev encryption key are refused for
+invalid and names the variable without its value. `APP_ENCRYPTION_MASTER_KEY`
+is mandatory in every profile and the committed development encryption key is
+refused everywhere. Under `prod`, documented placeholders are also refused for
 `JWT_SECRET`, `DB_PASSWORD`, `APP_DB_RUNTIME_PASSWORD`,
 `APP_PLATFORM_ADMIN_PASSWORD`, `MAIL_PASSWORD` and
 `APP_ENCRYPTION_MASTER_KEY`.
@@ -69,7 +73,7 @@ the remaining values belong in `backend/.env`):
 
 ```text
 SPRING_PROFILES_ACTIVE=prod      # required; see the SEC-005 precondition below
-DB_URL=jdbc:postgresql://<host>:5432/polar_hrms?stringtype=unspecified&TimeZone=Asia%2FKolkata
+DB_URL=jdbc:postgresql://<host>:5440/polar_hrms?stringtype=unspecified&TimeZone=Asia%2FKolkata
 DB_USERNAME=polar_app
 DB_PASSWORD=<migration-role-password>
 APP_DB_RUNTIME_USERNAME=polar_runtime
@@ -104,7 +108,7 @@ OFFBOARDING_PURGE_ENABLED=false  # permanent tenant purge stays disabled unless 
 SCHEDULER_DOCUMENT_EXPIRY_CRON="0 0 7 * * *"
 RATE_LIMIT_ENABLED=true
 RATE_LIMIT_TRUSTED_PROXIES=       # comma-separated reverse-proxy IPs allowed to set X-Forwarded-For
-MANAGEMENT_PORT=9090              # metrics listener (prod only)
+MANAGEMENT_PORT=19090              # metrics listener (prod only)
 MANAGEMENT_ADDRESS=127.0.0.1      # keep loopback; see OPERATIONS.md
 ```
 

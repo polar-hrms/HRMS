@@ -60,7 +60,7 @@ public class SecurityConfig {
     private final TenantSubscriptionService tenantSubscriptionService;
 
     public SecurityConfig(
-            @Value("${app.cors.allowed-origins:http://localhost:5173}") String allowedOrigins,
+            @Value("${app.cors.allowed-origins:http://localhost:15173}") String allowedOrigins,
             @Value("${app.security.public-api-docs:false}") boolean publicApiDocs,
             @Value("${app.tenant.test-header.enabled:false}") boolean testHeaderEnabled,
             @Value("${app.email.capture-enabled:false}") boolean emailCaptureEnabled,

@@ -318,7 +318,7 @@ export function MyLeavePage() {
           <button
             type="button"
             onClick={() => setHistoryRequest(request)}
-            className="text-brand-blue hover:underline"
+            className="text-brand-navy hover:underline"
           >
             History
           </button>
@@ -450,7 +450,7 @@ export function MyLeavePage() {
               <label className="flex items-center gap-2 text-sm font-medium text-text-secondary">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded border-border-default text-brand-blue"
+                  className="h-4 w-4 rounded border-border-default text-brand-navy"
                   {...register('halfDay', {
                     onChange: () => setPreviewEnabled(false),
                   })}
@@ -511,14 +511,14 @@ export function MyLeavePage() {
               <button
                 type="button"
                 onClick={() => setPreviewEnabled(true)}
-                className="px-4 py-2 text-sm font-medium text-brand-blue bg-brand-blue/5 rounded-lg hover:bg-brand-blue/10"
+                className="px-4 py-2 text-sm font-medium text-brand-navy bg-brand-navy/5 rounded-lg hover:bg-brand-navy/10"
               >
                 Calculate working days
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+                className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
               >
                 Submit leave request
               </button>

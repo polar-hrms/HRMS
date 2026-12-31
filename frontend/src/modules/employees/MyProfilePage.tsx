@@ -57,14 +57,14 @@ export function MyProfilePage() {
               <button
                 type="button"
                 onClick={() => setPasswordOpen(true)}
-                className="text-sm font-medium text-brand-blue hover:underline"
+                className="text-sm font-medium text-brand-navy hover:underline"
               >
                 Change password
               </button>
             )}
           <Link
             to="/dashboard/privacy"
-            className="text-sm font-medium text-brand-blue hover:underline"
+            className="text-sm font-medium text-brand-navy hover:underline"
           >
             Privacy Notice &amp; Consent
           </Link>
@@ -102,7 +102,7 @@ export function MyProfilePage() {
             <button
               type="button"
               onClick={() => profileQuery.refetch()}
-              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+              className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
             >
               Retry
             </button>
@@ -116,7 +116,7 @@ export function MyProfilePage() {
               <button
                 type="button"
                 onClick={() => setChangeRequestOpen(true)}
-                className="text-sm font-medium text-brand-blue hover:underline"
+                className="text-sm font-medium text-brand-navy hover:underline"
               >
                 Request a profile change
               </button>

@@ -181,7 +181,7 @@ function StatutoryForm({
         <div className="mt-5 flex justify-end">
           <button
             type="button"
-            className="rounded-lg bg-brand-blue px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+            className="rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
             disabled={saveMutation.isPending || !leaveTypeId}
             onClick={() => saveMutation.mutate()}
           >

@@ -1,14 +1,14 @@
 import type { LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-export type KpiTone = 'blue' | 'green' | 'amber' | 'violet' | 'cyan'
+export type KpiTone = 'navy' | 'green' | 'amber' | 'violet' | 'orange'
 
 const TONE_CLASSES: Record<KpiTone, { icon: string; accent: string }> = {
-  blue: { icon: 'bg-blue-50 text-blue-600', accent: 'bg-blue-500' },
+  navy: { icon: 'bg-brand-navy/10 text-brand-navy', accent: 'bg-brand-navy' },
   green: { icon: 'bg-emerald-50 text-emerald-600', accent: 'bg-emerald-500' },
   amber: { icon: 'bg-amber-50 text-amber-600', accent: 'bg-amber-500' },
   violet: { icon: 'bg-violet-50 text-violet-600', accent: 'bg-violet-500' },
-  cyan: { icon: 'bg-cyan-50 text-cyan-600', accent: 'bg-cyan-500' },
+  orange: { icon: 'bg-brand-orange/10 text-brand-orange-strong', accent: 'bg-brand-orange' },
 }
 
 export interface KpiCardProps {
@@ -53,7 +53,7 @@ export function KpiCard({ label, value, icon: Icon, tone, hint, to }: KpiCardPro
     return (
       <Link
         to={to}
-        className={`${className} hover:border-brand-blue/30 hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue`}
+        className={`${className} hover:border-brand-navy/30 hover:bg-surface-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy`}
       >
         {content}
       </Link>

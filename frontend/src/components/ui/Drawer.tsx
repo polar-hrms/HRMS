@@ -20,7 +20,7 @@ export function Drawer({
   onClose,
   side = 'left',
   labelledBy,
-  panelClassName = 'w-72 max-w-[85vw] bg-brand-navy',
+  panelClassName = 'w-72 max-w-[85vw] bg-brand-sidebar',
   children,
 }: DrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null)
@@ -80,7 +80,7 @@ export function Drawer({
 
   return (
     <div className={open ? 'fixed inset-0 z-50' : 'hidden'} aria-hidden={!open}>
-      <div className="absolute inset-0 bg-brand-navy/60" aria-hidden="true" onClick={onClose} />
+      <div className="absolute inset-0 bg-brand-sidebar/60" aria-hidden="true" onClick={onClose} />
       <div
         ref={panelRef}
         role="dialog"

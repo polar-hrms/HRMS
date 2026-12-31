@@ -538,9 +538,9 @@ export function EmployeeExitSection({
                   aria-current={isCurrent ? 'step' : undefined}
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${
                     isCurrent
-                      ? 'border-brand-blue bg-brand-blue text-white'
+                      ? 'border-brand-navy bg-brand-navy text-white'
                       : isDone
-                        ? 'border-brand-blue bg-brand-blue/10 text-brand-blue'
+                        ? 'border-brand-navy bg-brand-navy/10 text-brand-navy'
                         : 'border-border-default text-text-muted'
                   }`}
                 >

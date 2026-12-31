@@ -1261,27 +1261,30 @@ Use Docker Compose for PostgreSQL only.
 
 Example docker-compose.yml:
 
+name: polar-hrms
+
 services:
   postgres:
     image: postgres:17
     container_name: polar-hrms-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: polar_HRMS
+      POSTGRES_DB: polar_hrms
       POSTGRES_USER: polar_app
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${DB_PORT:-5440}:5432"
     volumes:
-      - polar_postgres_data:/var/lib/postgresql/data
+      - polar_hrms_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U polar_app -d polar_HRMS"]
+      test: ["CMD-SHELL", "pg_isready -U polar_app -d polar_hrms"]
       interval: 10s
       timeout: 5s
       retries: 5
 
 volumes:
-  polar_postgres_data:
+  polar_hrms_pgdata:
+    name: polar_hrms_pgdata
 
 Keep database credentials in a local .env file.
 
@@ -1303,7 +1306,7 @@ Example application-dev.yml configuration:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/polar_HRMS
+    url: jdbc:postgresql://localhost:5440/polar_hrms
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
 
@@ -1316,7 +1319,7 @@ spring:
     enabled: true
 
 server:
-  port: 8080
+  port: ${BACKEND_PORT:18080}
 
 Never use Hibernate schema auto-update in production.
 
@@ -1324,7 +1327,7 @@ Use Flyway for all database schema changes.
 
 ## Frontend
 
-VITE_API_BASE_URL=http://localhost:8080/api/v1
+VITE_API_BASE_URL=http://localhost:18080/api/v1
 
 Frontend environment variables must never contain database passwords, JWT signing secrets or other backend secrets.
 
@@ -1599,25 +1602,25 @@ Use Playwright.
 
 The end-to-end suite refuses to start unless it targets a verified disposable
 stack. Start a disposable backend with `DISPOSABLE_STACK=true` on a loopback
-port other than 8080, and a frontend on a loopback port other than 5173, then
+port other than 18080, and a frontend on a loopback port other than 15173, then
 run with explicit addresses:
 
 ```bash
 PLAYWRIGHT_DISPOSABLE_STACK=true \
-PLAYWRIGHT_API_BASE_URL=http://127.0.0.1:8081/api/v1 \
-PLAYWRIGHT_APP_BASE_URL=http://127.0.0.1:5174 \
+PLAYWRIGHT_API_BASE_URL=http://127.0.0.1:18081/api/v1 \
+PLAYWRIGHT_APP_BASE_URL=http://127.0.0.1:15174 \
 PLAYWRIGHT_START_WEB_SERVER=false \
 npm run test:e2e
 ```
 
 When you start the disposable frontend manually, set
 `VITE_API_BASE_URL` to the same disposable API address (for example
-`http://127.0.0.1:8081/api/v1`) so the browser does not call the default dev
-backend on port 8080. The Playwright `webServer` passes this variable when it
+`http://127.0.0.1:18081/api/v1`) so the browser does not call the default dev
+backend on port 18080. The Playwright `webServer` passes this variable when it
 starts Vite itself.
 
-The global setup rejects the persistent dev backend (port 8080), the dev
-frontend (port 5173), non-loopback hosts, and any backend whose `/api/v1/health`
+The global setup rejects the persistent dev backend (port 18080), the dev
+frontend (port 15173), non-loopback hosts, and any backend whose `/api/v1/health`
 response does not return `"disposable":"true"`. The suite must never run against
 the persistent dev database.
 

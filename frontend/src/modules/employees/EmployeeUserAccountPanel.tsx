@@ -76,7 +76,7 @@ export function EmployeeUserAccountPanel({ employee }: { employee: EmployeeDetai
               type="button"
               onClick={() => provisionMutation.mutate()}
               disabled={provisionMutation.isPending}
-              className="rounded-lg bg-brand-blue px-3 py-2 text-sm font-medium text-white hover:bg-brand-blue/90 disabled:opacity-50"
+              className="rounded-lg bg-brand-navy px-3 py-2 text-sm font-medium text-white hover:bg-brand-navy/90 disabled:opacity-50"
             >
               {provisionMutation.isPending ? 'Provisioning...' : 'Provision user'}
             </button>

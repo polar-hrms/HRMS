@@ -48,7 +48,7 @@ export function ErrorState({
         <span>{message}</span>
         {details && <span className="font-mono text-xs text-text-muted">{details}</span>}
         {onRetry && (
-          <button type="button" onClick={onRetry} className="font-medium text-brand-blue hover:underline">
+          <button type="button" onClick={onRetry} className="font-medium text-brand-navy hover:underline">
             Retry
           </button>
         )}

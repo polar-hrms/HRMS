@@ -46,10 +46,10 @@ export default {
     extend: {
       colors: {
         brand: {
-          teal: '#00D2FF',
-          blue: '#0052D4',
-          green: '#00E676',
-          navy: '#0B132B',
+          navy: '#013D94',
+          orange: '#FD6E09',
+          'orange-strong': '#C2410C',
+          sidebar: '#061A40',
         },
         surface: {
           bg: '#F8FAFC',
@@ -71,7 +71,7 @@ export default {
         sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
       },
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(90deg, #00D2FF 0%, #0052D4 100%)',
+        'brand-gradient': 'linear-gradient(90deg, #013D94 0%, #C2410C 100%)',
       },
     },
   },

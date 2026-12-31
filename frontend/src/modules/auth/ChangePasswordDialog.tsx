@@ -87,7 +87,7 @@ export function ChangePasswordDialog({
       }
     >
       {done ? (
-        <p role="status" className="text-sm text-emerald-700">
+        <p role="status" className="text-sm text-green-700">
           Password changed. Your other sessions were signed out.
         </p>
       ) : (

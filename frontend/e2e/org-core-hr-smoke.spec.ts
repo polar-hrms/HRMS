@@ -7,7 +7,7 @@ const PASSWORD = 'StrongPass#2026'
 /**
  * Local-only Phase 4 smoke test. Tagged @smoke and not CI-gated.
  *
- * Requires the backend on :8080 with the dev profile (email capture enabled).
+ * Requires the backend on :18080 with the dev profile (email capture enabled).
  * The created employee uses the administrator's sign-in email as its official
  * email because tenant-user provisioning for employees is outside Phase 4
  * scope; that mapping makes /employees/me resolvable for this flow.
@@ -19,7 +19,7 @@ test.describe('@smoke Phase 4 organization and core HR', () => {
   }) => {
     test.setTimeout(90_000)
     const health = await request.get(`${API_BASE}/health`).catch(() => null)
-    test.skip(!health || !health.ok(), 'Backend is not running on :8080 with the dev profile')
+    test.skip(!health || !health.ok(), 'Backend is not running on :18080 with the dev profile')
 
     const suffix = Date.now().toString(36)
     const email = `org-smoke-${suffix}@example.com`

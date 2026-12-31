@@ -40,7 +40,7 @@ migration tracking.
   `hibernate.jdbc.time_zone`.
 - The PostgreSQL session timezone is set per connection with the JDBC URL
   option:
-  `jdbc:postgresql://localhost:5432/polar_hrms?stringtype=unspecified&TimeZone=Asia%2FKolkata`
+  `jdbc:postgresql://localhost:5440/polar_hrms?stringtype=unspecified&TimeZone=Asia%2FKolkata`
 - PostgreSQL 17 rejects the legacy `Asia/Calcutta` alias. The pgjdbc driver
   sends the JVM default timezone as a startup parameter before URL options are
   applied, so a Windows host whose JVM reports `Asia/Calcutta` must start the

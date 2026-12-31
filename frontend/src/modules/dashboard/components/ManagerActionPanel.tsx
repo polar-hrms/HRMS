@@ -50,7 +50,7 @@ export function ManagerActionPanel({
         'leave requests'
       ),
       icon: CalendarCheck,
-      iconClass: 'bg-blue-50 text-blue-600',
+      iconClass: 'bg-brand-navy/10 text-brand-navy',
       to:
         canApproveLeave && pending.leaveRequests > 0
           ? '/dashboard/leave/approvals'
@@ -69,7 +69,7 @@ export function ManagerActionPanel({
         'regularization requests'
       ),
       icon: Clock,
-      iconClass: 'bg-emerald-50 text-emerald-600',
+      iconClass: 'bg-brand-orange/10 text-brand-orange-strong',
       to:
         canReviewRegularizations && pending.regularizations > 0
           ? '/dashboard/attendance/regularization/review'
@@ -109,7 +109,7 @@ export function ManagerActionPanel({
                 <Link
                   to={row.to}
                   aria-label={row.linkLabel}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-blue px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brand-blue/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-navy px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brand-navy/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy"
                 >
                   Review
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

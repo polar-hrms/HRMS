@@ -92,7 +92,7 @@ export function EmployeeHistoryTimeline({ employeeId }: { employeeId: string }) 
           <button
             type="button"
             onClick={() => historyQuery.refetch()}
-            className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90"
+            className="mt-3 px-3 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90"
           >
             Retry
           </button>
@@ -112,7 +112,7 @@ export function EmployeeHistoryTimeline({ employeeId }: { employeeId: string }) 
               <li key={entry.employeeHistoryId} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-blue"
+                  className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full bg-brand-navy"
                 />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-semibold text-text-primary">

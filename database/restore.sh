@@ -8,7 +8,7 @@
 #   DB_PASSWORD (PGPASSWORD is derived from it) or PGPASSWORD directly
 # Precedence: process environment, then database/.env, then root ../.env.
 # Optional environment (defaults shown):
-#   PGHOST=localhost PGPORT=5432
+#   PGHOST=localhost PGPORT=DB_PORT (5440)
 #   PGUSER (derived from DB_USERNAME; default polar_app)
 #   PGDATABASE=polar_hrms_restore
 #   RESTORE_STORAGE_DIR=./restored-storage
@@ -72,7 +72,7 @@ env_nonblank_keys() {
 
 # Fail on conflicting shared values without printing either value.
 if [[ -f "$root_env" && -f "$module_env" ]]; then
-  for key in DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD APP_STORAGE_ROOT; do
+  for key in DB_USERNAME DB_PASSWORD APP_DB_RUNTIME_USERNAME APP_DB_RUNTIME_PASSWORD APP_STORAGE_ROOT DB_PORT BACKEND_PORT FRONTEND_PORT MANAGEMENT_PORT; do
     root_value="$(env_value_from_file "$root_env" "$key")"
     module_value="$(env_value_from_file "$module_env" "$key")"
     if [[ -n "$root_value" && -n "$module_value" && "$root_value" != "$module_value" ]]; then
@@ -123,7 +123,7 @@ if [[ -z "$DUMP_FILE" || ! -f "$DUMP_FILE" ]]; then
   exit 1
 fi
 : "${PGHOST:=localhost}"
-: "${PGPORT:=5432}"
+: "${PGPORT:=${DB_PORT:-5440}}"
 : "${PGPASSWORD:=${DB_PASSWORD:-}}"
 : "${PGUSER:=${DB_USERNAME:-polar_app}}"
 export PGPASSWORD PGUSER

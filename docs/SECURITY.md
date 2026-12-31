@@ -317,7 +317,7 @@ browser-based cross-site authentication or non-strict cookies are introduced.
 ## Metrics Exposure (SEC-004)
 
 **Decision (Phase 10-A):** production exposes Actuator metrics on a dedicated
-management listener bound to loopback (`management.server.port=9090`,
+management listener bound to loopback (`management.server.port=19090`,
 `management.server.address=127.0.0.1`). A Prometheus agent on the same host
 scrapes it directly. Because a standard scraper cannot present a bearer token,
 the prod profile sets `app.security.metrics-public=true`, which permits
@@ -580,7 +580,7 @@ superuser-equivalent role), RLS policies would be silently bypassed because
 traffic through `polar_runtime` with `NOBYPASSRLS`, RLS applies to every
 runtime query. The migration role is never used for application traffic.
 
-Six environment variables are required and validated at startup:
+Seven environment variables are required and validated at startup:
 
 | Variable | Role | Purpose |
 |----------|------|---------|
@@ -590,6 +590,7 @@ Six environment variables are required and validated at startup:
 | `APP_DB_RUNTIME_USERNAME` | `polar_runtime` | Runtime role username |
 | `APP_DB_RUNTIME_PASSWORD` | `polar_runtime` | Runtime role password |
 | `JWT_SECRET` | application | HS256 signing secret, at least 32 bytes |
+| `APP_ENCRYPTION_MASTER_KEY` | application | Base64-encoded 32-byte AES-256 master key |
 
 ## Platform Admin Bootstrap and Seed Guard
 
@@ -660,7 +661,7 @@ in every other environment. It is never enabled in production.
 ## CORS
 
 - CORS is restricted to explicitly configured origins.
-- Local development allows `http://localhost:5173` only.
+- Local development allows `http://localhost:15173` only.
 - Production origins must be set through `CORS_ALLOWED_ORIGINS`; wildcard
   origins are not acceptable for production.
 - Credentials are allowed so the refresh cookie can be sent from the frontend
@@ -679,9 +680,9 @@ in every other environment. It is never enabled in production.
 
 ## Secrets
 
-- Six backend environment variables are required:
+- Seven backend environment variables are required:
   `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `APP_DB_RUNTIME_USERNAME`,
-  `APP_DB_RUNTIME_PASSWORD`, `JWT_SECRET`.
+  `APP_DB_RUNTIME_PASSWORD`, `JWT_SECRET`, `APP_ENCRYPTION_MASTER_KEY`.
 - `APP_PLATFORM_ADMIN_EMAIL` (default `platform.admin@polar.local`),
   `APP_PLATFORM_ADMIN_PASSWORD`, `APP_PLATFORM_MFA_REQUIRED` (default `true`),
   `FRONTEND_BASE_URL`, `MAIL_*`, and
@@ -690,7 +691,9 @@ in every other environment. It is never enabled in production.
   platform-admin credential; the bootstrap synchronizes the email and BCrypt
   hash on every startup.
 - `APP_ENCRYPTION_MASTER_KEY` is the 32-byte base64 AES master key and is
-  required outside the `dev` profile; startup fails when it is blank or malformed.
+  required in every profile; startup fails when it is blank, malformed, does not
+  decode to 32 bytes, or equals the previously committed development key, which
+  is rejected everywhere.
 - `SCHEDULER_ENABLED` defaults to `false`; the `SCHEDULER_*_CRON` variables
   configure the six per-tenant jobs. `DEMO_SEED_ENABLED` and
   `DEMO_ADMIN_PASSWORD` are used only for non-production demo seeding.

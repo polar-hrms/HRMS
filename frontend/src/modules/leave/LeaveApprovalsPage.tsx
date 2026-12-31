@@ -299,7 +299,7 @@ export function LeaveApprovalsPage() {
               !delegationEnd
             }
             onClick={() => createDelegationMutation.mutate()}
-            className="px-4 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg hover:bg-brand-blue/90 disabled:opacity-60"
+            className="px-4 py-2 text-sm font-medium text-white bg-brand-navy rounded-lg hover:bg-brand-navy/90 disabled:opacity-60"
           >
             Create delegation
           </button>
