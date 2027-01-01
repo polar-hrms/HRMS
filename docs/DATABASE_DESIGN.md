@@ -2183,3 +2183,8 @@ hours`, amount at most Rs 15,000). Adds `AUTOPAY` to
 `billing.autopay_enabled`, RLS policies for both new tables, a strict superset
 of `ck_audit_events_action` with the `AUTOPAY_*` actions, and re-asserts the
 V144 job allowlist unchanged. Forward-only.
+
+### V146 polar employee code prefix default
+
+Changes the default value of `polar_org.org_organization_profiles.employee_code_prefix`
+from `VRE` to `POL`. Existing rows keep their configured prefix. Forward-only.

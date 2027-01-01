@@ -153,7 +153,7 @@ public class DemoTenantBaselineProvisioner {
     private static final ZoneId DEMO_ZONE = ZoneId.of("Asia/Kolkata");
     private static final int DEMO_ATTENDANCE_DAYS = 10;
     private static final Set<String> MANAGER_CODES = Set.of(
-            "VRE-0002", "VRE-0005", "VRE-0014", "VRE-0020");
+            "POL-0002", "POL-0005", "POL-0014", "POL-0020");
 
     private static final List<MasterCode> DEPARTMENTS = List.of(
             new MasterCode(EXEC, "Executive"),
@@ -480,7 +480,7 @@ public class DemoTenantBaselineProvisioner {
         UUID execDeptId = departments.get(EXEC);
         UUID ceoDesigId = designations.get(CEO);
 
-        LocalDate ceoDob = demographicsFor("VRE-0001").dateOfBirth();
+        LocalDate ceoDob = demographicsFor("POL-0001").dateOfBirth();
         boolean needsUpdate = !ceoDesigId.equals(employee.getDesignationId())
                 || !execDeptId.equals(employee.getDepartmentId())
                 || !workLocationId.equals(employee.getWorkLocationId())
@@ -494,7 +494,7 @@ public class DemoTenantBaselineProvisioner {
         }
 
         employeeService.update(employee.getEmployeeId(), new EmployeeRequest(
-                employee.getEmployeeCode(), // VRE-0001
+                employee.getEmployeeCode(), // POL-0001
                 "Asha",
                 null,
                 "Rao",
@@ -511,8 +511,8 @@ public class DemoTenantBaselineProvisioner {
                 null, // CEO has no reporting manager
                 employmentTypeId,
                 workLocationId,
-                demographicsFor("VRE-0001").qualification(),
-                BigDecimal.valueOf(demographicsFor("VRE-0001").experienceYears()),
+                demographicsFor("POL-0001").qualification(),
+                BigDecimal.valueOf(demographicsFor("POL-0001").experienceYears()),
                 employee.getProfilePhotoUrl(),
                 null), principal);
         log.info("Demo baseline: updated CEO profile for {}", employee.getEmployeeCode());
@@ -532,73 +532,73 @@ public class DemoTenantBaselineProvisioner {
         // Define all 25 employees with their properties
         List<EmployeeSpec> specs = List.of(
                 // Executive (1)
-                new EmployeeSpec("VRE-0001", "Asha", null, "Rao", "asha.rao@polar.org", "+91 99999 99999",
+                new EmployeeSpec("POL-0001", "Asha", null, "Rao", "asha.rao@polar.org", "+91 99999 99999",
                         departments.get(EXEC), designations.get(CEO), null, joiningDate),
 
                 // Human Resources (3)
-                new EmployeeSpec("VRE-0002", "Priya", null, "Sharma", "priya.sharma@polar.org", "+91 98888 11111",
-                        departments.get(HR), designations.get(HRM), "VRE-0001", joiningDate.plusDays(1)),
-                new EmployeeSpec("VRE-0003", "Rahul", null, "Verma", "rahul.verma@polar.org", "+91 98888 22222",
-                        departments.get(HR), designations.get(HRE), "VRE-0002", joiningDate.plusDays(2)),
-                new EmployeeSpec("VRE-0004", "Neha", null, "Gupta", "neha.gupta@polar.org", "+91 98888 33333",
-                        departments.get(HR), designations.get(HRE), "VRE-0002", joiningDate.plusDays(3)),
+                new EmployeeSpec("POL-0002", "Priya", null, "Sharma", "priya.sharma@polar.org", "+91 98888 11111",
+                        departments.get(HR), designations.get(HRM), "POL-0001", joiningDate.plusDays(1)),
+                new EmployeeSpec("POL-0003", "Rahul", null, "Verma", "rahul.verma@polar.org", "+91 98888 22222",
+                        departments.get(HR), designations.get(HRE), "POL-0002", joiningDate.plusDays(2)),
+                new EmployeeSpec("POL-0004", "Neha", null, "Gupta", "neha.gupta@polar.org", "+91 98888 33333",
+                        departments.get(HR), designations.get(HRE), "POL-0002", joiningDate.plusDays(3)),
 
                 // Engineering (9)
-                new EmployeeSpec("VRE-0005", "Rohan", null, "Desai", "rohan.desai@polar.org", "+91 97777 11111",
-                        departments.get(ENGINEERING), designations.get(ENGM), "VRE-0001", joiningDate.plusDays(4)),
-                new EmployeeSpec("VRE-0006", "Arjun", null, "Mehta", "arjun.mehta@polar.org", "+91 97777 22222",
-                        departments.get(ENGINEERING), designations.get(SWE), "VRE-0005", joiningDate.plusDays(5)),
-                new EmployeeSpec("VRE-0007", "Kavya", null, "Nair", "kavya.nair@polar.org", "+91 97777 33333",
-                        departments.get(ENGINEERING), designations.get(SWE), "VRE-0005", joiningDate.plusDays(6)),
-                new EmployeeSpec("VRE-0008", "Siddharth", null, "Iyer", "siddharth.iyer@polar.org", "+91 97777 44444",
-                        departments.get(ENGINEERING), designations.get(SWE), "VRE-0005", joiningDate.plusDays(7)),
-                new EmployeeSpec("VRE-0009", "Ananya", null, "Reddy", "ananya.reddy@polar.org", "+91 97777 55555",
-                        departments.get(ENGINEERING), designations.get(SWE), "VRE-0005", joiningDate.plusDays(8)),
-                new EmployeeSpec("VRE-0010", "Vikram", null, "Patel", "vikram.patel@polar.org", "+91 97777 66666",
-                        departments.get(ENGINEERING), designations.get(SWE), "VRE-0005", joiningDate.plusDays(9)),
-                new EmployeeSpec("VRE-0011", "Meera", null, "Krishnan", "meera.krishnan@polar.org", "+91 97777 77777",
-                        departments.get(ENGINEERING), designations.get(SWE), "VRE-0005", joiningDate.plusDays(10)),
-                new EmployeeSpec("VRE-0012", "Rohit", null, "Agarwal", "rohit.agarwal@polar.org", "+91 97777 88888",
-                        departments.get(ENGINEERING), designations.get(QAE), "VRE-0005", joiningDate.plusDays(11)),
-                new EmployeeSpec("VRE-0013", "Pooja", null, "Singh", "pooja.singh@polar.org", "+91 97777 99999",
-                        departments.get(ENGINEERING), designations.get(QAE), "VRE-0005", joiningDate.plusDays(12)),
+                new EmployeeSpec("POL-0005", "Rohan", null, "Desai", "rohan.desai@polar.org", "+91 97777 11111",
+                        departments.get(ENGINEERING), designations.get(ENGM), "POL-0001", joiningDate.plusDays(4)),
+                new EmployeeSpec("POL-0006", "Arjun", null, "Mehta", "arjun.mehta@polar.org", "+91 97777 22222",
+                        departments.get(ENGINEERING), designations.get(SWE), "POL-0005", joiningDate.plusDays(5)),
+                new EmployeeSpec("POL-0007", "Kavya", null, "Nair", "kavya.nair@polar.org", "+91 97777 33333",
+                        departments.get(ENGINEERING), designations.get(SWE), "POL-0005", joiningDate.plusDays(6)),
+                new EmployeeSpec("POL-0008", "Siddharth", null, "Iyer", "siddharth.iyer@polar.org", "+91 97777 44444",
+                        departments.get(ENGINEERING), designations.get(SWE), "POL-0005", joiningDate.plusDays(7)),
+                new EmployeeSpec("POL-0009", "Ananya", null, "Reddy", "ananya.reddy@polar.org", "+91 97777 55555",
+                        departments.get(ENGINEERING), designations.get(SWE), "POL-0005", joiningDate.plusDays(8)),
+                new EmployeeSpec("POL-0010", "Vikram", null, "Patel", "vikram.patel@polar.org", "+91 97777 66666",
+                        departments.get(ENGINEERING), designations.get(SWE), "POL-0005", joiningDate.plusDays(9)),
+                new EmployeeSpec("POL-0011", "Meera", null, "Krishnan", "meera.krishnan@polar.org", "+91 97777 77777",
+                        departments.get(ENGINEERING), designations.get(SWE), "POL-0005", joiningDate.plusDays(10)),
+                new EmployeeSpec("POL-0012", "Rohit", null, "Agarwal", "rohit.agarwal@polar.org", "+91 97777 88888",
+                        departments.get(ENGINEERING), designations.get(QAE), "POL-0005", joiningDate.plusDays(11)),
+                new EmployeeSpec("POL-0013", "Pooja", null, "Singh", "pooja.singh@polar.org", "+91 97777 99999",
+                        departments.get(ENGINEERING), designations.get(QAE), "POL-0005", joiningDate.plusDays(12)),
 
                 // Sales (6)
-                new EmployeeSpec("VRE-0014", "Vikram", null, "Singh", "vikram.singh@polar.org", "+91 96666 11111",
-                        departments.get(SALES), designations.get(SM), "VRE-0001", joiningDate.plusDays(13)),
-                new EmployeeSpec("VRE-0015", "Aditi", null, "Shah", "aditi.shah@polar.org", "+91 96666 22222",
-                        departments.get(SALES), designations.get(SE), "VRE-0014", joiningDate.plusDays(14)),
-                new EmployeeSpec("VRE-0016", "Karan", null, "Malhotra", "karan.malhotra@polar.org", "+91 96666 33333",
-                        departments.get(SALES), designations.get(SE), "VRE-0014", joiningDate.plusDays(15)),
-                new EmployeeSpec("VRE-0017", "Sneha", null, "Kapoor", "sneha.kapoor@polar.org", "+91 96666 44444",
-                        departments.get(SALES), designations.get(SE), "VRE-0014", joiningDate.plusDays(16)),
-                new EmployeeSpec("VRE-0018", "Rajesh", null, "Joshi", "rajesh.joshi@polar.org", "+91 96666 55555",
-                        departments.get(SALES), designations.get(SE), "VRE-0014", joiningDate.plusDays(17)),
-                new EmployeeSpec("VRE-0019", "Deepika", null, "Rao", "deepika.rao@polar.org", "+91 96666 66666",
-                        departments.get(SALES), designations.get(SE), "VRE-0014", joiningDate.plusDays(18)),
+                new EmployeeSpec("POL-0014", "Vikram", null, "Singh", "vikram.singh@polar.org", "+91 96666 11111",
+                        departments.get(SALES), designations.get(SM), "POL-0001", joiningDate.plusDays(13)),
+                new EmployeeSpec("POL-0015", "Aditi", null, "Shah", "aditi.shah@polar.org", "+91 96666 22222",
+                        departments.get(SALES), designations.get(SE), "POL-0014", joiningDate.plusDays(14)),
+                new EmployeeSpec("POL-0016", "Karan", null, "Malhotra", "karan.malhotra@polar.org", "+91 96666 33333",
+                        departments.get(SALES), designations.get(SE), "POL-0014", joiningDate.plusDays(15)),
+                new EmployeeSpec("POL-0017", "Sneha", null, "Kapoor", "sneha.kapoor@polar.org", "+91 96666 44444",
+                        departments.get(SALES), designations.get(SE), "POL-0014", joiningDate.plusDays(16)),
+                new EmployeeSpec("POL-0018", "Rajesh", null, "Joshi", "rajesh.joshi@polar.org", "+91 96666 55555",
+                        departments.get(SALES), designations.get(SE), "POL-0014", joiningDate.plusDays(17)),
+                new EmployeeSpec("POL-0019", "Deepika", null, "Rao", "deepika.rao@polar.org", "+91 96666 66666",
+                        departments.get(SALES), designations.get(SE), "POL-0014", joiningDate.plusDays(18)),
 
                 // Marketing (6)
-                new EmployeeSpec("VRE-0020", "Sneha", null, "Patel", "sneha.patel@polar.org", "+91 95555 11111",
-                        departments.get(MKT), designations.get(MM), "VRE-0001", joiningDate.plusDays(19)),
-                new EmployeeSpec("VRE-0021", "Amit", null, "Chopra", "amit.chopra@polar.org", "+91 95555 22222",
-                        departments.get(MKT), designations.get(MS), "VRE-0020", joiningDate.plusDays(20)),
-                new EmployeeSpec("VRE-0022", "Riya", null, "Bansal", "riya.bansal@polar.org", "+91 95555 33333",
-                        departments.get(MKT), designations.get(MS), "VRE-0020", joiningDate.plusDays(21)),
-                new EmployeeSpec("VRE-0023", "Manish", null, "Verma", "manish.verma@polar.org", "+91 95555 44444",
-                        departments.get(MKT), designations.get(MS), "VRE-0020", joiningDate.plusDays(22)),
-                new EmployeeSpec("VRE-0024", "Priyanka", null, "Desai", "priyanka.desai@polar.org", "+91 95555 55555",
-                        departments.get(MKT), designations.get(MS), "VRE-0020", joiningDate.plusDays(23)),
-                new EmployeeSpec("VRE-0025", "Akash", null, "Gupta", "akash.gupta@polar.org", "+91 95555 66666",
-                        departments.get(MKT), designations.get(MS), "VRE-0020", joiningDate.plusDays(24))
+                new EmployeeSpec("POL-0020", "Sneha", null, "Patel", "sneha.patel@polar.org", "+91 95555 11111",
+                        departments.get(MKT), designations.get(MM), "POL-0001", joiningDate.plusDays(19)),
+                new EmployeeSpec("POL-0021", "Amit", null, "Chopra", "amit.chopra@polar.org", "+91 95555 22222",
+                        departments.get(MKT), designations.get(MS), "POL-0020", joiningDate.plusDays(20)),
+                new EmployeeSpec("POL-0022", "Riya", null, "Bansal", "riya.bansal@polar.org", "+91 95555 33333",
+                        departments.get(MKT), designations.get(MS), "POL-0020", joiningDate.plusDays(21)),
+                new EmployeeSpec("POL-0023", "Manish", null, "Verma", "manish.verma@polar.org", "+91 95555 44444",
+                        departments.get(MKT), designations.get(MS), "POL-0020", joiningDate.plusDays(22)),
+                new EmployeeSpec("POL-0024", "Priyanka", null, "Desai", "priyanka.desai@polar.org", "+91 95555 55555",
+                        departments.get(MKT), designations.get(MS), "POL-0020", joiningDate.plusDays(23)),
+                new EmployeeSpec("POL-0025", "Akash", null, "Gupta", "akash.gupta@polar.org", "+91 95555 66666",
+                        departments.get(MKT), designations.get(MS), "POL-0020", joiningDate.plusDays(24))
         );
 
         // Build a map of employee code -> employee ID for manager references
         Map<String, UUID> codeToId = new HashMap<>();
-        codeToId.put("VRE-0001", adminEmployee.getEmployeeId()); // CEO already exists
+        codeToId.put("POL-0001", adminEmployee.getEmployeeId()); // CEO already exists
 
         for (EmployeeSpec spec : specs) {
             String code = spec.employeeCode();
-            if (code.equals("VRE-0001")) {
+            if (code.equals("POL-0001")) {
                 employeeIds.put(code, adminEmployee.getEmployeeId());
                 continue;
             }
@@ -721,31 +721,31 @@ public class DemoTenantBaselineProvisioner {
 
         // Define role assignments per employee code
         Map<String, String> roleAssignments = Map.ofEntries(
-                Map.entry("VRE-0001", TENANT_ADMIN),   // CEO
-                Map.entry("VRE-0002", HR_ADMIN),       // HR Manager
-                Map.entry("VRE-0003", EMPLOYEE),       // HR Executive
-                Map.entry("VRE-0004", EMPLOYEE),       // HR Executive
-                Map.entry("VRE-0005", MANAGER),        // Engineering Manager
-                Map.entry("VRE-0006", EMPLOYEE),       // SWE
-                Map.entry("VRE-0007", EMPLOYEE),       // SWE
-                Map.entry("VRE-0008", EMPLOYEE),       // SWE
-                Map.entry("VRE-0009", EMPLOYEE),       // SWE
-                Map.entry("VRE-0010", EMPLOYEE),       // SWE
-                Map.entry("VRE-0011", EMPLOYEE),       // SWE
-                Map.entry("VRE-0012", EMPLOYEE),       // QAE
-                Map.entry("VRE-0013", EMPLOYEE),       // QAE
-                Map.entry("VRE-0014", MANAGER),        // Sales Manager
-                Map.entry("VRE-0015", EMPLOYEE),       // SE
-                Map.entry("VRE-0016", EMPLOYEE),       // SE
-                Map.entry("VRE-0017", EMPLOYEE),       // SE
-                Map.entry("VRE-0018", EMPLOYEE),       // SE
-                Map.entry("VRE-0019", EMPLOYEE),       // SE
-                Map.entry("VRE-0020", MANAGER),        // Marketing Manager
-                Map.entry("VRE-0021", EMPLOYEE),       // MS
-                Map.entry("VRE-0022", EMPLOYEE),       // MS
-                Map.entry("VRE-0023", EMPLOYEE),       // MS
-                Map.entry("VRE-0024", EMPLOYEE),       // MS
-                Map.entry("VRE-0025", EMPLOYEE)        // MS
+                Map.entry("POL-0001", TENANT_ADMIN),   // CEO
+                Map.entry("POL-0002", HR_ADMIN),       // HR Manager
+                Map.entry("POL-0003", EMPLOYEE),       // HR Executive
+                Map.entry("POL-0004", EMPLOYEE),       // HR Executive
+                Map.entry("POL-0005", MANAGER),        // Engineering Manager
+                Map.entry("POL-0006", EMPLOYEE),       // SWE
+                Map.entry("POL-0007", EMPLOYEE),       // SWE
+                Map.entry("POL-0008", EMPLOYEE),       // SWE
+                Map.entry("POL-0009", EMPLOYEE),       // SWE
+                Map.entry("POL-0010", EMPLOYEE),       // SWE
+                Map.entry("POL-0011", EMPLOYEE),       // SWE
+                Map.entry("POL-0012", EMPLOYEE),       // QAE
+                Map.entry("POL-0013", EMPLOYEE),       // QAE
+                Map.entry("POL-0014", MANAGER),        // Sales Manager
+                Map.entry("POL-0015", EMPLOYEE),       // SE
+                Map.entry("POL-0016", EMPLOYEE),       // SE
+                Map.entry("POL-0017", EMPLOYEE),       // SE
+                Map.entry("POL-0018", EMPLOYEE),       // SE
+                Map.entry("POL-0019", EMPLOYEE),       // SE
+                Map.entry("POL-0020", MANAGER),        // Marketing Manager
+                Map.entry("POL-0021", EMPLOYEE),       // MS
+                Map.entry("POL-0022", EMPLOYEE),       // MS
+                Map.entry("POL-0023", EMPLOYEE),       // MS
+                Map.entry("POL-0024", EMPLOYEE),       // MS
+                Map.entry("POL-0025", EMPLOYEE)        // MS
         );
 
         transactionCallback.executeInTenant(tenantId, () -> {
@@ -889,11 +889,11 @@ public class DemoTenantBaselineProvisioner {
 
             // Find lead for this team (manager of the department)
             String leadCode = switch (deptCode) {
-                case "EXEC" -> "VRE-0001";
-                case "HR" -> "VRE-0002";
-                case "ENG" -> "VRE-0005";
-                case "SALES" -> "VRE-0014";
-                case "MKT" -> "VRE-0020";
+                case "EXEC" -> "POL-0001";
+                case "HR" -> "POL-0002";
+                case "ENG" -> "POL-0005";
+                case "SALES" -> "POL-0014";
+                case "MKT" -> "POL-0020";
                 default -> null;
             };
 
@@ -918,11 +918,11 @@ public class DemoTenantBaselineProvisioner {
 
         // Add members to teams
         Map<String, List<String>> teamMembers = Map.of(
-                "EXEC-CORE", List.of("VRE-0001"),
-                "HR-CORE", List.of("VRE-0002", "VRE-0003", "VRE-0004"),
-                "ENG-CORE", List.of("VRE-0005", "VRE-0006", "VRE-0007", "VRE-0008", "VRE-0009", "VRE-0010", "VRE-0011", "VRE-0012", "VRE-0013"),
-                "SALES-CORE", List.of("VRE-0014", "VRE-0015", "VRE-0016", "VRE-0017", "VRE-0018", "VRE-0019"),
-                "MKT-CORE", List.of("VRE-0020", "VRE-0021", "VRE-0022", "VRE-0023", "VRE-0024", "VRE-0025")
+                "EXEC-CORE", List.of("POL-0001"),
+                "HR-CORE", List.of("POL-0002", "POL-0003", "POL-0004"),
+                "ENG-CORE", List.of("POL-0005", "POL-0006", "POL-0007", "POL-0008", "POL-0009", "POL-0010", "POL-0011", "POL-0012", "POL-0013"),
+                "SALES-CORE", List.of("POL-0014", "POL-0015", "POL-0016", "POL-0017", "POL-0018", "POL-0019"),
+                "MKT-CORE", List.of("POL-0020", "POL-0021", "POL-0022", "POL-0023", "POL-0024", "POL-0025")
         );
 
         for (Map.Entry<String, List<String>> entry : teamMembers.entrySet()) {
@@ -942,11 +942,11 @@ public class DemoTenantBaselineProvisioner {
                 if (employeeId == null) continue;
 
                 String role = memberCode.equals(switch (teamCode) {
-                    case "EXEC-CORE" -> "VRE-0001";
-                    case "HR-CORE" -> "VRE-0002";
-                    case "ENG-CORE" -> "VRE-0005";
-                    case "SALES-CORE" -> "VRE-0014";
-                    case "MKT-CORE" -> "VRE-0020";
+                    case "EXEC-CORE" -> "POL-0001";
+                    case "HR-CORE" -> "POL-0002";
+                    case "ENG-CORE" -> "POL-0005";
+                    case "SALES-CORE" -> "POL-0014";
+                    case "MKT-CORE" -> "POL-0020";
                     default -> "";
                 }) ? "LEAD" : "MEMBER";
 
@@ -1064,7 +1064,7 @@ public class DemoTenantBaselineProvisioner {
 
         // Create a leave request for an employee (not the CEO) that the CEO can approve
         // Let's have an HR Executive apply for leave, which the HR Manager can approve
-        UUID hrExecutiveId = employees.get("VRE-0003");
+        UUID hrExecutiveId = employees.get("POL-0003");
         if (hrExecutiveId == null) return;
 
         boolean hasAnyRequest = transactionCallback.executeInTenant(tenantId,
@@ -1095,7 +1095,7 @@ public class DemoTenantBaselineProvisioner {
             // We need to apply as the HR Executive, so create a principal for them
             UUID hrExecTenantUserId = transactionCallback.executeInTenant(tenantId, () -> {
                 Pageable pageable = PageRequest.of(0, 1);
-                var page = employeeService.list(principal, "VRE-0003", null, null, null, null, null, pageable);
+                var page = employeeService.list(principal, "POL-0003", null, null, null, null, null, pageable);
                 EmployeeSummaryResponse emp = page.content().stream().findFirst().orElse(null);
                 if (emp == null) return null;
                 // Get the full employee entity to access tenantUserId
@@ -1122,7 +1122,7 @@ public class DemoTenantBaselineProvisioner {
                             DEMO_LEAVE_REASON), hrExecPrincipal);
                     return null;
                 });
-                log.info("Demo baseline: applied sample casual leave {} to {} for employee VRE-0003", start, end);
+                log.info("Demo baseline: applied sample casual leave {} to {} for employee POL-0003", start, end);
             }
         } catch (BusinessException exception) {
             log.warn("Demo baseline: sample leave request was not created ({}): {}",
@@ -1348,11 +1348,11 @@ public class DemoTenantBaselineProvisioner {
 
         LocalDate first = nextWeekday(LocalDate.now(DEMO_ZONE).plusDays(7));
         List<PendingStory> stories = List.of(
-                new PendingStory("VRE-0006", casual.getLeaveTypeId(), first,
+                new PendingStory("POL-0006", casual.getLeaveTypeId(), first,
                         "Family function in Bengaluru", false),
-                new PendingStory("VRE-0015", sick.getLeaveTypeId(),
+                new PendingStory("POL-0015", sick.getLeaveTypeId(),
                         nextWeekday(first.plusDays(7)), "Viral fever, doctor advised rest", true),
-                new PendingStory("VRE-0021", sick.getLeaveTypeId(),
+                new PendingStory("POL-0021", sick.getLeaveTypeId(),
                         nextWeekday(first.plusDays(14)), "Medical check-up and recovery", true));
 
         cancelStalePendingLeaveRequests(tenantId, principal, stories, employees);
@@ -1494,7 +1494,7 @@ public class DemoTenantBaselineProvisioner {
             UUID tenantId,
             AuthenticatedUser principal,
             Map<String, UUID> employees) {
-        UUID employeeId = employees.get("VRE-0009");
+        UUID employeeId = employees.get("POL-0009");
         if (employeeId == null) {
             return;
         }
@@ -1570,7 +1570,7 @@ public class DemoTenantBaselineProvisioner {
     }
 
     private LocalDate joiningDateFor(String employeeCode) {
-        if ("VRE-0001".equals(employeeCode)) {
+        if ("POL-0001".equals(employeeCode)) {
             return CEO_JOINING_DATE;
         }
         int number = employeeNumber(employeeCode);

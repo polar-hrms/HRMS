@@ -578,7 +578,7 @@ Requires `ORG_PROFILE_WRITE`.
   "weekStart": 1,
   "financialYearStartMonth": 4,
   "defaultWorkingDays": 5,
-  "employeeCodePrefix": "VRE"
+  "employeeCodePrefix": "POL"
 }
 ```
 
@@ -663,7 +663,7 @@ Create/update payload:
 
 ```json
 {
-  "employeeCode": "VRE-0001",
+  "employeeCode": "POL-0001",
   "firstName": "Asha",
   "middleName": null,
   "lastName": "Rao",
@@ -968,7 +968,7 @@ Current-shift response:
 {
   "shiftAssignmentId": "uuid",
   "employeeId": "uuid",
-  "employeeCode": "VRE-0001",
+  "employeeCode": "POL-0001",
   "employeeName": "Asha Rao",
   "shiftId": "uuid",
   "shiftCode": "NIGHT",
@@ -1002,7 +1002,7 @@ renders a "not linked" state.
 ```json
 {
   "employeeId": "uuid",
-  "employeeCode": "VRE-0001",
+  "employeeCode": "POL-0001",
   "employeeName": "Asha Rao",
   "current": { "...": "current-shift response or null" },
   "history": [ { "...": "assignment response" } ]
@@ -1149,7 +1149,7 @@ Attendance record response:
 {
   "attendanceId": "uuid",
   "employeeId": "uuid",
-  "employeeCode": "VRE-0001",
+  "employeeCode": "POL-0001",
   "employeeName": "Asha Rao",
   "attendanceDate": "2026-03-10",
   "status": "PRESENT",
@@ -1186,7 +1186,7 @@ record list, and this summary:
 ```json
 {
   "employeeId": "uuid",
-  "employeeCode": "VRE-0001",
+  "employeeCode": "POL-0001",
   "employeeName": "Asha Rao",
   "from": "2026-03-01",
   "to": "2026-03-31",
@@ -1325,7 +1325,7 @@ Regularization response:
 {
   "regularizationRequestId": "uuid",
   "employeeId": "uuid",
-  "employeeCode": "VRE-0001",
+  "employeeCode": "POL-0001",
   "employeeName": "Asha Rao",
   "attendanceDate": "2026-03-09",
   "requestedCheckInAt": "2026-03-09T03:30:00Z",
@@ -1657,7 +1657,7 @@ wraps the request and its approval trail:
   "request": {
     "leaveRequestId": "uuid",
     "employeeId": "uuid",
-    "employeeCode": "VRE-0001",
+    "employeeCode": "POL-0001",
     "employeeName": "Asha Rao",
     "leaveTypeId": "uuid",
     "leaveTypeCode": "CL",
@@ -1808,7 +1808,7 @@ Balance response:
 {
   "leaveBalanceId": "uuid",
   "employeeId": "uuid",
-  "employeeCode": "VRE-0001",
+  "employeeCode": "POL-0001",
   "employeeName": "Asha Rao",
   "leaveTypeId": "uuid",
   "leaveTypeCode": "CL",
@@ -2249,7 +2249,7 @@ Response `200 OK`:
       "requestId": "5d2b0f5e-4c7a-4f4b-9a6e-2f1d7c8b9e01",
       "ipAddress": "203.0.113.10",
       "userAgent": "Mozilla/5.0",
-      "safeMetadata": { "employeeCode": "VRE-0001" },
+      "safeMetadata": { "employeeCode": "POL-0001" },
       "occurredAt": "2026-12-06T09:00:00Z"
     }
   ],
@@ -3790,7 +3790,7 @@ shared export helper and audits `AUDIT_EXPORTED`. UI routes:
 - Migration V135: RLS policies for platform announcement deliveries, contact log, support requests and support request notes (platform flag for operators, tenant-scoped reads for tenants).
 - Migration V136: `PLATFORM_MFA_OPTIONAL` platform audit action recorded at startup when `APP_PLATFORM_MFA_REQUIRED=false`; no API shape change.
 - Migration V137: subscription trial enforcement adds `tenant_subscription_requests`, `trial_reminder_stage`, `trial_expiry_recorded`, subscription audit actions and the `SUBSCRIPTION_TRIAL_REMINDER` job.
-- Migration head V145: V145 adds G-11 auto-pay mandates and debits, the `billing.autopay_enabled` flag (default off), RLS and audit actions. V142 adds DEMO/LIVE billing books, ledger, events, alerts, settlements, write-offs, period close and price versions; V143 adds the billing reconcile scheduled job; V144 adds `BILLING_PRICE_CHANGE_NOTICE` and `COMPLIANCE_REVIEW_SIGNED` to the audit action allowlist, a unique `(tenant_id, gateway_refund_id)` key on credit notes and re-asserts the V143 job allowlist. V139 adds tenant billing endpoints (`/api/v1/tenant/billing/**`, `/api/v1/platform/billing/**`, public `/api/v1/billing/webhooks/razorpay`); V140 adds Owner-only legal review sign-off endpoints (`/api/v1/platform/compliance/reviews/**`) and corrected breach clocks (board notification without delay, detailed report within 72 hours); V141 adds `test_mode` to billing orders, invoices, credit notes and subscriptions, TEST document serial sequences and TEST document titles. Earlier V138 breach incidents link one or more affected tenants through `priv_breach_incident_affected_tenants`; API fields change from `affectedTenantId` to `affectedTenantIds`.
+- Migration head V146: V146 changes the default employee-code prefix to `POL`. V145 adds G-11 auto-pay mandates and debits, the `billing.autopay_enabled` flag (default off), RLS and audit actions. V142 adds DEMO/LIVE billing books, ledger, events, alerts, settlements, write-offs, period close and price versions; V143 adds the billing reconcile scheduled job; V144 adds `BILLING_PRICE_CHANGE_NOTICE` and `COMPLIANCE_REVIEW_SIGNED` to the audit action allowlist, a unique `(tenant_id, gateway_refund_id)` key on credit notes and re-asserts the V143 job allowlist. V139 adds tenant billing endpoints (`/api/v1/tenant/billing/**`, `/api/v1/platform/billing/**`, public `/api/v1/billing/webhooks/razorpay`); V140 adds Owner-only legal review sign-off endpoints (`/api/v1/platform/compliance/reviews/**`) and corrected breach clocks (board notification without delay, detailed report within 72 hours); V141 adds `test_mode` to billing orders, invoices, credit notes and subscriptions, TEST document serial sequences and TEST document titles. Earlier V138 breach incidents link one or more affected tenants through `priv_breach_incident_affected_tenants`; API fields change from `affectedTenantId` to `affectedTenantIds`.
 - Migration V134: platform IP allowlist settings (`security.ip_allowlist_enabled` default false, `security.ip_allowlist` comma-separated IP/CIDR; empty list or lookup error fails safe to avoid lockout; blocked requests return `403 IP_NOT_ALLOWED`).
 - Migration V133: breach regulatory clocks (CERT-In 6 h, DPDP initial/72 h), escalation reminder level, audited evidence export and `BREACH_EVIDENCE_EXPORTED` audit action.
 - Migration V132: platform settings seeds, announcements/delivery/contact-log/support-request tables, breach affected-tenant column, and audit actions for settings, announcements, contact log, support requests and compliance clocks.

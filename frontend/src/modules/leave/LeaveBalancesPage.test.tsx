@@ -106,7 +106,7 @@ describe('LeaveBalancesPage', () => {
     vi.mocked(api.post).mockImplementation((url) => {
       if (url === '/leave/balances/initialize') {
         return Promise.resolve({
-          data: { year: 2026, created: 3, skipped: 1 },
+          data: { year: new Date().getFullYear(), created: 3, skipped: 1 },
         } as AxiosResponse)
       }
       return Promise.resolve({ data: balance } as AxiosResponse)
@@ -129,14 +129,15 @@ describe('LeaveBalancesPage', () => {
     await screen.findByText('Eli Employee')
     await user.click(screen.getByRole('button', { name: /Initialize \d{4}/ }))
 
+    const currentYear = new Date().getFullYear()
     await waitFor(() =>
       expect(api.post).toHaveBeenCalledWith('/leave/balances/initialize', {
-        year: 2026,
+        year: currentYear,
       })
     )
     expect(
       await screen.findByText(
-        'Leave balances initialized for 2026: 3 created, 1 skipped.'
+        `Leave balances initialized for ${currentYear}: 3 created, 1 skipped.`
       )
     ).toBeInTheDocument()
   })

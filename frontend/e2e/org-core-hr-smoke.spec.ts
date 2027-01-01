@@ -64,7 +64,7 @@ test.describe('@smoke Phase 4 organization and core HR', () => {
     await navigateSidebar(page, 'Organization Profile')
     await expect(page.locator('h1:has-text("Organization Profile")')).toBeVisible()
     await expect(page.getByLabel('Legal name')).toHaveValue(organizationName)
-    await expect(page.getByLabel('Employee code prefix')).toHaveValue('VRE')
+    await expect(page.getByLabel('Employee code prefix')).toHaveValue('POL')
 
     // Create a department.
     await navigateSidebar(page, 'Departments')
@@ -90,7 +90,7 @@ test.describe('@smoke Phase 4 organization and core HR', () => {
     await expect(page.locator('h1:has-text("Smoke Employee")')).toBeVisible({
       timeout: 10000,
     })
-    await expect(page.getByText('VRE-0001', { exact: true })).toBeVisible()
+    await expect(page.getByText('POL-0001', { exact: true })).toBeVisible()
 
     // The employee record is visible through the self-service endpoint.
     await navigateSidebar(page, 'My Profile')
@@ -102,7 +102,7 @@ test.describe('@smoke Phase 4 organization and core HR', () => {
     await navigateSidebar(page, 'Employees')
     await expect(page.getByRole('heading', { name: 'Employees', level: 1 })).toBeVisible()
     await expect(
-      page.getByRole('cell', { name: /Smoke Employee VRE-\d+/ })
+      page.getByRole('cell', { name: /Smoke Employee POL-\d+/ })
     ).toBeVisible()
     await expect(page.locator('text=Date of birth')).toHaveCount(0)
   })

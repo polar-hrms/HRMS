@@ -43,7 +43,7 @@ vi.mock('../../auth/AuthContext', () => ({
 const baseRecord: AttendanceRecord = {
   attendanceId: 'attendance-1',
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   employeeName: 'Asha Rao',
   attendanceDate: '2026-12-01',
   status: 'PRESENT',
@@ -71,14 +71,14 @@ const baseRecord: AttendanceRecord = {
 function myAttendance(records: AttendanceRecord[]): MyAttendance {
   return {
     employeeId: 'employee-1',
-    employeeCode: 'VRE-0001',
+    employeeCode: 'POL-0001',
     employeeName: 'Asha Rao',
     from: '2026-12-01',
     to: '2026-12-31',
     records,
     summary: {
       employeeId: 'employee-1',
-      employeeCode: 'VRE-0001',
+      employeeCode: 'POL-0001',
       employeeName: 'Asha Rao',
       from: '2026-12-01',
       to: '2026-12-31',
@@ -134,7 +134,7 @@ describe('MyAttendancePage', () => {
     renderPage()
 
     expect(await screen.findByText('Attendance records')).toBeInTheDocument()
-    expect(screen.getByText('VRE-0001')).toBeInTheDocument()
+    expect(screen.getByText('POL-0001')).toBeInTheDocument()
     expect(screen.getAllByText('Present').length).toBeGreaterThan(0)
     expect(screen.getAllByText('8h 05m').length).toBeGreaterThan(0)
   })

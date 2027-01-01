@@ -40,7 +40,7 @@ vi.mock('../../auth/AuthContext', () => ({
 
 const employee: EmployeeSummary = {
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   firstName: 'Asha',
   middleName: null,
   lastName: 'Rao',
@@ -128,7 +128,7 @@ describe('EmployeesPage', () => {
     renderPage()
 
     expect(await screen.findByText('Asha Rao')).toBeInTheDocument()
-    expect(screen.getByText(/VRE-0001/)).toBeInTheDocument()
+    expect(screen.getByText(/POL-0001/)).toBeInTheDocument()
     expect(screen.getByText('Software Engineer')).toBeInTheDocument()
     expect(screen.getByText('Active')).toBeInTheDocument()
     expect(screen.queryByText('asha.personal@example.com')).not.toBeInTheDocument()

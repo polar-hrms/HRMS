@@ -151,7 +151,7 @@ Serve `frontend/dist` as static files through the reverse proxy and proxy
 ## Migrations
 
 Flyway runs on application startup using the `DB_*` migration credentials.
-Migrations V1–V145 must apply in order on an empty PostgreSQL 17 database.
+Migrations V1–V146 must apply in order on an empty PostgreSQL 17 database.
 Never edit an applied migration; add a new one. Reversal is forward-fix only:
 see the expand/contract policy in [OPERATIONS.md](OPERATIONS.md#migration-reversal).
 Before V79, the `beforeMigrate.sql` callback checks for duplicate active tenant
@@ -163,7 +163,7 @@ Before the first production start:
 1. Create the database and roles.
 2. Take a baseline backup if the database is not empty.
 3. Start the backend once with `SCHEDULER_ENABLED=false`.
-4. Confirm `flyway_schema_history` shows V145 as the latest successful version.
+4. Confirm `flyway_schema_history` shows V146 as the latest successful version.
 5. Sign in as the platform administrator (email from `APP_PLATFORM_ADMIN_EMAIL`,
    password from `APP_PLATFORM_ADMIN_PASSWORD`). With
    `APP_PLATFORM_MFA_REQUIRED=true` (default), mandatory MFA enrollment is

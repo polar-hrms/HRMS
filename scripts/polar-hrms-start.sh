@@ -1490,7 +1490,9 @@ while true; do
     if [[ "$choice" =~ ^[0-9]+$ ]]; then
         choice_number=$((10#$choice))
         if [[ $choice_number -ge 1 && $choice_number -le 21 ]]; then
-            if ! ( run_action "$choice_number" ); then
+            # Reload .env files before every menu action so edits made while the
+            # menu is open (including shared DB credentials) take effect immediately.
+            if ! ( load_env_files && run_action "$choice_number" ); then
                 log "init" "Action failed. The menu is still available." "WARN"
             fi
         else

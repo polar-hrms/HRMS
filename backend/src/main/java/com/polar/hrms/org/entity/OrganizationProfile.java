@@ -118,7 +118,7 @@ public class OrganizationProfile extends BaseTenantEntity {
         this.weekStart = defaults.weekStart();
         this.financialYearStartMonth = defaults.financialYearStartMonth();
         this.defaultWorkingDays = defaults.defaultWorkingDays();
-        this.employeeCodePrefix = "VRE";
+        this.employeeCodePrefix = "POL";
         this.employeeCodeNextNumber = 1;
     }
 

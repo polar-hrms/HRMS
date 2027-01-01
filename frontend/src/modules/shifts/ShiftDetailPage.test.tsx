@@ -62,7 +62,7 @@ const nightShift: Shift = {
 const assignment: ShiftAssignment = {
   shiftAssignmentId: 'assignment-1',
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   employeeName: 'Asha Rao',
   shiftId: 'shift-1',
   shiftCode: 'NIGHT',
@@ -130,7 +130,7 @@ describe('ShiftDetailPage', () => {
     expect(screen.getByText('All work locations')).toBeInTheDocument()
     await user.click(screen.getByRole('tab', { name: 'Assignments' }))
     expect(await screen.findByText('Asha Rao')).toBeInTheDocument()
-    expect(screen.getByText('VRE-0001')).toBeInTheDocument()
+    expect(screen.getByText('POL-0001')).toBeInTheDocument()
     expect(screen.getByText('Night rotation')).toBeInTheDocument()
   })
 

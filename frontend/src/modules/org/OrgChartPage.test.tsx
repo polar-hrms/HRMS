@@ -43,7 +43,7 @@ vi.mock('../../auth/AuthContext', () => ({
 
 const engineer: OrgChartNode = {
   employeeId: 'emp-3',
-  employeeCode: 'VRE-0003',
+  employeeCode: 'POL-0003',
   fullName: 'Arjun Nair',
   designationName: 'Software Engineer',
   departmentName: 'Engineering',
@@ -56,7 +56,7 @@ const engineer: OrgChartNode = {
 
 const manager: OrgChartNode = {
   employeeId: 'emp-2',
-  employeeCode: 'VRE-0002',
+  employeeCode: 'POL-0002',
   fullName: 'Maya Rao',
   designationName: 'Engineering Manager',
   departmentName: 'Engineering',
@@ -69,7 +69,7 @@ const manager: OrgChartNode = {
 
 const qaAnalyst: OrgChartNode = {
   employeeId: 'emp-4',
-  employeeCode: 'VRE-0004',
+  employeeCode: 'POL-0004',
   fullName: 'Priya Iyer',
   designationName: 'QA Analyst',
   departmentName: 'Quality',
@@ -82,7 +82,7 @@ const qaAnalyst: OrgChartNode = {
 
 const root: OrgChartNode = {
   employeeId: 'emp-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   fullName: 'Asha Rao',
   designationName: 'Chief Executive Officer',
   departmentName: 'Leadership',
@@ -114,7 +114,7 @@ interface DetailFixture {
 function detail(overrides: Partial<DetailFixture> = {}): DetailFixture {
   return {
     employeeId: 'emp-2',
-    employeeCode: 'VRE-0002',
+    employeeCode: 'POL-0002',
     firstName: 'Maya',
     lastName: 'Rao',
     officialEmail: 'maya.rao@example.com',
@@ -296,7 +296,7 @@ describe('OrgChartPage', () => {
     await user.click(mayaCard)
 
     const dialog = await screen.findByRole('dialog', { name: 'Maya Rao' })
-    expect(within(dialog).getByText('VRE-0002')).toBeInTheDocument()
+    expect(within(dialog).getByText('POL-0002')).toBeInTheDocument()
     expect(within(dialog).getByText('Engineering Manager')).toBeInTheDocument()
     expect(within(dialog).getByText('Engineering')).toBeInTheDocument()
     expect(within(dialog).getByText('Asha Rao')).toBeInTheDocument()

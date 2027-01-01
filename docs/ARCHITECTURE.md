@@ -355,7 +355,7 @@ constraint rules.
   the restore-drill requirement are in `OPERATIONS.md` (DB-002). If a local
   database reports a checksum mismatch or history that no longer matches the
   migration files, reset the local volume with `docker compose down -v` in
-  `database/` and reapply V1–V145; never edit an applied migration.
+  `database/` and reapply V1–V146; never edit an applied migration.
 
 ## Row-Level Security Approach
 
@@ -1234,7 +1234,7 @@ consolidated here so the repository has one architecture record.
   `TenantService.registerTenant` calls `EmployeeService.provisionAdminEmployee`
   inside the same tenant transaction after the role assignment: name split from
   `adminFullName`, lower-cased official email, joining date = registration date,
-  `ACTIVE`, `tenant_user_id` linked, `VRE-0001`, system-actor `EMPLOYEE_CREATED`.
+  `ACTIVE`, `tenant_user_id` linked, `POL-0001`, system-actor `EMPLOYEE_CREATED`.
   It bypasses request-bound validation and links an existing employee with the
   same email instead of duplicating. `TenantRoleService` exposes the four global
   built-in roles read-only (fixed order, live permission and member counts,

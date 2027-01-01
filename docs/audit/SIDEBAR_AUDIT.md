@@ -22,9 +22,9 @@
 | Role | Account used | Result |
 |---|---|---|
 | TENANT_ADMIN | `asha.rao@polar.org` (Demo seeder `DemoTenantSeeder.DEMO_ADMIN_EMAIL`) | Logged in |
-| HR_ADMIN | `priya.sharma@polar.org` (VRE-0002) | Logged in |
-| MANAGER | `rohan.desai@polar.org` (VRE-0005) | Logged in |
-| EMPLOYEE | `arjun.mehta@polar.org` (VRE-0006) | Logged in |
+| HR_ADMIN | `priya.sharma@polar.org` (POL-0002) | Logged in |
+| MANAGER | `rohan.desai@polar.org` (POL-0005) | Logged in |
+| EMPLOYEE | `arjun.mehta@polar.org` (POL-0006) | Logged in |
 | PLATFORM_ADMIN | `polar@gmail.com` (`APP_PLATFORM_ADMIN_EMAIL`) | Logged in |
 
 ### Limitations

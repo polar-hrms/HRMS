@@ -45,7 +45,7 @@ vi.mock('../../auth/AuthContext', () => ({
 
 const employee: EmployeeSummary = {
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   firstName: 'Asha',
   middleName: null,
   lastName: 'Rao',
@@ -71,7 +71,7 @@ const employee: EmployeeSummary = {
 const record: AttendanceRecord = {
   attendanceId: 'attendance-1',
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   employeeName: 'Asha Rao',
   attendanceDate: '2026-12-01',
   status: 'PRESENT',
@@ -164,7 +164,7 @@ describe('AttendanceListPage', () => {
     renderPage()
 
     expect(await screen.findByText('Asha Rao')).toBeInTheDocument()
-    expect(screen.getByText('VRE-0001')).toBeInTheDocument()
+    expect(screen.getByText('POL-0001')).toBeInTheDocument()
     expect(screen.getAllByText('Present').length).toBeGreaterThan(0)
     expect(screen.getByText('HR manual')).toBeInTheDocument()
   })
