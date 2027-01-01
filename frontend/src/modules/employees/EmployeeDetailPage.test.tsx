@@ -42,7 +42,7 @@ vi.mock('../../auth/AuthContext', () => ({
 
 const employee: EmployeeDetail = {
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   firstName: 'Asha',
   middleName: null,
   lastName: 'Rao',

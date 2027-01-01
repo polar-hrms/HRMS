@@ -141,7 +141,7 @@ const auditPage = {
       requestId: 'req-visual-2',
       ipAddress: '127.0.0.1',
       userAgent: 'Playwright',
-      safeMetadata: { employeeCode: 'VRE-0001' },
+      safeMetadata: { employeeCode: 'POL-0001' },
       occurredAt: '2026-12-26T14:45:00Z',
     },
   ],

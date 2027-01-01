@@ -22,7 +22,7 @@ test.describe('Demo tenant Tenant Admin self-service audit', () => {
     await page.goto('/dashboard/my-profile')
     await expect(page.getByRole('heading', { name: 'My Profile' })).toBeVisible({ timeout: 15_000 })
     await expect(page.getByText('Asha Rao').first()).toBeVisible({ timeout: 15_000 })
-    await expect(page.getByText('VRE-0001').first()).toBeVisible()
+    await expect(page.getByText('POL-0001').first()).toBeVisible()
     await expect(page.getByText('asha.rao@polar.org').first()).toBeVisible()
     await expect(page.getByText(/Contact HR/i)).toHaveCount(0)
     await page.screenshot({ path: path.join(EVIDENCE_DIR, 'my-profile.png'), fullPage: true })

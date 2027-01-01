@@ -58,10 +58,13 @@ class ListSortingIT extends DashboardITSupport {
                 admin, "sort-att-a-" + admin.slug() + "@example.com", "Ann", "Att");
         String second = createEmployee(
                 admin, "sort-att-b-" + admin.slug() + "@example.com", "Bob", "Att");
-        insertAttendanceStamp(POSTGRES, admin.tenantId(), first, LocalDate.now().minusDays(2));
-        insertAttendanceStamp(POSTGRES, admin.tenantId(), second, LocalDate.now().minusDays(1));
+        LocalDate firstDate = LocalDate.now().minusDays(2);
+        LocalDate secondDate = LocalDate.now().minusDays(1);
+        insertAttendanceStamp(POSTGRES, admin.tenantId(), first, firstDate);
+        insertAttendanceStamp(POSTGRES, admin.tenantId(), second, secondDate);
 
-        JsonNode page = list(admin, "/api/v1/attendance?size=50&sort=date&direction=asc");
+        JsonNode page = list(admin, "/api/v1/attendance?size=50&sort=date&direction=asc&from="
+                + firstDate + "&to=" + secondDate);
         JsonNode content = page.get("content");
         assertThat(content.size()).isGreaterThanOrEqualTo(2);
         String earlier = content.get(0).get("attendanceDate").asString();

@@ -70,7 +70,7 @@ class OrgCoreHrIT extends AbstractPostgresIT {
         ResponseEntity<JsonNode> profile = exchange(
                 HttpMethod.GET, "/api/v1/org/profile", null, session.token());
         assertThat(profile.getStatusCode()).isEqualTo(HttpStatus.OK);
-        assertThat(profile.getBody().get("employeeCodePrefix").asString()).isEqualTo("VRE");
+        assertThat(profile.getBody().get("employeeCodePrefix").asString()).isEqualTo("POL");
         assertThat(profile.getBody().get("timezone").asString()).isEqualTo("Asia/Kolkata");
 
         ResponseEntity<JsonNode> updatedProfile = exchange(
@@ -167,8 +167,8 @@ class OrgCoreHrIT extends AbstractPostgresIT {
                 HttpMethod.POST, "/api/v1/employees", request, session.token());
         assertThat(created.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         String employeeId = created.getBody().get("employeeId").asString();
-        // VRE-0001 belongs to the auto-provisioned administrator profile.
-        assertThat(created.getBody().get("employeeCode").asString()).isEqualTo("VRE-0002");
+        // POL-0001 belongs to the auto-provisioned administrator profile.
+        assertThat(created.getBody().get("employeeCode").asString()).isEqualTo("POL-0002");
         assertThat(created.getBody().get("personalEmail").asString())
                 .isEqualTo("personal-" + session.slug() + "@example.com");
         assertThat(created.getBody().get("dateOfBirth").asString())
@@ -196,7 +196,7 @@ class OrgCoreHrIT extends AbstractPostgresIT {
                 HttpMethod.GET, "/api/v1/employees/me", null, session.token());
         assertThat(me.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(me.getBody().get("officialEmail").asString()).isEqualTo(session.email());
-        assertThat(me.getBody().get("employeeCode").asString()).isEqualTo("VRE-0001");
+        assertThat(me.getBody().get("employeeCode").asString()).isEqualTo("POL-0001");
 
         ResponseEntity<JsonNode> address = exchange(
                 HttpMethod.POST,
@@ -288,7 +288,7 @@ class OrgCoreHrIT extends AbstractPostgresIT {
                         null,
                         locationId,
                         employmentTypeId,
-                        "VRE-0001"),
+                        "POL-0001"),
                 session.token());
         assertThat(duplicateCode.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
         assertThat(duplicateCode.getBody().get("code").asString()).isEqualTo("CODE_ALREADY_EXISTS");
@@ -325,7 +325,7 @@ class OrgCoreHrIT extends AbstractPostgresIT {
                         employmentTypeId),
                 session.token());
         assertThat(second.getStatusCode()).isEqualTo(HttpStatus.CREATED);
-        assertThat(second.getBody().get("employeeCode").asString()).isEqualTo("VRE-0003");
+        assertThat(second.getBody().get("employeeCode").asString()).isEqualTo("POL-0003");
 
         ResponseEntity<JsonNode> deleted = exchange(
                 HttpMethod.DELETE, "/api/v1/employees/" + employeeId, null, session.token());

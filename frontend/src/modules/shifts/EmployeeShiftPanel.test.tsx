@@ -63,7 +63,7 @@ const nightShift: Shift = {
 const currentShift: CurrentShift = {
   shiftAssignmentId: 'assignment-1',
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   employeeName: 'Asha Rao',
   shiftId: 'shift-1',
   shiftCode: 'NIGHT',
@@ -83,7 +83,7 @@ const currentShift: CurrentShift = {
 const historyRow: ShiftAssignment = {
   shiftAssignmentId: 'assignment-1',
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   employeeName: 'Asha Rao',
   shiftId: 'shift-1',
   shiftCode: 'NIGHT',

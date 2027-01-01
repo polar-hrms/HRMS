@@ -38,12 +38,12 @@ vi.mock('../../auth/AuthContext', () => ({
 
 const myShift: MyShift = {
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   employeeName: 'Asha Rao',
   current: {
     shiftAssignmentId: 'assignment-1',
     employeeId: 'employee-1',
-    employeeCode: 'VRE-0001',
+    employeeCode: 'POL-0001',
     employeeName: 'Asha Rao',
     shiftId: 'shift-1',
     shiftCode: 'GEN',
@@ -63,7 +63,7 @@ const myShift: MyShift = {
     {
       shiftAssignmentId: 'assignment-1',
       employeeId: 'employee-1',
-      employeeCode: 'VRE-0001',
+      employeeCode: 'POL-0001',
       employeeName: 'Asha Rao',
       shiftId: 'shift-1',
       shiftCode: 'GEN',
@@ -111,7 +111,7 @@ describe('MyShiftPage', () => {
     expect(screen.getByText('09:00 AM - 06:00 PM')).toBeInTheDocument()
     expect(screen.getByText('As of 10-03-2026')).toBeInTheDocument()
     expect(screen.getAllByText('Onboarding').length).toBeGreaterThan(0)
-    expect(screen.getByText('VRE-0001')).toBeInTheDocument()
+    expect(screen.getByText('POL-0001')).toBeInTheDocument()
   })
 
   it('shows an empty state when no shift is currently effective', async () => {

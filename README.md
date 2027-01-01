@@ -493,9 +493,9 @@ Employee codes must be unique within a tenant.
 
 Example:
 
-VRE-0001
-VRE-0002
-VRE-0003
+POL-0001
+POL-0002
+POL-0003
 
 Allow tenants to configure their employee-code prefix.
 

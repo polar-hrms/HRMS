@@ -44,7 +44,7 @@ vi.mock('../../auth/AuthContext', () => ({
 const pendingRequest: RegularizationRequest = {
   regularizationRequestId: 'request-1',
   employeeId: 'employee-1',
-  employeeCode: 'VRE-0001',
+  employeeCode: 'POL-0001',
   employeeName: 'Asha Rao',
   attendanceDate: '2026-12-01',
   requestedCheckInAt: '2026-12-01T09:00:00Z',

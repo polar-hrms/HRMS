@@ -38,7 +38,7 @@ describe('ApprovalInboxPage', () => {
             type: 'LEAVE',
             recordId: 'leave-1',
             employeeId: 'emp-1',
-            employeeCode: 'VRE-0002',
+            employeeCode: 'POL-0002',
             employeeName: 'Eli Employee',
             title: 'Leave request',
             summary: 'Casual Leave - 1 day(s)',

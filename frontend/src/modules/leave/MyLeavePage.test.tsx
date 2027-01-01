@@ -307,7 +307,9 @@ describe('MyLeavePage', () => {
     renderPage()
 
     expect(
-      await screen.findByText('No leave balances are configured for 2026.')
+      await screen.findByText(
+        `No leave balances are configured for ${new Date().getFullYear()}.`
+      )
     ).toBeInTheDocument()
     expect(await screen.findByText('You have no leave requests yet.')).toBeInTheDocument()
   })

@@ -48,7 +48,7 @@ class DuplicateEmailUpgradeIT {
             latest.repair();
             latest.migrate();
         }
-        assertThat(latest.info().current().getVersion().toString()).isEqualTo("145");
+        assertThat(latest.info().current().getVersion().toString()).isEqualTo("146");
     }
 
     private static org.flywaydb.core.api.configuration.FluentConfiguration flyway() {

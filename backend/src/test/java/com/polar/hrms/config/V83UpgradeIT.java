@@ -42,7 +42,7 @@ class V83UpgradeIT {
         Flyway latest = flyway(POSTGRES.getJdbcUrl()).load();
         latest.migrate();
 
-        assertThat(latest.info().current().getVersion().toString()).isEqualTo("145");
+        assertThat(latest.info().current().getVersion().toString()).isEqualTo("146");
         assertThat(owner.queryForObject(
                 "SELECT count(*) FROM public.flyway_schema_history WHERE success = FALSE",
                 Integer.class)).as("failed Flyway history rows").isZero();

@@ -14,7 +14,7 @@ closure status and the ordered fix plan live in
 | Branch | `feat/frontend-design-overhaul` |
 | Latest product phase | Phase 16 — Tenant admin auto-provisioning and RBAC UI |
 | Stabilization | S0–S4 delivered locally; PA-13 closed by Spring Boot 4.2.1 upgrade; PA-15 owner secret actions deferred (GAP-M12-03) |
-| Migrations | V1–V145 |
+| Migrations | V1–V146 |
 | Standard gate | `mvn test`, `tsc -b`, `lint`, `npm test`, `npm run build`, OpenAPI contract, Playwright clean volume |
 | Scheduler | `SCHEDULER_ENABLED=false` by default (D-64); staging scheduler run not yet verified |
 
@@ -41,7 +41,7 @@ closure status and the ordered fix plan live in
 | 16 | Admin Auto-Provisioning & RBAC UI | V78 | Verified | Admin employee provisioned at registration, read-only roles/permissions API and page, tenant admin permission parity |
 | After 16 | Demo tenant and gap fixes | V79–V81 | See audit | 25-employee demo tenant, global unique login email, audited leave-approval override |
 | Stabilization | S0–S4 | V82–V83 | Complete locally; PA-15 deferred | Credential removal/bootstrap, demo seeding opt-in, trusted-proxy rate limiting, leave stage/override enforcement, attendance/demo correctness, persona journeys, docs/chunks/date picker |
-| Gap remediation | P0/P1 complete; M12-03/M12-04 blocked; approved P2 scope complete | V84–V145 | Complete except deferred/blocked | Truthful 1.0 surfaces, MFA, audit retention permission, tenant session epoch, privacy notice/export/erasure/retention/breach register, labour-code config, holiday scope, MFA audit-action restore, bulk employee import, workflow notification coverage, shift auto-end on termination, muster roll, safe CSV/XLSX export helper and standard reports hub, document file storage/expiry alerts, audit-retention exemptions, platform plan changes, feature retirement, tenant offboarding, leave sandwich rule/delegation/approved cancellation/escalation job and storage/backup/export hardening, change own password, custom fields, shift roster with bulk assignment and unified pending approvals inbox, onboarding checklist, profile change requests, letter templates/PDF acknowledgement, PWA shell and axe accessibility gate; see `audit/GAP_AUDIT_AND_FIX_PLAN.md` §9 |
+| Gap remediation | P0/P1 complete; M12-03/M12-04 blocked; approved P2 scope complete | V84–V146 | Complete except deferred/blocked | Truthful 1.0 surfaces, MFA, audit retention permission, tenant session epoch, privacy notice/export/erasure/retention/breach register, labour-code config, holiday scope, MFA audit-action restore, bulk employee import, workflow notification coverage, shift auto-end on termination, muster roll, safe CSV/XLSX export helper and standard reports hub, document file storage/expiry alerts, audit-retention exemptions, platform plan changes, feature retirement, tenant offboarding, leave sandwich rule/delegation/approved cancellation/escalation job and storage/backup/export hardening, change own password, custom fields, shift roster with bulk assignment and unified pending approvals inbox, onboarding checklist, profile change requests, letter templates/PDF acknowledgement, PWA shell and axe accessibility gate; see `audit/GAP_AUDIT_AND_FIX_PLAN.md` §9 |
 
 ## Decisions
 

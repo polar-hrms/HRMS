@@ -81,7 +81,7 @@ const emptyProfile: ProfileFormValues = {
   weekStart: 1,
   financialYearStartMonth: 4,
   defaultWorkingDays: 5,
-  employeeCodePrefix: 'VRE',
+  employeeCodePrefix: 'POL',
 }
 
 function toFormValues(profile: OrganizationProfile): ProfileFormValues {
@@ -561,7 +561,7 @@ export function OrgProfilePage() {
                 <TextField
                   label="Employee code prefix"
                   maxLength={10}
-                  hint="Used for generated codes, for example VRE-0001"
+                  hint="Used for generated codes, for example POL-0001"
                   disabled={!canWrite}
                   error={errors.employeeCodePrefix?.message}
                   {...register('employeeCodePrefix')}
